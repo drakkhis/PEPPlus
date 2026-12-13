@@ -1,8 +1,16 @@
 # Fresh-save Skyblock start fixes:
-# 1. Lower Recipe_TradingPost HUB cost from 20 -> 15 Siterite Ore (matches SF+ Skip Intro)
-#    AND grant 15x Siterite Ore once on Schem_GameStart_new_C so both Skip Intro and Normal
-#    Start players can always place the HUB immediately on a void platform.
-# 2. Unlock scannable knowledge for PEP Raw Biomass at game start and SAM at Tier 2 Alien Matter
+# 1. Lower Recipe_TradingPost HUB cost from 20 -> 15 Siterite Ore (Desc_OreIron_C).
+# 2. Restore Recipe_TradingPost in UFGPlayerSettings::mRecipesToGivePlayersPerTier['1']
+#    (SatisfactoryPlus/DataForge/systems/settings/player_settings.cdo.yml overwrites Tier 1
+#    with 9 SF+ buildings and drops vanilla's Recipe_TradingPost, leaving Skip Onboarding
+#    players with 0 Siterite Ore on the starting platform).
+#    Note: PEPPlusModule.cpp also backs this up at runtime on first-player spawn so both
+#    Skip Onboarding and Normal Start players always have 15x Siterite Ore to build the HUB.
+# 3. Keep PEP's free Tier 0 starter milestone (SKBK_Tier0_BasicImpureNodes_C) visible in the
+#    HUB without re-registering it (PEP_Mod already registers it in RootGameWorld_PEP_Mod).
+#    Claiming it in the HUB triggers PEP's SKBK_SS_UnlockItemGiver for the starter fragments
+#    (60x Siterite, 20x Callanite, 20x Larrussite, 100x Raw Biomass).
+# 4. Unlock scannable knowledge for PEP Raw Biomass at game start and SAM at Tier 2 Alien Matter
 #    so SF+'s Modular Miner hologram accepts both PEP nodes.
 type: cdo
 conditions:
@@ -17,34 +25,38 @@ patches:
       - path: mIngredients[0].Amount
         value: 15
 
+  - target: /Script/FactoryGame.FGPlayerSettings
+    properties:
+      mRecipesToGivePlayersPerTier:
+        $op: append
+        value:
+          '1': (RecipeAmountPairs=((Recipe="/KLib/Assets/Buildings/ModularExtractor/Recipes/Recipe_ModularMiner.Recipe_ModularMiner_C",Amount=5),(Recipe="/KLib/Assets/Buildings/ModularExtractor/Recipes/Recipe_Module_Drill_T1.Recipe_Module_Drill_T1_C",Amount=5),(Recipe="/Game/FactoryGame/Recipes/Buildings/Recipe_ConstructorMk1.Recipe_ConstructorMk1_C",Amount=5),(Recipe="/KLib/Assets/Buildings/Crusher/Recipe_Crusher.Recipe_Crusher_C",Amount=5),(Recipe="/Game/FactoryGame/Recipes/Buildings/Recipe_ConveyorBeltMk1.Recipe_ConveyorBeltMk1_C",Amount=150),(Recipe="/Game/FactoryGame/Recipes/Buildings/Recipe_ConveyorAttachmentSplitter.Recipe_ConveyorAttachmentSplitter_C",Amount=25),(Recipe="/Game/FactoryGame/Recipes/Buildings/Recipe_PowerLine.Recipe_PowerLine_C",Amount=200),(Recipe="/Game/FactoryGame/Recipes/Buildings/Recipe_PowerPoleMk1.Recipe_PowerPoleMk1_C",Amount=50),(Recipe="/SatisfactoryPlus/Content/Recipes/BuildGun/Recipe_SFP_WindTurbineMk1.Recipe_SFP_WindTurbineMk1_C",Amount=5),(Recipe="/Game/FactoryGame/Recipes/Buildings/Recipe_TradingPost.Recipe_TradingPost_C",Amount=1)))
+
+  - target: /PEP_Mod/BuildableResourceNodes/Schematics/SKBK_Tier0_BasicImpureNodes.SKBK_Tier0_BasicImpureNodes_C
+    properties:
+      - path: mHiddenUntilDependenciesMet
+        value: false
+
   - target: /SatisfactoryPlus/Content/SchematicManager/Schem_GameStart_new.Schem_GameStart_new_C
     properties:
       - path: mUnlocks
         op: append
         value:
-          - class: /KLib/Unlocks/BP_GiveToPlayersUnlock.BP_GiveToPlayersUnlock_C
-            properties:
-              - path: bCanRepeat
-                value: false
-              - path: mAmounts
-                value:
-                  - ItemClass: /Game/FactoryGame/Resource/RawResources/OreIron/Desc_OreIron.Desc_OreIron_C
-                    Amount: 15
-          - class: /Game/FactoryGame/Unlocks/BP_UnlockScannableResource.BP_UnlockScannableResource_C
-            properties:
-              - path: mResourcePairsToAddToScanner
-                value:
-                  - ResourceDescriptor: /PEP_Mod/BuildableResourceNodes/NodeBuildables/Biomass/SKBK_RDesc_Biomass.SKBK_RDesc_Biomass_C
-                    ResourceNodeType: Node
+          class: /Game/FactoryGame/Unlocks/BP_UnlockScannableResource.BP_UnlockScannableResource_C
+          properties:
+            - path: mResourcePairsToAddToScanner
+              value:
+                - ResourceDescriptor: /PEP_Mod/BuildableResourceNodes/NodeBuildables/Biomass/SKBK_RDesc_Biomass.SKBK_RDesc_Biomass_C
+                  ResourceNodeType: Node
 
   - target: /PEP_Mod/BuildableResourceNodes/Schematics/SKBK_Tier2_AlienMatter.SKBK_Tier2_AlienMatter_C
     properties:
       - path: mUnlocks
         op: append
         value:
-          - class: /Game/FactoryGame/Unlocks/BP_UnlockScannableResource.BP_UnlockScannableResource_C
-            properties:
-              - path: mResourcePairsToAddToScanner
-                value:
-                  - ResourceDescriptor: /Game/FactoryGame/Resource/RawResources/SAM/Desc_SAM.Desc_SAM_C
-                    ResourceNodeType: Node
+          class: /Game/FactoryGame/Unlocks/BP_UnlockScannableResource.BP_UnlockScannableResource_C
+          properties:
+            - path: mResourcePairsToAddToScanner
+              value:
+                - ResourceDescriptor: /Game/FactoryGame/Resource/RawResources/SAM/Desc_SAM.Desc_SAM_C
+                  ResourceNodeType: Node

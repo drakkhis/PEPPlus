@@ -80,6 +80,7 @@ EXTRA_VERIFIED_GAME_REFS = {
 }
 
 VERIFIED_SCRIPT_REFS = {
+    "/Script/FactoryGame.FGPlayerSettings",
     "/Script/FactoryGame.FGRecipe",
     "/Script/FactoryGame.FGSchematic",
     "/Script/KAPI.KAPIModularMinerDescription",

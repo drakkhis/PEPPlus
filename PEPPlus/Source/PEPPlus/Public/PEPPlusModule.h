@@ -10,6 +10,7 @@ class AFGBuildable;
 class AFGBuildableBlueprintDesigner;
 class AFGBuildableFactory;
 class AFGBuildableResourceExtractorBase;
+class AFGCharacterPlayer;
 class AFGPlayerController;
 class AFGRecipeManager;
 class AFGResourceNode;
@@ -99,6 +100,9 @@ private:
 		UWorld* WorldContext,
 		TArray<TSubclassOf<UFGItemDescriptor>>& OutItemDescriptors);
 
+	static void HandlePlayerAfterBeginPlay(AFGCharacterPlayer* Player);
+	static void EnsureFreshSaveHubStarterOre(AFGCharacterPlayer* Player);
+
 	static void RepairBrokenKLibItemMaterials(
 		const TArray<TSubclassOf<UFGItemDescriptor>>* ExtraDescriptors = nullptr);
 
@@ -131,6 +135,7 @@ private:
 	FDelegateHandle RecipeManagerAddAvailableRecipesHandle;
 	FDelegateHandle WorldSettingsNotifyBeginPlayHandle;
 	FDelegateHandle GatherConveyorItemDescriptorsHandle;
+	FDelegateHandle PlayerBeginPlayHandle;
 
 	static TMap<TObjectKey<AFGBuildable>, FPEPPlusBlueprintStash> SerializationStashes;
 	static TSet<TObjectKey<AFGBuildable>> BlueprintPreviewActors;
@@ -138,6 +143,7 @@ private:
 	static TMap<TObjectKey<AFGBuildableBlueprintDesigner>, TArray<TWeakObjectPtr<AFGBuildable>>> PendingClearDesignerBuildables;
 	static TMap<TObjectKey<UMaterialInstanceConstant>, TWeakObjectPtr<UMaterialInstanceDynamic>> RepairedKLibMaterials;
 	static TArray<TWeakObjectPtr<UMaterialInstanceDynamic>> RootedRepairedKLibMaterials;
+	static TSet<TObjectKey<UWorld>> CheckedFreshSaveWorlds;
 	static FName Name_AtmoCollectorClass;
 	static FName Name_HarvestWaterLowRecipe;
 	static FName Name_HarvestWaterHighRecipe;

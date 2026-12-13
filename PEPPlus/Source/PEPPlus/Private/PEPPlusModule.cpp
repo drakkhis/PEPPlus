@@ -9,13 +9,17 @@
 #include "Engine/StaticMesh.h"
 #include "Engine/World.h"
 #include "EngineUtils.h"
+#include "FGCharacterPlayer.h"
 #include "FGConveyorChainSubsystem.h"
 #include "FGConveyorItemRenderTargetWriter.h"
 #include "FGDismantleInterface.h"
+#include "FGGameState.h"
+#include "FGInventoryComponent.h"
 #include "FGRecipe.h"
 #include "FGRecipeManager.h"
 #include "FGSchematic.h"
 #include "FGSchematicManager.h"
+#include "FGTutorialIntroManager.h"
 #include "FGWorldSettings.h"
 #include "Materials/Material.h"
 #include "Materials/MaterialInstanceConstant.h"
@@ -49,6 +53,7 @@ TMap<TObjectKey<AFGBuildableBlueprintDesigner>, TArray<TWeakObjectPtr<AFGBuildab
 TMap<TObjectKey<UMaterialInstanceConstant>, TWeakObjectPtr<UMaterialInstanceDynamic>>
 	FPEPPlusModule::RepairedKLibMaterials;
 TArray<TWeakObjectPtr<UMaterialInstanceDynamic>> FPEPPlusModule::RootedRepairedKLibMaterials;
+TSet<TObjectKey<UWorld>> FPEPPlusModule::CheckedFreshSaveWorlds;
 FName FPEPPlusModule::Name_AtmoCollectorClass(NAME_None);
 FName FPEPPlusModule::Name_HarvestWaterLowRecipe(NAME_None);
 FName FPEPPlusModule::Name_HarvestWaterHighRecipe(NAME_None);
@@ -356,6 +361,13 @@ void FPEPPlusModule::PruneTrackedMaps()
 	for (auto It = PendingClearDesignerBuildables.CreateIterator(); It; ++It)
 	{
 		if (!IsValid(It.Key().ResolveObjectPtr()))
+		{
+			It.RemoveCurrent();
+		}
+	}
+	for (auto It = CheckedFreshSaveWorlds.CreateIterator(); It; ++It)
+	{
+		if (!IsValid(It->ResolveObjectPtr()))
 		{
 			It.RemoveCurrent();
 		}
@@ -1106,6 +1118,102 @@ void FPEPPlusModule::HandleAfterGatherConveyorItemDescriptors(
 	RepairBrokenKLibItemMaterials(&OutItemDescriptors);
 }
 
+void FPEPPlusModule::EnsureFreshSaveHubStarterOre(AFGCharacterPlayer* Player)
+{
+	if (!IsValid(Player) || Player->IsActorBeingDestroyed() || !Player->HasAuthority())
+	{
+		return;
+	}
+
+	UWorld* World = Player->GetWorld();
+	if (!World)
+	{
+		return;
+	}
+
+	PruneTrackedMaps();
+	const TObjectKey<UWorld> WorldKey(World);
+	if (CheckedFreshSaveWorlds.Contains(WorldKey))
+	{
+		return;
+	}
+
+	AFGGameState* GameState = World->GetGameState<AFGGameState>();
+	if (!IsValid(GameState))
+	{
+		return;
+	}
+
+	UFGInventoryComponent* Inventory = Player->GetInventory();
+	if (!IsValid(Inventory))
+	{
+		return;
+	}
+
+	UClass* SiteriteClass = LoadClass<UFGItemDescriptor>(
+		nullptr,
+		TEXT("/Game/FactoryGame/Resource/RawResources/OreIron/Desc_OreIron.Desc_OreIron_C"));
+	if (!SiteriteClass)
+	{
+		return;
+	}
+
+	AFGTutorialIntroManager* IntroManager = AFGTutorialIntroManager::Get(World);
+	const bool bHasBuiltHub = IsValid(IntroManager) && IntroManager->HasTradingpostBeenBuilt();
+
+	AFGSchematicManager* SchematicManager = AFGSchematicManager::Get(World);
+	UClass* PepTier0Class = LoadClass<UFGSchematic>(
+		nullptr,
+		TEXT("/PEP_Mod/BuildableResourceNodes/Schematics/SKBK_Tier0_BasicImpureNodes.SKBK_Tier0_BasicImpureNodes_C"));
+	const bool bPurchasedPepTier0 = IsValid(SchematicManager)
+		&& PepTier0Class
+		&& SchematicManager->IsSchematicPurchased(PepTier0Class);
+
+	const TSubclassOf<UFGItemDescriptor> SiteriteDescriptor(SiteriteClass);
+	const int32 CurrentOre = Inventory->GetNumItems(SiteriteDescriptor);
+	const int32 TotalPlayDuration = GameState->GetTotalPlayDuration();
+
+	CheckedFreshSaveWorlds.Add(WorldKey);
+
+	if (PEPPlusMath::ShouldGrantFreshSaveHubStarterOre(
+		bHasBuiltHub, bPurchasedPepTier0, TotalPlayDuration, CurrentOre))
+	{
+		const int32 Missing = PEPPlusMath::ComputeMissingHubStarterOre(CurrentOre);
+		Inventory->AddStack(FInventoryStack(Missing, SiteriteDescriptor), /*allowPartialAdd=*/true);
+		UE_LOG(LogPEPPlus, Log,
+			TEXT("Granted %dx Siterite Ore (Desc_OreIron_C) to %s for fresh-save HUB construction (had %d, need %d)."),
+			Missing,
+			*Player->GetName(),
+			CurrentOre,
+			PEPPlusMath::kHubStarterSiteriteRequired);
+	}
+}
+
+void FPEPPlusModule::HandlePlayerAfterBeginPlay(AFGCharacterPlayer* Player)
+{
+	if (!IsValid(Player) || !Player->HasAuthority())
+	{
+		return;
+	}
+
+	UWorld* World = Player->GetWorld();
+	if (!World)
+	{
+		return;
+	}
+
+	const TWeakObjectPtr<AFGCharacterPlayer> WeakPlayer(Player);
+	FTimerHandle TimerHandle;
+	World->GetTimerManager().SetTimer(
+		TimerHandle,
+		FTimerDelegate::CreateLambda([WeakPlayer]()
+		{
+			FPEPPlusModule::EnsureFreshSaveHubStarterOre(WeakPlayer.Get());
+		}),
+		1.0f,
+		/*inbLoop=*/false);
+}
+
 void FPEPPlusModule::HandleRecipeManagerBeforeAddAvailableRecipe(
 	TCallScope<void(*)(AFGRecipeManager*, TSubclassOf<UFGRecipe>)>& Scope,
 	AFGRecipeManager* RecipeManager,
@@ -1208,8 +1316,13 @@ void FPEPPlusModule::StartupModule()
 			AFGConveyorChainSubsystem::GatherAllItemDescriptorsThatCanAppearOnConveyorBelts,
 			&FPEPPlusModule::HandleAfterGatherConveyorItemDescriptors);
 
+		PlayerBeginPlayHandle = SUBSCRIBE_UOBJECT_METHOD_AFTER(
+			AFGCharacterPlayer,
+			BeginPlay,
+			&FPEPPlusModule::HandlePlayerAfterBeginPlay);
+
 		UE_LOG(LogPEPPlus, Log,
-			TEXT("PEPPlus v1.0.0 runtime hooks installed (native 1x1 buildable nodes + Blueprint Designer rebinding + tiered Atmosphere Collector power + KLib/KModelLib item material repair + surface-water/Science Kiosk recipe cleanup)."));
+			TEXT("PEPPlus v1.0.0 runtime hooks installed (native 1x1 buildable nodes + fresh-save HUB Siterite + Blueprint Designer rebinding + tiered Atmosphere Collector power + KLib/KModelLib item material repair + surface-water/Science Kiosk recipe cleanup)."));
 	}
 #endif
 }
@@ -1217,6 +1330,10 @@ void FPEPPlusModule::StartupModule()
 void FPEPPlusModule::ShutdownModule()
 {
 #if !WITH_EDITOR
+	if (PlayerBeginPlayHandle.IsValid())
+	{
+		UNSUBSCRIBE_UOBJECT_METHOD(AFGCharacterPlayer, BeginPlay, PlayerBeginPlayHandle);
+	}
 	if (GatherConveyorItemDescriptorsHandle.IsValid())
 	{
 		UNSUBSCRIBE_METHOD(
@@ -1277,6 +1394,7 @@ void FPEPPlusModule::ShutdownModule()
 	}
 	RootedRepairedKLibMaterials.Empty();
 	RepairedKLibMaterials.Empty();
+	CheckedFreshSaveWorlds.Empty();
 	SerializationStashes.Empty();
 	BlueprintPreviewActors.Empty();
 	PendingBlueprintExtractors.Empty();

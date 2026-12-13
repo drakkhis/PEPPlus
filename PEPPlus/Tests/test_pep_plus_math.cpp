@@ -48,6 +48,21 @@ namespace
 		assert(!PEPPlusMath::IsKLibPartPackagePath("/KLib/Assets/Buildings/ModularExtractor/Mesh/Materials/MI_Stator"));
 		assert(!PEPPlusMath::IsKLibPartPackagePath("/Game/FactoryGame/MasterMaterials/MM_FactoryBaked"));
 	}
+
+	void TestFreshSaveHubStarterOre()
+	{
+		assert(PEPPlusMath::ComputeMissingHubStarterOre(0) == 15);
+		assert(PEPPlusMath::ComputeMissingHubStarterOre(10) == 5);
+		assert(PEPPlusMath::ComputeMissingHubStarterOre(15) == 0);
+		assert(PEPPlusMath::ComputeMissingHubStarterOre(20) == 0);
+		assert(PEPPlusMath::ComputeMissingHubStarterOre(-3) == 15);
+		assert(PEPPlusMath::ShouldGrantFreshSaveHubStarterOre(false, false, 0, 0));
+		assert(PEPPlusMath::ShouldGrantFreshSaveHubStarterOre(false, false, 15, 5));
+		assert(!PEPPlusMath::ShouldGrantFreshSaveHubStarterOre(false, false, 0, 15));
+		assert(!PEPPlusMath::ShouldGrantFreshSaveHubStarterOre(true, false, 0, 0));
+		assert(!PEPPlusMath::ShouldGrantFreshSaveHubStarterOre(false, true, 0, 0));
+		assert(!PEPPlusMath::ShouldGrantFreshSaveHubStarterOre(false, false, 120, 0));
+	}
 } // namespace
 
 int main()
@@ -56,6 +71,7 @@ int main()
 	TestAtmosphereCollectorPower();
 	TestRecipeRemovalFilters();
 	TestKLibPartPathFilter();
+	TestFreshSaveHubStarterOre();
 	std::cout << "[PASS] All PEPPlus C++20 unit tests passed.\n";
 	return 0;
 }

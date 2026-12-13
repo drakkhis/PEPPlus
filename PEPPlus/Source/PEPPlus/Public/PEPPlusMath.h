@@ -2,10 +2,14 @@
 
 #include <array>
 #include <cmath>
+#include <cstdint>
 #include <string_view>
 
 namespace PEPPlusMath
 {
+	inline constexpr int32_t kHubStarterSiteriteRequired = 15;
+	inline constexpr int32_t kFreshSaveMaxPlayDurationSec = 60;
+
 	inline constexpr double kExtractorRebindMaxHorizCm = 350.0;
 	inline constexpr double kExtractorRebindMaxVertCm = 500.0;
 	inline constexpr double kStaleNodeDistanceCm = 600.0;
@@ -122,5 +126,34 @@ namespace PEPPlusMath
 	{
 		return PackagePath.starts_with("/KLib/Assets/Parts/")
 			|| PackagePath.starts_with("/KModelLib/Assets/Parts/");
+	}
+
+	constexpr int32_t ComputeMissingHubStarterOre(
+		int32_t CurrentCount,
+		int32_t RequiredCount = kHubStarterSiteriteRequired) noexcept
+	{
+		if (RequiredCount <= 0 || CurrentCount >= RequiredCount)
+		{
+			return 0;
+		}
+		return CurrentCount > 0 ? (RequiredCount - CurrentCount) : RequiredCount;
+	}
+
+	constexpr bool ShouldGrantFreshSaveHubStarterOre(
+		bool bHasBuiltHub,
+		bool bPurchasedPepTier0,
+		int32_t TotalPlayDurationSec,
+		int32_t CurrentOreCount,
+		int32_t RequiredOreCount = kHubStarterSiteriteRequired) noexcept
+	{
+		if (bHasBuiltHub || bPurchasedPepTier0)
+		{
+			return false;
+		}
+		if (TotalPlayDurationSec > kFreshSaveMaxPlayDurationSec)
+		{
+			return false;
+		}
+		return ComputeMissingHubStarterOre(CurrentOreCount, RequiredOreCount) > 0;
 	}
 } // namespace PEPPlusMath
