@@ -1,5 +1,6 @@
-# Creatureless Skyblock Biofabrication & Power Slug Hatchery DNA starter recipes
-# so Alien Organism, Evolution, and Power Slug MAM trees have zero soft-locks.
+# Creatureless & floraless Skyblock Biofabrication & Power Slug Hatchery DNA recipes
+# so SF+'s Alien Organism (Enemy), Evolution (Food/Health), and Power Slug MAM trees
+# have zero hard or soft locks.
 type: recipe
 conditions:
   hasMod:
@@ -19,6 +20,7 @@ recipes:
         value: 6.0
       - path: mProducedIn
         value:
+          - /FicsitFarming/Buildings/CookingHub/Build_FF_CookingHub.Build_FF_CookingHub_C
           - /FicsitFarming/Buildings/Composter/Build_FF_Composter.Build_FF_Composter_C
       - path: mIngredients
         value:
@@ -49,6 +51,126 @@ recipes:
       - path: mProduct
         value:
           - ItemClass: /Game/FactoryGame/Resource/Parts/AnimalParts/Desc_HogParts.Desc_HogParts_C
+            Amount: 1
+
+  - id: Recipe_PEPPlus_Bio_HatcherRemains
+    properties:
+      - path: mDisplayName
+        value: "Cultured Hatcher Remains"
+      - path: mManufactoringDuration
+        value: 6.0
+      - path: mProducedIn
+        value:
+          - /Game/FactoryGame/Buildable/Factory/AssemblerMk1/Build_AssemblerMk1.Build_AssemblerMk1_C
+      - path: mIngredients
+        value:
+          - ItemClass: /Game/FactoryGame/Resource/Parts/AlienProtein/Desc_AlienProtein.Desc_AlienProtein_C
+            Amount: 2
+          - ItemClass: /Game/FactoryGame/Resource/Parts/GenericBiomass/Desc_GenericBiomass.Desc_GenericBiomass_C
+            Amount: 8
+      - path: mProduct
+        value:
+          - ItemClass: /Game/FactoryGame/Resource/Parts/AnimalParts/Desc_HatcherParts.Desc_HatcherParts_C
+            Amount: 1
+
+  - id: Recipe_PEPPlus_Bio_SpitterRemains
+    properties:
+      - path: mDisplayName
+        value: "Cultured Spitter Remains"
+      - path: mManufactoringDuration
+        value: 6.0
+      - path: mProducedIn
+        value:
+          - /Game/FactoryGame/Buildable/Factory/AssemblerMk1/Build_AssemblerMk1.Build_AssemblerMk1_C
+      - path: mIngredients
+        value:
+          - ItemClass: /Game/FactoryGame/Resource/Parts/AlienProtein/Desc_AlienProtein.Desc_AlienProtein_C
+            Amount: 2
+          - ItemClass: /Game/FactoryGame/Resource/Parts/GenericBiomass/Desc_GenericBiomass.Desc_GenericBiomass_C
+            Amount: 8
+      - path: mProduct
+        value:
+          - ItemClass: /Game/FactoryGame/Resource/Parts/AnimalParts/Desc_SpitterParts.Desc_SpitterParts_C
+            Amount: 1
+
+  - id: Recipe_PEPPlus_Bio_StingerRemains
+    properties:
+      - path: mDisplayName
+        value: "Cultured Stinger Remains"
+      - path: mManufactoringDuration
+        value: 6.0
+      - path: mProducedIn
+        value:
+          - /Game/FactoryGame/Buildable/Factory/AssemblerMk1/Build_AssemblerMk1.Build_AssemblerMk1_C
+      - path: mIngredients
+        value:
+          - ItemClass: /Game/FactoryGame/Resource/Parts/AlienProtein/Desc_AlienProtein.Desc_AlienProtein_C
+            Amount: 2
+          - ItemClass: /Game/FactoryGame/Resource/Parts/GenericBiomass/Desc_GenericBiomass.Desc_GenericBiomass_C
+            Amount: 8
+      - path: mProduct
+        value:
+          - ItemClass: /Game/FactoryGame/Resource/Parts/AnimalParts/Desc_StingerParts.Desc_StingerParts_C
+            Amount: 1
+
+  - id: Recipe_PEPPlus_Bio_Paleberry
+    properties:
+      - path: mDisplayName
+        value: "Cultured Paleberries"
+      - path: mManufactoringDuration
+        value: 6.0
+      - path: mProducedIn
+        value:
+          - /FicsitFarming/Buildings/CookingHub/Build_FF_CookingHub.Build_FF_CookingHub_C
+      - path: mIngredients
+        value:
+          - ItemClass: /FicsitFarming/Resources/Crops/YosseBerry/Desc_FF_Crop_YosseBerry.Desc_FF_Crop_YosseBerry_C
+            Amount: 4
+          - ItemClass: /Game/FactoryGame/Resource/Parts/GenericBiomass/Desc_GenericBiomass.Desc_GenericBiomass_C
+            Amount: 4
+      - path: mProduct
+        value:
+          - ItemClass: /Game/FactoryGame/Resource/Environment/Berry/Desc_Berry.Desc_Berry_C
+            Amount: 2
+
+  - id: Recipe_PEPPlus_Bio_BerylNut
+    properties:
+      - path: mDisplayName
+        value: "Cultured Beryl Nuts"
+      - path: mManufactoringDuration
+        value: 6.0
+      - path: mProducedIn
+        value:
+          - /FicsitFarming/Buildings/CookingHub/Build_FF_CookingHub.Build_FF_CookingHub_C
+      - path: mIngredients
+        value:
+          - ItemClass: /FicsitFarming/Resources/Crops/Apples/Desc_FF_Crop_Apple.Desc_FF_Crop_Apple_C
+            Amount: 4
+          - ItemClass: /Game/FactoryGame/Resource/Parts/GenericBiomass/Desc_GenericBiomass.Desc_GenericBiomass_C
+            Amount: 4
+      - path: mProduct
+        value:
+          - ItemClass: /Game/FactoryGame/Resource/Environment/Nut/Desc_Nut.Desc_Nut_C
+            Amount: 2
+
+  - id: Recipe_PEPPlus_Bio_BaconAgaric
+    properties:
+      - path: mDisplayName
+        value: "Cultured Bacon Agaric"
+      - path: mManufactoringDuration
+        value: 6.0
+      - path: mProducedIn
+        value:
+          - /FicsitFarming/Buildings/CookingHub/Build_FF_CookingHub.Build_FF_CookingHub_C
+      - path: mIngredients
+        value:
+          - ItemClass: /Game/FactoryGame/Resource/Parts/GenericBiomass/Desc_Mycelia.Desc_Mycelia_C
+            Amount: 8
+          - ItemClass: /Game/FactoryGame/Resource/Parts/GenericBiomass/Desc_GenericBiomass.Desc_GenericBiomass_C
+            Amount: 4
+      - path: mProduct
+        value:
+          - ItemClass: /Game/FactoryGame/Resource/Environment/DesertShroom/Desc_Shroom.Desc_Shroom_C
             Amount: 1
 
   - id: Recipe_PEPPlus_SlugDNA_Blue

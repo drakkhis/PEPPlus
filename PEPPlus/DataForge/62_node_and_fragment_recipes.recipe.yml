@@ -111,6 +111,7 @@ recipes:
         value: 4.0
       - path: mProducedIn
         value:
+          - /FicsitFarming/Buildings/CookingHub/Build_FF_CookingHub.Build_FF_CookingHub_C
           - /Game/FactoryGame/Buildable/Factory/OilRefinery/Build_OilRefinery.Build_OilRefinery_C
       - path: mIngredients
         value:

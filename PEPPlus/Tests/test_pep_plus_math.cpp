@@ -37,6 +37,9 @@ namespace
 		assert(!PEPPlusMath::ShouldRemoveWaterPumpBuildable(false, "Build_WaterPump_C"));
 		assert(PEPPlusMath::IsRemovedPepScienceUploaderRecipeName("SKBK_BuildRecipe_ScienceKiosk_C"));
 		assert(PEPPlusMath::IsRemovedPepScienceUploaderRecipeName("SKBK_ProcessRecipe_ChemSci_C"));
+		assert(PEPPlusMath::IsRemovedPepScienceUploaderRecipeName("SKBK_Recipe_CoalLiquifaction_Impure_C"));
+		assert(PEPPlusMath::IsRemovedPepScienceUploaderRecipeName("SKBK_Recipe_CoalLiquifaction_Normal_C"));
+		assert(PEPPlusMath::IsRemovedPepScienceUploaderRecipeName("SKBK_Recipe_CoalLiquifaction_Pure_C"));
 		assert(!PEPPlusMath::IsRemovedPepScienceUploaderRecipeName("SKBK_ItemRecipe_MatSci_Cooked_C"));
 	}
 

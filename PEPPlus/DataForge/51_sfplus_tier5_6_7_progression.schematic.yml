@@ -1,0 +1,90 @@
+# SF+-aligned Tier 5, Tier 6, and Tier 7 progression unlocks:
+# 1. Tier 5 (Schematic_SF+_T5_0): unlocks the restored Oil Extractor for buildable Crude Oil nodes.
+# 2. Tier 6 (Milestone_PEPPlus_Montanion_Starter): unlocks Impure Montanion (Bauxite) nodes,
+#    fragment synthesis, scanner knowledge, and a one-time 20x starter fragment pack for SF+'s
+#    Tier 6 Cobalt chain (Normal/Pure stay in PEP Tier 8/9).
+# 3. Tier 7 (Schematic_SF+_T7_1): unlocks PEP's Atmosphere Collector Nitrogen recipes on-tier
+#    for Cooling Systems, Fused Modular Frames, and Nitric Acid before Space Elevator Phase 4.
+type: schematic
+conditions:
+  hasMod:
+    - PEP_Mod
+    - SatisfactoryPlus
+    - KDataForge
+    - KLib
+schematics:
+  - class: /SatisfactoryPlus/Content/SchematicManager/Schematics/Milestones/T5/Schematic_SF+_T5_0.Schematic_SF+_T5_0_C
+    register: false
+    recipes:
+      - /KDataForge/Gen/PEPPlus.Gen_PEPPlus_Recipe_PEPPlus_OilExtractor
+
+  - class: /SatisfactoryPlus/Content/SchematicManager/Schematics/Milestones/T7/Schematic_SF+_T7_1.Schematic_SF+_T7_1_C
+    register: false
+    recipes:
+      - /PEP_Mod/BuildableResourceNodes/Fluids/SKBK_Recipe_HarvestAtmosphere.SKBK_Recipe_HarvestAtmosphere_C
+      - /PEP_Mod/BuildableResourceNodes/Fluids/SKBK_Recipe_ExtractNitrogen_Normal.SKBK_Recipe_ExtractNitrogen_Normal_C
+      - /PEP_Mod/BuildableResourceNodes/Fluids/SKBK_Recipe_CondenseWater_Normal.SKBK_Recipe_CondenseWater_Normal_C
+
+  - id: Milestone_PEPPlus_Montanion_Starter
+    parent: /Script/FactoryGame.FGSchematic
+    register: true
+    properties:
+      - path: mType
+        value: EST_Milestone
+      - path: mDisplayName
+        value: "PEP Plus: Montanion Starter"
+      - path: mDescription
+        value: >-
+          Unlocks Impure Montanion (Bauxite) Ore nodes, fragment synthesis, and Montanion node
+          scanning for Satisfactory Plus Tier 6 Cobalt processing. One-time reward: 20 Montanion
+          Node Fragments, enough for one Impure node. Normal and Pure upgrades remain in PEP
+          Tiers 8 and 9.
+      - path: mTechTier
+        value: 6
+      - path: mTimeToComplete
+        value: 15.0
+      - path: mMenuPriority
+        value: 94.0
+      - path: mIsPlayerSpecific
+        value: false
+      - path: mSmallSchematicIcon
+        value: /KLib/Assets/Ressources/Raw/Nodes/Crotinium/UI/Icon_CrotiniumOre_256.Icon_CrotiniumOre_256
+      - path: mSchematicIcon.ResourceObject
+        value: /KLib/Assets/Ressources/Raw/Nodes/Crotinium/UI/Icon_CrotiniumOre_256.Icon_CrotiniumOre_256
+      - path: mSchematicDependencies
+        value: []
+      - path: mHiddenUntilDependenciesMet
+        value: false
+      - path: mDependenciesBlocksSchematicAccess
+        value: false
+      - path: mCost
+        value:
+          - ItemClass: /Game/FactoryGame/Resource/Parts/Motor/Desc_Motor.Desc_Motor_C
+            Amount: 50
+          - ItemClass: /Game/FactoryGame/Resource/Parts/SteelPipe/Desc_SteelPipe.Desc_SteelPipe_C
+            Amount: 200
+          - ItemClass: /Game/FactoryGame/Resource/Parts/Plastic/Desc_Plastic.Desc_Plastic_C
+            Amount: 150
+          - ItemClass: /Game/FactoryGame/Resource/Parts/Rubber/Desc_Rubber.Desc_Rubber_C
+            Amount: 150
+    unlocks:
+      - class: /Game/FactoryGame/Unlocks/BP_UnlockRecipe.BP_UnlockRecipe_C
+        properties:
+          - path: mRecipes
+            value:
+              - /PEP_Mod/BuildableResourceNodes/NodeBuildables/Bauxite/Impure/SKBK_BuildRecipe_BauxiteNode_Impure.SKBK_BuildRecipe_BauxiteNode_Impure_C
+              - /PEP_Mod/BuildableResourceNodes/Items/Recipies/SKBK_ItemRecipe_BauxiteNodeFragment.SKBK_ItemRecipe_BauxiteNodeFragment_C
+      - class: /Game/FactoryGame/Unlocks/BP_UnlockScannableResource.BP_UnlockScannableResource_C
+        properties:
+          - path: mResourcePairsToAddToScanner
+            value:
+              - ResourceDescriptor: /Game/FactoryGame/Resource/RawResources/OreBauxite/Desc_OreBauxite.Desc_OreBauxite_C
+                ResourceNodeType: Node
+      - class: /KLib/Unlocks/BP_GiveToPlayersUnlock.BP_GiveToPlayersUnlock_C
+        properties:
+          - path: bCanRepeat
+            value: false
+          - path: mAmounts
+            value:
+              - ItemClass: /PEP_Mod/BuildableResourceNodes/Items/SKBK_ItemDesc_BauxiteNodeFragment.SKBK_ItemDesc_BauxiteNodeFragment_C
+                Amount: 20

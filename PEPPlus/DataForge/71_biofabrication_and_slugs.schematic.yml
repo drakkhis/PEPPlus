@@ -1,5 +1,5 @@
-# HUB milestones unlocking creatureless Biofabrication (Tier 2) and Power Slug DNA
-# starter cultures (Tier 3) for SF+'s Alien, Evolution, and Power Slugs MAM trees.
+# HUB milestones unlocking creatureless/floraless Biofabrication (Tier 2) and Power Slug
+# DNA starter cultures (Tier 3) for SF+'s Alien, Evolution, and Power Slugs MAM trees.
 type: schematic
 conditions:
   hasMod:
@@ -18,7 +18,7 @@ schematics:
       - path: mDisplayName
         value: "PEP Plus: Skyblock Biofabrication"
       - path: mDescription
-        value: "Synthesize Alien Protein and Hog Remains from Biomass and Water so Alien & Evolution MAM trees can progress without wild fauna."
+        value: "Synthesize Alien Protein (Cooking Hub/Composter), all 4 Creature Remains (Hog, Hatcher, Spitter, Stinger), and wild flora (Paleberries, Beryl Nuts, Bacon Agaric) from farmed crops and Biomass so SF+'s Alien & Evolution MAM trees can be fully completed on Skyblock."
       - path: mTechTier
         value: 2
       - path: mTimeToComplete
@@ -44,6 +44,12 @@ schematics:
             value:
               - /KDataForge/Gen/PEPPlus.Gen_PEPPlus_Recipe_PEPPlus_Bio_AlienProtein
               - /KDataForge/Gen/PEPPlus.Gen_PEPPlus_Recipe_PEPPlus_Bio_HogRemains
+              - /KDataForge/Gen/PEPPlus.Gen_PEPPlus_Recipe_PEPPlus_Bio_HatcherRemains
+              - /KDataForge/Gen/PEPPlus.Gen_PEPPlus_Recipe_PEPPlus_Bio_SpitterRemains
+              - /KDataForge/Gen/PEPPlus.Gen_PEPPlus_Recipe_PEPPlus_Bio_StingerRemains
+              - /KDataForge/Gen/PEPPlus.Gen_PEPPlus_Recipe_PEPPlus_Bio_Paleberry
+              - /KDataForge/Gen/PEPPlus.Gen_PEPPlus_Recipe_PEPPlus_Bio_BerylNut
+              - /KDataForge/Gen/PEPPlus.Gen_PEPPlus_Recipe_PEPPlus_Bio_BaconAgaric
 
   - id: Milestone_PEPPlus_SlugDNA_Starter
     parent: /Script/FactoryGame.FGSchematic
@@ -54,7 +60,7 @@ schematics:
       - path: mDisplayName
         value: "PEP Plus: Power Slug DNA Synthesis"
       - path: mDescription
-        value: "Synthesize Blue, Yellow, and Purple Power Slug Egg DNA from Power Shards and Alien Protein to kick-start SF+'s Slug Hatchery on Skyblock."
+        value: "Grants a one-time starter pack of 5 Blue, 5 Yellow, and 5 Purple Power Slug Egg DNA plus synthesis recipes (Power Shards + Alien Protein; additional Power Shards can also be bought in PEP's AWESOME Shop) to kick-start SF+'s Slug Hatchery on Skyblock."
       - path: mTechTier
         value: 3
       - path: mTimeToComplete
@@ -81,3 +87,15 @@ schematics:
               - /KDataForge/Gen/PEPPlus.Gen_PEPPlus_Recipe_PEPPlus_SlugDNA_Blue
               - /KDataForge/Gen/PEPPlus.Gen_PEPPlus_Recipe_PEPPlus_SlugDNA_Yellow
               - /KDataForge/Gen/PEPPlus.Gen_PEPPlus_Recipe_PEPPlus_SlugDNA_Purple
+      - class: /KLib/Unlocks/BP_GiveToPlayersUnlock.BP_GiveToPlayersUnlock_C
+        properties:
+          - path: bCanRepeat
+            value: false
+          - path: mAmounts
+            value:
+              - ItemClass: /KLib/Assets/Buildings/SlugHatching/Desc/EggDNA/Desc_EggDNA_Blue.Desc_EggDNA_Blue_C
+                Amount: 5
+              - ItemClass: /KLib/Assets/Buildings/SlugHatching/Desc/EggDNA/Desc_EggDNA_Yellow.Desc_EggDNA_Yellow_C
+                Amount: 5
+              - ItemClass: /KLib/Assets/Buildings/SlugHatching/Desc/EggDNA/Desc_EggDNA_Purple.Desc_EggDNA_Purple_C
+                Amount: 5

@@ -1,8 +1,8 @@
 # HUB & Delivery progression milestones for PEP Plus buildable resource nodes:
-# - Dirt Starter (T2), Soils Normal + Loam/Peat Starter (T4), Soils Pure (T6)
+# - Skyblock Soils Starter: Impure Dirt, Loam & Peat (T2), Normal Soils (T4), Pure Soils (T6)
+# - Algal Mass Starter: Impure Algal Mass (T2, aligned with SF+ T2_6), Normal (T5), Pure (T7)
 # - Kerr Crystal Starter (EST_Custom, granted by DT_Tutorial_09), Kerr Normal/Pure (T8)
-# - Crude Oil Starter (T5), Crude Oil Pure (T7)
-# - Algal Mass Starter (T5), Algal Mass Pure (T7)
+# - Crude Oil Starter: Impure & Normal Crude Oil + Oil Extractor (T5), Pure Crude Oil (T7)
 type: schematic
 conditions:
   hasMod:
@@ -20,9 +20,9 @@ schematics:
       - path: mType
         value: EST_Milestone
       - path: mDisplayName
-        value: "PEP Plus: Dirt Soil Starter"
+        value: "PEP Plus: Skyblock Soils Starter"
       - path: mDescription
-        value: "Unlocks compact 1x1 Impure Dirt Nodes and Dirt Fragment synthesis, plus a one-time 20x starter fragment pack for Ficsit Farming."
+        value: "Unlocks compact 1x1 Impure Dirt, Loam (Fertilized Dirt), and Peat (Wet Dirt) Nodes plus fragment synthesis and a one-time 20x starter fragment pack of each for Ficsit Farming and Mycelia cultivation."
       - path: mTechTier
         value: 2
       - path: mTimeToComplete
@@ -48,6 +48,10 @@ schematics:
             value:
               - /KDataForge/Gen/PEPPlus.Gen_PEPPlus_Recipe_PEPPlus_Frag_Dirt
               - /KDataForge/Gen/PEPPlus.Gen_PEPPlus_Recipe_Build_PEPPlus_Dirt_Impure
+              - /KDataForge/Gen/PEPPlus.Gen_PEPPlus_Recipe_PEPPlus_Frag_Loam
+              - /KDataForge/Gen/PEPPlus.Gen_PEPPlus_Recipe_Build_PEPPlus_Loam_Impure
+              - /KDataForge/Gen/PEPPlus.Gen_PEPPlus_Recipe_PEPPlus_Frag_Peat
+              - /KDataForge/Gen/PEPPlus.Gen_PEPPlus_Recipe_Build_PEPPlus_Peat_Impure
       - class: /KLib/Unlocks/BP_GiveToPlayersUnlock.BP_GiveToPlayersUnlock_C
         properties:
           - path: bCanRepeat
@@ -56,11 +60,19 @@ schematics:
             value:
               - ItemClass: /KDataForge/Gen/PEPPlus.Gen_PEPPlus_Frag_Dirt
                 Amount: 20
+              - ItemClass: /KDataForge/Gen/PEPPlus.Gen_PEPPlus_Frag_Loam
+                Amount: 20
+              - ItemClass: /KDataForge/Gen/PEPPlus.Gen_PEPPlus_Frag_Peat
+                Amount: 20
       - class: /Game/FactoryGame/Unlocks/BP_UnlockScannableResource.BP_UnlockScannableResource_C
         properties:
           - path: mResourcePairsToAddToScanner
             value:
               - ResourceDescriptor: /FicsitFarming/Resources/RawResources/Dirt/Desc_FF_Dirt.Desc_FF_Dirt_C
+                ResourceNodeType: Node
+              - ResourceDescriptor: /FicsitFarming/Resources/RawResources/Dirt/Desc_FF_Dirt_Fertilized.Desc_FF_Dirt_Fertilized_C
+                ResourceNodeType: Node
+              - ResourceDescriptor: /FicsitFarming/Resources/RawResources/Dirt/Desc_FF_Dirt_Wet.Desc_FF_Dirt_Wet_C
                 ResourceNodeType: Node
 
   - id: Milestone_PEPPlus_Soils_Normal
@@ -70,9 +82,9 @@ schematics:
       - path: mType
         value: EST_Milestone
       - path: mDisplayName
-        value: "PEP Plus: Loam, Peat & Normal Soils"
+        value: "PEP Plus: Normal Soil Nodes"
       - path: mDescription
-        value: "Unlocks Normal Dirt Nodes alongside Impure & Normal Loam (Fertilized Dirt) and Peat (Wet Dirt) Nodes, plus 20x Loam & 20x Peat starter fragments."
+        value: "Unlocks Normal Dirt, Normal Loam (Fertilized Dirt), and Normal Peat (Wet Dirt) 1x1 buildable resource nodes."
       - path: mTechTier
         value: 4
       - path: mTimeToComplete
@@ -97,30 +109,8 @@ schematics:
           - path: mRecipes
             value:
               - /KDataForge/Gen/PEPPlus.Gen_PEPPlus_Recipe_Build_PEPPlus_Dirt_Normal
-              - /KDataForge/Gen/PEPPlus.Gen_PEPPlus_Recipe_PEPPlus_Frag_Loam
-              - /KDataForge/Gen/PEPPlus.Gen_PEPPlus_Recipe_Build_PEPPlus_Loam_Impure
               - /KDataForge/Gen/PEPPlus.Gen_PEPPlus_Recipe_Build_PEPPlus_Loam_Normal
-              - /KDataForge/Gen/PEPPlus.Gen_PEPPlus_Recipe_PEPPlus_Frag_Peat
-              - /KDataForge/Gen/PEPPlus.Gen_PEPPlus_Recipe_Build_PEPPlus_Peat_Impure
               - /KDataForge/Gen/PEPPlus.Gen_PEPPlus_Recipe_Build_PEPPlus_Peat_Normal
-      - class: /KLib/Unlocks/BP_GiveToPlayersUnlock.BP_GiveToPlayersUnlock_C
-        properties:
-          - path: bCanRepeat
-            value: false
-          - path: mAmounts
-            value:
-              - ItemClass: /KDataForge/Gen/PEPPlus.Gen_PEPPlus_Frag_Loam
-                Amount: 20
-              - ItemClass: /KDataForge/Gen/PEPPlus.Gen_PEPPlus_Frag_Peat
-                Amount: 20
-      - class: /Game/FactoryGame/Unlocks/BP_UnlockScannableResource.BP_UnlockScannableResource_C
-        properties:
-          - path: mResourcePairsToAddToScanner
-            value:
-              - ResourceDescriptor: /FicsitFarming/Resources/RawResources/Dirt/Desc_FF_Dirt_Fertilized.Desc_FF_Dirt_Fertilized_C
-                ResourceNodeType: Node
-              - ResourceDescriptor: /FicsitFarming/Resources/RawResources/Dirt/Desc_FF_Dirt_Wet.Desc_FF_Dirt_Wet_C
-                ResourceNodeType: Node
 
   - id: Milestone_PEPPlus_Soils_Pure
     parent: /Script/FactoryGame.FGSchematic
@@ -252,7 +242,7 @@ schematics:
       - path: mDisplayName
         value: "PEP Plus: Crude Oil Nodes"
       - path: mDescription
-        value: "Unlocks Impure & Normal Crude Oil Nodes, Oil Fragment synthesis in Refineries, and a one-time 20x starter fragment pack."
+        value: "Unlocks Impure & Normal 1x1 Buildable Crude Oil Nodes, the SF+ Oil Extractor, Crude Oil Fragment synthesis in Refineries, and a one-time 20x starter fragment pack."
       - path: mTechTier
         value: 5
       - path: mTimeToComplete
@@ -276,6 +266,7 @@ schematics:
         properties:
           - path: mRecipes
             value:
+              - /KDataForge/Gen/PEPPlus.Gen_PEPPlus_Recipe_PEPPlus_OilExtractor
               - /KDataForge/Gen/PEPPlus.Gen_PEPPlus_Recipe_PEPPlus_Frag_Oil
               - /KDataForge/Gen/PEPPlus.Gen_PEPPlus_Recipe_Build_PEPPlus_Oil_Impure
               - /KDataForge/Gen/PEPPlus.Gen_PEPPlus_Recipe_Build_PEPPlus_Oil_Normal
@@ -338,7 +329,57 @@ schematics:
       - path: mDisplayName
         value: "PEP Plus: Algal Mass Reservoirs"
       - path: mDescription
-        value: "Unlocks compact 1x1 Impure & Normal Algal Mass (BioWater) Nodes, Algal Fragment synthesis, and a one-time 20x starter fragment pack."
+        value: "Unlocks compact 1x1 Impure Algal Mass (BioWater) Nodes aligned with SF+ Tier 2 Algal Mass Extractor, Algal Fragment synthesis (Cooking Hub & Refinery), and a one-time 20x starter fragment pack."
+      - path: mTechTier
+        value: 2
+      - path: mTimeToComplete
+        value: 15.0
+      - path: mMenuPriority
+        value: 94.0
+      - path: mSmallSchematicIcon
+        value: /KLib/Assets/Ressources/Raw/Fluids/UI/LiquidBioWater.LiquidBioWater
+      - path: mSchematicIcon.ResourceObject
+        value: /KLib/Assets/Ressources/Raw/Fluids/UI/LiquidBioWater.LiquidBioWater
+      - path: mCost
+        value:
+          - ItemClass: /Game/FactoryGame/Resource/Parts/CopperSheet/Desc_CopperSheet.Desc_CopperSheet_C
+            Amount: 100
+          - ItemClass: /Game/FactoryGame/Resource/Parts/Cement/Desc_Cement.Desc_Cement_C
+            Amount: 100
+          - ItemClass: /KLib/Assets/Parts/Production/Metal/Pipes/Desc_BronzePipe.Desc_BronzePipe_C
+            Amount: 50
+    unlocks:
+      - class: /Game/FactoryGame/Unlocks/BP_UnlockRecipe.BP_UnlockRecipe_C
+        properties:
+          - path: mRecipes
+            value:
+              - /KDataForge/Gen/PEPPlus.Gen_PEPPlus_Recipe_PEPPlus_Frag_Algal
+              - /KDataForge/Gen/PEPPlus.Gen_PEPPlus_Recipe_Build_PEPPlus_Algal_Impure
+      - class: /KLib/Unlocks/BP_GiveToPlayersUnlock.BP_GiveToPlayersUnlock_C
+        properties:
+          - path: bCanRepeat
+            value: false
+          - path: mAmounts
+            value:
+              - ItemClass: /KDataForge/Gen/PEPPlus.Gen_PEPPlus_Frag_Algal
+                Amount: 20
+      - class: /Game/FactoryGame/Unlocks/BP_UnlockScannableResource.BP_UnlockScannableResource_C
+        properties:
+          - path: mResourcePairsToAddToScanner
+            value:
+              - ResourceDescriptor: /KLib/Assets/Ressources/Raw/Ores/Fluids/BioWater/Res_LiquidBioWater.Res_LiquidBioWater_C
+                ResourceNodeType: Node
+
+  - id: Milestone_PEPPlus_Algal_Normal
+    parent: /Script/FactoryGame.FGSchematic
+    register: true
+    properties:
+      - path: mType
+        value: EST_Milestone
+      - path: mDisplayName
+        value: "PEP Plus: Normal Algal Mass Reservoir"
+      - path: mDescription
+        value: "Unlocks Normal Algal Mass (BioWater) 1x1 buildable resource nodes."
       - path: mTechTier
         value: 5
       - path: mTimeToComplete
@@ -362,23 +403,7 @@ schematics:
         properties:
           - path: mRecipes
             value:
-              - /KDataForge/Gen/PEPPlus.Gen_PEPPlus_Recipe_PEPPlus_Frag_Algal
-              - /KDataForge/Gen/PEPPlus.Gen_PEPPlus_Recipe_Build_PEPPlus_Algal_Impure
               - /KDataForge/Gen/PEPPlus.Gen_PEPPlus_Recipe_Build_PEPPlus_Algal_Normal
-      - class: /KLib/Unlocks/BP_GiveToPlayersUnlock.BP_GiveToPlayersUnlock_C
-        properties:
-          - path: bCanRepeat
-            value: false
-          - path: mAmounts
-            value:
-              - ItemClass: /KDataForge/Gen/PEPPlus.Gen_PEPPlus_Frag_Algal
-                Amount: 20
-      - class: /Game/FactoryGame/Unlocks/BP_UnlockScannableResource.BP_UnlockScannableResource_C
-        properties:
-          - path: mResourcePairsToAddToScanner
-            value:
-              - ResourceDescriptor: /KLib/Assets/Ressources/Raw/Ores/Fluids/BioWater/Res_LiquidBioWater.Res_LiquidBioWater_C
-                ResourceNodeType: Node
 
   - id: Milestone_PEPPlus_Algal_Pure
     parent: /Script/FactoryGame.FGSchematic

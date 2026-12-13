@@ -1,0 +1,304 @@
+# AWESOME Shop emergency starter-fragment recovery packs (repeatable coupon purchases).
+# Each pack stays hidden until its corresponding progression milestone has been completed,
+# preventing accidental soft-locks if a player sinks or trashes their one-time 20x starter
+# fragments before placing their first node.
+type: schematic
+conditions:
+  hasMod:
+    - PEP_Mod
+    - SatisfactoryPlus
+    - KDataForge
+    - KLib
+    - FicsitFarming
+schematics:
+  - id: Shop_PEPPlus_Recovery_Aurovite
+    parent: /Script/FactoryGame.FGSchematic
+    register: true
+    properties:
+      - path: mType
+        value: EST_ResourceSink
+      - path: mDisplayName
+        value: "Aurovite Node Fragments (20x Recovery)"
+      - path: mDescription
+        value: "Emergency recovery pack: 20x Aurovite (Caterium) Node Fragments for 5 AWESOME Coupons. Unlocked after Skyblock Aurovite Starter."
+      - path: mTechTier
+        value: 2
+      - path: mTimeToComplete
+        value: 0.0
+      - path: mMenuPriority
+        value: 80.0
+      - path: mSchematicCategory
+        value: /PEP_Mod/AwesomeShop/SKBK_SkyblockCategory.SKBK_SkyblockCategory_C
+      - path: mSubCategories
+        value:
+          - /PEP_Mod/AwesomeShop/SKBK_SkyblockSubCategoryRecipies.SKBK_SkyblockSubCategoryRecipies_C
+      - path: mSmallSchematicIcon
+        value: /KLib/Assets/Ressources/Raw/Nodes/Satmonium/UI/Icon_SatmoniumOre_256.Icon_SatmoniumOre_256
+      - path: mSchematicIcon.ResourceObject
+        value: /KLib/Assets/Ressources/Raw/Nodes/Satmonium/UI/Icon_SatmoniumOre_256.Icon_SatmoniumOre_256
+      - path: mHiddenUntilDependenciesMet
+        value: true
+      - path: mSchematicDependencies
+        value:
+          - class: /Game/FactoryGame/AvailabilityDependencies/BP_SchematicPurchasedDependency.BP_SchematicPurchasedDependency_C
+            properties:
+              - path: mSchematics
+                value:
+                  - /KDataForge/Gen/PEPPlus.Gen_PEPPlus_Milestone_Aurovite_Impure_T2
+              - path: mRequireAllSchematicsToBePurchased
+                value: true
+      - path: mCost
+        value:
+          - ItemClass: /Game/FactoryGame/Resource/Parts/ResourceSinkCoupon/Desc_ResourceSinkCoupon.Desc_ResourceSinkCoupon_C
+            Amount: 5
+    unlocks:
+      - class: /Game/FactoryGame/Unlocks/BP_UnlockGiveItem.BP_UnlockGiveItem_C
+        properties:
+          - path: mItemsToGive
+            value:
+              - ItemClass: /PEP_Mod/BuildableResourceNodes/Items/SKBK_ItemDesc_CateriumNodeFragment.SKBK_ItemDesc_CateriumNodeFragment_C
+                Amount: 20
+
+  - id: Shop_PEPPlus_Recovery_Soils
+    parent: /Script/FactoryGame.FGSchematic
+    register: true
+    properties:
+      - path: mType
+        value: EST_ResourceSink
+      - path: mDisplayName
+        value: "Soil Node Fragments (20x Each Recovery)"
+      - path: mDescription
+        value: "Emergency recovery pack: 20x Dirt, 20x Loam, and 20x Peat Node Fragments for 5 AWESOME Coupons. Unlocked after Skyblock Soils Starter."
+      - path: mTechTier
+        value: 2
+      - path: mTimeToComplete
+        value: 0.0
+      - path: mMenuPriority
+        value: 81.0
+      - path: mSchematicCategory
+        value: /PEP_Mod/AwesomeShop/SKBK_SkyblockCategory.SKBK_SkyblockCategory_C
+      - path: mSubCategories
+        value:
+          - /PEP_Mod/AwesomeShop/SKBK_SkyblockSubCategoryRecipies.SKBK_SkyblockSubCategoryRecipies_C
+      - path: mSmallSchematicIcon
+        value: /FicsitFarming/Resources/RawResources/Dirt/UI/Icon_FF_Dirt_new.Icon_FF_Dirt_new
+      - path: mSchematicIcon.ResourceObject
+        value: /FicsitFarming/Resources/RawResources/Dirt/UI/Icon_FF_Dirt_new.Icon_FF_Dirt_new
+      - path: mHiddenUntilDependenciesMet
+        value: true
+      - path: mSchematicDependencies
+        value:
+          - class: /Game/FactoryGame/AvailabilityDependencies/BP_SchematicPurchasedDependency.BP_SchematicPurchasedDependency_C
+            properties:
+              - path: mSchematics
+                value:
+                  - /KDataForge/Gen/PEPPlus.Gen_PEPPlus_Milestone_PEPPlus_Dirt_Starter
+              - path: mRequireAllSchematicsToBePurchased
+                value: true
+      - path: mCost
+        value:
+          - ItemClass: /Game/FactoryGame/Resource/Parts/ResourceSinkCoupon/Desc_ResourceSinkCoupon.Desc_ResourceSinkCoupon_C
+            Amount: 5
+    unlocks:
+      - class: /Game/FactoryGame/Unlocks/BP_UnlockGiveItem.BP_UnlockGiveItem_C
+        properties:
+          - path: mItemsToGive
+            value:
+              - ItemClass: /KDataForge/Gen/PEPPlus.Gen_PEPPlus_Frag_Dirt
+                Amount: 20
+              - ItemClass: /KDataForge/Gen/PEPPlus.Gen_PEPPlus_Frag_Loam
+                Amount: 20
+              - ItemClass: /KDataForge/Gen/PEPPlus.Gen_PEPPlus_Frag_Peat
+                Amount: 20
+
+  - id: Shop_PEPPlus_Recovery_Algal
+    parent: /Script/FactoryGame.FGSchematic
+    register: true
+    properties:
+      - path: mType
+        value: EST_ResourceSink
+      - path: mDisplayName
+        value: "Algal Mass Node Fragments (20x Recovery)"
+      - path: mDescription
+        value: "Emergency recovery pack: 20x Algal Mass Node Fragments for 5 AWESOME Coupons. Unlocked after Algal Mass Reservoirs."
+      - path: mTechTier
+        value: 2
+      - path: mTimeToComplete
+        value: 0.0
+      - path: mMenuPriority
+        value: 82.0
+      - path: mSchematicCategory
+        value: /PEP_Mod/AwesomeShop/SKBK_SkyblockCategory.SKBK_SkyblockCategory_C
+      - path: mSubCategories
+        value:
+          - /PEP_Mod/AwesomeShop/SKBK_SkyblockSubCategoryRecipies.SKBK_SkyblockSubCategoryRecipies_C
+      - path: mSmallSchematicIcon
+        value: /KLib/Assets/Ressources/Raw/Fluids/UI/LiquidBioWater.LiquidBioWater
+      - path: mSchematicIcon.ResourceObject
+        value: /KLib/Assets/Ressources/Raw/Fluids/UI/LiquidBioWater.LiquidBioWater
+      - path: mHiddenUntilDependenciesMet
+        value: true
+      - path: mSchematicDependencies
+        value:
+          - class: /Game/FactoryGame/AvailabilityDependencies/BP_SchematicPurchasedDependency.BP_SchematicPurchasedDependency_C
+            properties:
+              - path: mSchematics
+                value:
+                  - /KDataForge/Gen/PEPPlus.Gen_PEPPlus_Milestone_PEPPlus_Algal_Starter
+              - path: mRequireAllSchematicsToBePurchased
+                value: true
+      - path: mCost
+        value:
+          - ItemClass: /Game/FactoryGame/Resource/Parts/ResourceSinkCoupon/Desc_ResourceSinkCoupon.Desc_ResourceSinkCoupon_C
+            Amount: 5
+    unlocks:
+      - class: /Game/FactoryGame/Unlocks/BP_UnlockGiveItem.BP_UnlockGiveItem_C
+        properties:
+          - path: mItemsToGive
+            value:
+              - ItemClass: /KDataForge/Gen/PEPPlus.Gen_PEPPlus_Frag_Algal
+                Amount: 20
+
+  - id: Shop_PEPPlus_Recovery_Kerr
+    parent: /Script/FactoryGame.FGSchematic
+    register: true
+    properties:
+      - path: mType
+        value: EST_ResourceSink
+      - path: mDisplayName
+        value: "Kerr Crystal Node Fragments (20x Recovery)"
+      - path: mDescription
+        value: "Emergency recovery pack: 20x Kerr Crystal Node Fragments for 10 AWESOME Coupons. Unlocked after Kerr Crystal Starter (DT_Tutorial_09)."
+      - path: mTechTier
+        value: 1
+      - path: mTimeToComplete
+        value: 0.0
+      - path: mMenuPriority
+        value: 83.0
+      - path: mSchematicCategory
+        value: /PEP_Mod/AwesomeShop/SKBK_SkyblockCategory.SKBK_SkyblockCategory_C
+      - path: mSubCategories
+        value:
+          - /PEP_Mod/AwesomeShop/SKBK_SkyblockSubCategoryRecipies.SKBK_SkyblockSubCategoryRecipies_C
+      - path: mSmallSchematicIcon
+        value: /KLib/Assets/Parts/Production/Crystals/Diamond/UI/IconDesc_Res_KerrCrystal_256.IconDesc_Res_KerrCrystal_256
+      - path: mSchematicIcon.ResourceObject
+        value: /KLib/Assets/Parts/Production/Crystals/Diamond/UI/IconDesc_Res_KerrCrystal_256.IconDesc_Res_KerrCrystal_256
+      - path: mHiddenUntilDependenciesMet
+        value: true
+      - path: mSchematicDependencies
+        value:
+          - class: /Game/FactoryGame/AvailabilityDependencies/BP_SchematicPurchasedDependency.BP_SchematicPurchasedDependency_C
+            properties:
+              - path: mSchematics
+                value:
+                  - /KDataForge/Gen/PEPPlus.Gen_PEPPlus_Milestone_PEPPlus_Kerr_Starter
+              - path: mRequireAllSchematicsToBePurchased
+                value: true
+      - path: mCost
+        value:
+          - ItemClass: /Game/FactoryGame/Resource/Parts/ResourceSinkCoupon/Desc_ResourceSinkCoupon.Desc_ResourceSinkCoupon_C
+            Amount: 10
+    unlocks:
+      - class: /Game/FactoryGame/Unlocks/BP_UnlockGiveItem.BP_UnlockGiveItem_C
+        properties:
+          - path: mItemsToGive
+            value:
+              - ItemClass: /KDataForge/Gen/PEPPlus.Gen_PEPPlus_Frag_Kerr
+                Amount: 20
+
+  - id: Shop_PEPPlus_Recovery_Oil
+    parent: /Script/FactoryGame.FGSchematic
+    register: true
+    properties:
+      - path: mType
+        value: EST_ResourceSink
+      - path: mDisplayName
+        value: "Crude Oil Node Fragments (20x Recovery)"
+      - path: mDescription
+        value: "Emergency recovery pack: 20x Crude Oil Node Fragments for 10 AWESOME Coupons. Unlocked after Crude Oil Nodes."
+      - path: mTechTier
+        value: 5
+      - path: mTimeToComplete
+        value: 0.0
+      - path: mMenuPriority
+        value: 84.0
+      - path: mSchematicCategory
+        value: /PEP_Mod/AwesomeShop/SKBK_SkyblockCategory.SKBK_SkyblockCategory_C
+      - path: mSubCategories
+        value:
+          - /PEP_Mod/AwesomeShop/SKBK_SkyblockSubCategoryRecipies.SKBK_SkyblockSubCategoryRecipies_C
+      - path: mSmallSchematicIcon
+        value: /Game/FactoryGame/Resource/RawResources/CrudeOil/UI/LiquidOil_Pipe_256.LiquidOil_Pipe_256
+      - path: mSchematicIcon.ResourceObject
+        value: /Game/FactoryGame/Resource/RawResources/CrudeOil/UI/LiquidOil_Pipe_512.LiquidOil_Pipe_512
+      - path: mHiddenUntilDependenciesMet
+        value: true
+      - path: mSchematicDependencies
+        value:
+          - class: /Game/FactoryGame/AvailabilityDependencies/BP_SchematicPurchasedDependency.BP_SchematicPurchasedDependency_C
+            properties:
+              - path: mSchematics
+                value:
+                  - /KDataForge/Gen/PEPPlus.Gen_PEPPlus_Milestone_PEPPlus_Oil_Starter
+              - path: mRequireAllSchematicsToBePurchased
+                value: true
+      - path: mCost
+        value:
+          - ItemClass: /Game/FactoryGame/Resource/Parts/ResourceSinkCoupon/Desc_ResourceSinkCoupon.Desc_ResourceSinkCoupon_C
+            Amount: 10
+    unlocks:
+      - class: /Game/FactoryGame/Unlocks/BP_UnlockGiveItem.BP_UnlockGiveItem_C
+        properties:
+          - path: mItemsToGive
+            value:
+              - ItemClass: /KDataForge/Gen/PEPPlus.Gen_PEPPlus_Frag_Oil
+                Amount: 20
+
+  - id: Shop_PEPPlus_Recovery_Montanion
+    parent: /Script/FactoryGame.FGSchematic
+    register: true
+    properties:
+      - path: mType
+        value: EST_ResourceSink
+      - path: mDisplayName
+        value: "Montanion Node Fragments (20x Recovery)"
+      - path: mDescription
+        value: "Emergency recovery pack: 20x Montanion (Bauxite) Node Fragments for 10 AWESOME Coupons. Unlocked after Montanion Starter."
+      - path: mTechTier
+        value: 6
+      - path: mTimeToComplete
+        value: 0.0
+      - path: mMenuPriority
+        value: 85.0
+      - path: mSchematicCategory
+        value: /PEP_Mod/AwesomeShop/SKBK_SkyblockCategory.SKBK_SkyblockCategory_C
+      - path: mSubCategories
+        value:
+          - /PEP_Mod/AwesomeShop/SKBK_SkyblockSubCategoryRecipies.SKBK_SkyblockSubCategoryRecipies_C
+      - path: mSmallSchematicIcon
+        value: /KLib/Assets/Ressources/Raw/Nodes/Crotinium/UI/Icon_CrotiniumOre_256.Icon_CrotiniumOre_256
+      - path: mSchematicIcon.ResourceObject
+        value: /KLib/Assets/Ressources/Raw/Nodes/Crotinium/UI/Icon_CrotiniumOre_256.Icon_CrotiniumOre_256
+      - path: mHiddenUntilDependenciesMet
+        value: true
+      - path: mSchematicDependencies
+        value:
+          - class: /Game/FactoryGame/AvailabilityDependencies/BP_SchematicPurchasedDependency.BP_SchematicPurchasedDependency_C
+            properties:
+              - path: mSchematics
+                value:
+                  - /KDataForge/Gen/PEPPlus.Gen_PEPPlus_Milestone_PEPPlus_Montanion_Starter
+              - path: mRequireAllSchematicsToBePurchased
+                value: true
+      - path: mCost
+        value:
+          - ItemClass: /Game/FactoryGame/Resource/Parts/ResourceSinkCoupon/Desc_ResourceSinkCoupon.Desc_ResourceSinkCoupon_C
+            Amount: 10
+    unlocks:
+      - class: /Game/FactoryGame/Unlocks/BP_UnlockGiveItem.BP_UnlockGiveItem_C
+        properties:
+          - path: mItemsToGive
+            value:
+              - ItemClass: /PEP_Mod/BuildableResourceNodes/Items/SKBK_ItemDesc_BauxiteNodeFragment.SKBK_ItemDesc_BauxiteNodeFragment_C
+                Amount: 20

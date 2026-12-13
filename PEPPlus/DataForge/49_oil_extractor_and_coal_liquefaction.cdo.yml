@@ -1,0 +1,35 @@
+# Lean toward Satisfactory Plus progression for Oil and Nitrogen:
+# 1. Retire PEP's 3 Coal Liquefaction HUB milestones (Crude Oil now comes from PEPPlus's
+#    1x1 buildable Crude Oil nodes + SF+'s Oil Extractor, using Crude Oil Node Fragments).
+# 2. Retire PEP's redundant Tier 8 SKBK_Tier8_NitrogenGas HUB milestone (its 3 Atmosphere
+#    Collector Nitrogen/Atmosphere recipes are now unlocked directly on SF+'s Tier 7
+#    Schematic_SF+_T7_1 so Cooling Systems, Fused Modular Frames, and Nitric Acid are
+#    buildable on-tier before Phase 4). PEP's Tier 9 Pure Nitrogen Gas upgrade stays intact.
+type: cdo
+conditions:
+  hasMod:
+    - PEP_Mod
+    - SatisfactoryPlus
+    - KDataForge
+    - KLib
+patches:
+  - target:
+      - /PEP_Mod/BuildableResourceNodes/Schematics/SKBK_Tier5_CoalLiquifaction.SKBK_Tier5_CoalLiquifaction_C
+      - /PEP_Mod/BuildableResourceNodes/Schematics/SKBK_Tier7_ImprovedCoalLiquifaction.SKBK_Tier7_ImprovedCoalLiquifaction_C
+      - /PEP_Mod/BuildableResourceNodes/Schematics/SKBK_Tier9_PureCoalLiquifaction.SKBK_Tier9_PureCoalLiquifaction_C
+      - /PEP_Mod/BuildableResourceNodes/Schematics/SKBK_Tier8_NitrogenGas.SKBK_Tier8_NitrogenGas_C
+    properties:
+      - path: mCost
+        value: []
+      - path: mDisplayName
+        value: ''
+      - path: mDescription
+        value: ''
+      - path: mMenuPriority
+        value: 0.0
+      - path: mTechTier
+        value: 0
+      - path: mType
+        value: EST_Cheat
+      - path: mUnlocks
+        op: clear
