@@ -1,0 +1,28 @@
+# Append a one-time schematic unlock reward onto DT_Tutorial_09 (Kerr Crystal
+# delivery tutorial trigger) using KAPI 2026.4.810+ mRewardObjects / BP_DeliveryUnlockReward.
+# Unlocks Milestone_PEPPlus_Kerr_Starter (Impure Kerr Node + Fragment recipe + 20x fragments).
+type: cdo
+conditions:
+  hasMod:
+    - PEP_Mod
+    - SatisfactoryPlus
+    - KDataForge
+    - KLib
+    - KPrivateCodeLib
+patches:
+  - target: /SatisfactoryPlus/Content/Delivery/Tutorial_Checkmark/DT_Tutorial_09.DT_Tutorial_09
+    properties:
+      - path: mRewardObjects
+        op: append
+        value:
+          - class: /KPrivateCodeLib/Rewards/BP_DeliveryUnlockReward.BP_DeliveryUnlockReward_C
+            properties:
+              - path: mRequiredCompletion
+                value: 1
+              - path: mUnlocks
+                value:
+                  - class: /Game/FactoryGame/Unlocks/BP_UnlockSchematic.BP_UnlockSchematic_C
+                    properties:
+                      - path: mSchematics
+                        value:
+                          - /KDataForge/Gen/PEPPlus.Gen_PEPPlus_Milestone_PEPPlus_Kerr_Starter

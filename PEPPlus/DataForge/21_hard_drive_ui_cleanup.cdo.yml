@@ -1,0 +1,68 @@
+# Update SF+'s Alternate Recipes MAM tree description to reference PEP Science,
+# and disable the unused AWESOME Shop Hard Drive & vanilla Hard Drive scan schematic.
+type: cdo
+conditions:
+  hasMod:
+    - PEP_Mod
+    - SatisfactoryPlus
+    - KDataForge
+    - KLib
+patches:
+  - target: /SatisfactoryPlus/Content/SchematicManager/MAM/NewTrees/ResearchTree_AlternateRecipes.ResearchTree_AlternateRecipes_C
+    properties:
+      - path: mPreUnlockDescription
+        value: Unlock multiple alternate recipes using processed PEP Science (Materials, Manufacturing, Electrical, and Chemical Science) and K-MOD Coupons.
+      - path: mPostUnlockDescription
+        value: Unlock multiple alternate recipes using processed PEP Science (Materials, Manufacturing, Electrical, and Chemical Science) and K-MOD Coupons.
+
+  - target: /Game/FactoryGame/Schematics/ResourceSink/Parts/ResourceSink_Purchasable_HardDrive.ResourceSink_Purchasable_HardDrive_C
+    properties:
+      - path: mCost
+        value: []
+      - path: mDisplayName
+        value: ''
+      - path: mDescription
+        value: ''
+      - path: mMenuPriority
+        value: 0.0
+      - path: mSchematicCategory
+        value: null
+      - path: mSubCategories
+        value: []
+      - path: mTechTier
+        value: 0
+      - path: mType
+        value: EST_Cheat
+      - path: mUnlocks
+        op: clear
+
+  - target: /Game/FactoryGame/Schematics/Research/HardDrive_RS/Research_HardDrive_0.Research_HardDrive_0_C
+    properties:
+      - path: mCost
+        value: []
+      - path: mDisplayName
+        value: ''
+      - path: mDescription
+        value: ''
+      - path: mType
+        value: EST_Cheat
+
+  - target: /PEP_Mod/Science/Items/MaterialsScience/Cooked/SKBK_ItemDesc_MatSci_Cooked.SKBK_ItemDesc_MatSci_Cooked_C
+    properties:
+      - path: mDescription
+        value: Completed Materials Science used directly in Satisfactory Plus M.A.M. research, Delivery Research contracts, PEP HUB milestones, or the AWESOME Sink.
+
+  - target: /PEP_Mod/Science/Items/ManufacturingScience/Cooked/SKBK_ItemDesc_MfgSci_Cooked.SKBK_ItemDesc_MfgSci_Cooked_C
+    properties:
+      - path: mDescription
+        value: Completed Manufacturing Science used directly in Satisfactory Plus M.A.M. research, Delivery Research contracts, PEP HUB milestones, or the AWESOME Sink.
+
+  - target: /PEP_Mod/Science/Items/ElectricalScience/Cooked/SKBK_ItemDesc_ElecSci_Cooked.SKBK_ItemDesc_ElecSci_Cooked_C
+    properties:
+      - path: mDescription
+        value: Completed Electrical Science used directly in Satisfactory Plus M.A.M. research, Delivery Research contracts, PEP HUB milestones, or the AWESOME Sink.
+
+  - target: /PEP_Mod/Science/Items/ChemicalScience/Cooked/SKBK_ItemDesc_ChemSci_Cooked.SKBK_ItemDesc_ChemSci_Cooked_C
+    properties:
+      - path: mDescription
+        value: Completed Chemical Science used directly in Satisfactory Plus M.A.M. research, Delivery Research contracts, PEP HUB milestones, or the AWESOME Sink.

@@ -1,0 +1,25 @@
+# Rebalance PEP's base Harvest Water recipe on the Atmosphere Collector to 75 m³/min
+# (2500 mB / 2.0 s) so it matches SF+'s Tier 2 Mini Water Extractor when unlocked early
+# at Schematic_SF+_T2_6. Tier 4 (Schematic_SF+_T4_3) unlocks the 180 m³/min upgrade recipe.
+type: cdo
+conditions:
+  hasMod:
+    - PEP_Mod
+    - SatisfactoryPlus
+    - KDataForge
+    - KLib
+patches:
+  - target: /PEP_Mod/BuildableResourceNodes/Fluids/SKBK_Recipe_HarvestWater.SKBK_Recipe_HarvestWater_C
+    properties:
+      - path: mDisplayName
+        value: Harvest Water (Low Output)
+      - path: mDisplayNameOverride
+        value: true
+      - path: mManufacturingMenuPriority
+        value: 10.0
+      - path: mManufactoringDuration
+        value: 2.0
+      - path: mProduct
+        value:
+          - ItemClass: /Game/FactoryGame/Resource/RawResources/Water/Desc_Water.Desc_Water_C
+            Amount: 2500

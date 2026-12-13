@@ -1,0 +1,24 @@
+# Modular Miner resource entry for PEP Raw Biomass using native KAPI 2026.4+ schema.
+type: dataasset
+conditions:
+  hasMod:
+    - PEP_Mod
+    - SatisfactoryPlus
+    - KAPI
+    - KLib
+assets:
+  - id: PEPPlus_RawBiomass_ModularMiner
+    class: /Script/KAPI.KAPIModularMinerDescription
+    properties:
+      - path: mResourceClass
+        value: /PEP_Mod/BuildableResourceNodes/NodeBuildables/Biomass/SKBK_RDesc_Biomass.SKBK_RDesc_Biomass_C
+      - path: bIsFallbackDescriptor
+        value: false
+      - path: mDrillTier
+        value: 1
+      - path: mNeededModules
+        value:
+          - /KAPI/Attachments/ModularMiner/Attachment_MM_MiningHead.Attachment_MM_MiningHead_C
+      - path: mPreventModules
+        value:
+          - /KLib/Assets/Buildings/ModularExtractor/Modules/Smelter/Build_SmelterModule.Build_SmelterModule_C

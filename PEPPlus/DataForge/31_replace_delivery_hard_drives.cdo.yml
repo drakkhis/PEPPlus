@@ -1,0 +1,92 @@
+# Replace 1x Desc_HardDrive at mCosts[0] across all 35 Satisfactory Plus
+# Delivery Research contracts with 20x tier-matched PEP Cooked Science, and pin
+# all 4 Cooked Science items in KPCLDeliveryTaskSubsystem.mFixedItemCosts to 20
+# so SF+'s Delivery cost policy curve does not rescale or round them.
+type: cdo
+conditions:
+  hasMod:
+    - PEP_Mod
+    - SatisfactoryPlus
+    - KDataForge
+    - KLib
+  modVersion:
+    SatisfactoryPlus: ">=2026.4.0"
+patches:
+  - target: /Script/KPrivateCodeLib.KPCLDeliveryTaskSubsystem
+    applyToSubclasses: true
+    applyToSpawnedActors: true
+    properties:
+      - path: mFixedItemCosts
+        op: append
+        value:
+          /PEP_Mod/Science/Items/MaterialsScience/Cooked/SKBK_ItemDesc_MatSci_Cooked.SKBK_ItemDesc_MatSci_Cooked_C: 20
+          /PEP_Mod/Science/Items/ManufacturingScience/Cooked/SKBK_ItemDesc_MfgSci_Cooked.SKBK_ItemDesc_MfgSci_Cooked_C: 20
+          /PEP_Mod/Science/Items/ElectricalScience/Cooked/SKBK_ItemDesc_ElecSci_Cooked.SKBK_ItemDesc_ElecSci_Cooked_C: 20
+          /PEP_Mod/Science/Items/ChemicalScience/Cooked/SKBK_ItemDesc_ChemSci_Cooked.SKBK_ItemDesc_ChemSci_Cooked_C: 20
+
+  # Tiers 2-3 (9 contracts) -> 20x Cooked Materials Science
+  - target:
+      - /SatisfactoryPlus/Content/Delivery/T02_BronzeSolar/DT_T02_Research_01.DT_T02_Research_01
+      - /SatisfactoryPlus/Content/Delivery/T02_BronzeSolar/DT_T02_Research_02.DT_T02_Research_02
+      - /SatisfactoryPlus/Content/Delivery/T03_SteelFoundry/DT_T03_Research_01.DT_T03_Research_01
+      - /SatisfactoryPlus/Content/Delivery/T03_SteelFoundry/DT_T03_Research_02.DT_T03_Research_02
+      - /SatisfactoryPlus/Content/Delivery/T03_SteelFoundry/DT_T03_Research_03.DT_T03_Research_03
+      - /SatisfactoryPlus/Content/Delivery/T03_SteelFoundry/DT_T03_Research_04.DT_T03_Research_04
+      - /SatisfactoryPlus/Content/Delivery/T03_SteelFoundry/DT_T03_Research_05.DT_T03_Research_05
+      - /SatisfactoryPlus/Content/Delivery/T03_SteelFoundry/DT_T03_Research_06.DT_T03_Research_06
+      - /SatisfactoryPlus/Content/Delivery/T03_SteelFoundry/DT_T03_Research_07.DT_T03_Research_07
+    properties:
+      - path: mCosts[0].ItemClass
+        value: /PEP_Mod/Science/Items/MaterialsScience/Cooked/SKBK_ItemDesc_MatSci_Cooked.SKBK_ItemDesc_MatSci_Cooked_C
+      - path: mCosts[0].Amount
+        value: 20
+
+  # Tier 5 (8 contracts) -> 20x Cooked Manufacturing Science
+  - target:
+      - /SatisfactoryPlus/Content/Delivery/T05_OilRefinery/DT_T05_Research_01.DT_T05_Research_01
+      - /SatisfactoryPlus/Content/Delivery/T05_OilRefinery/DT_T05_Research_02.DT_T05_Research_02
+      - /SatisfactoryPlus/Content/Delivery/T05_OilRefinery/DT_T05_Research_03.DT_T05_Research_03
+      - /SatisfactoryPlus/Content/Delivery/T05_OilRefinery/DT_T05_Research_04.DT_T05_Research_04
+      - /SatisfactoryPlus/Content/Delivery/T05_OilRefinery/DT_T05_Research_05.DT_T05_Research_05
+      - /SatisfactoryPlus/Content/Delivery/T05_OilRefinery/DT_T05_Research_06.DT_T05_Research_06
+      - /SatisfactoryPlus/Content/Delivery/T05_OilRefinery/DT_T05_Research_07.DT_T05_Research_07
+      - /SatisfactoryPlus/Content/Delivery/T05_OilRefinery/DT_T05_Research_08.DT_T05_Research_08
+    properties:
+      - path: mCosts[0].ItemClass
+        value: /PEP_Mod/Science/Items/ManufacturingScience/Cooked/SKBK_ItemDesc_MfgSci_Cooked.SKBK_ItemDesc_MfgSci_Cooked_C
+      - path: mCosts[0].Amount
+        value: 20
+
+  # Tiers 6-7 (11 contracts) -> 20x Cooked Electrical Science
+  - target:
+      - /SatisfactoryPlus/Content/Delivery/T06_MagneticEngineering/DT_T06_Research_01.DT_T06_Research_01
+      - /SatisfactoryPlus/Content/Delivery/T06_MagneticEngineering/DT_T06_Research_02.DT_T06_Research_02
+      - /SatisfactoryPlus/Content/Delivery/T06_MagneticEngineering/DT_T06_Research_03.DT_T06_Research_03
+      - /SatisfactoryPlus/Content/Delivery/T06_MagneticEngineering/DT_T06_Research_04.DT_T06_Research_04
+      - /SatisfactoryPlus/Content/Delivery/T06_MagneticEngineering/DT_T06_Research_05.DT_T06_Research_05
+      - /SatisfactoryPlus/Content/Delivery/T07_AluminumCooling/DT_T07_Research_01.DT_T07_Research_01
+      - /SatisfactoryPlus/Content/Delivery/T07_AluminumCooling/DT_T07_Research_02.DT_T07_Research_02
+      - /SatisfactoryPlus/Content/Delivery/T07_AluminumCooling/DT_T07_Research_03.DT_T07_Research_03
+      - /SatisfactoryPlus/Content/Delivery/T07_AluminumCooling/DT_T07_Research_04.DT_T07_Research_04
+      - /SatisfactoryPlus/Content/Delivery/T07_AluminumCooling/DT_T07_Research_05.DT_T07_Research_05
+      - /SatisfactoryPlus/Content/Delivery/T07_AluminumCooling/DT_T07_Research_06.DT_T07_Research_06
+    properties:
+      - path: mCosts[0].ItemClass
+        value: /PEP_Mod/Science/Items/ElectricalScience/Cooked/SKBK_ItemDesc_ElecSci_Cooked.SKBK_ItemDesc_ElecSci_Cooked_C
+      - path: mCosts[0].Amount
+        value: 20
+
+  # Tiers 8-10 (7 contracts) -> 20x Cooked Chemical Science
+  - target:
+      - /SatisfactoryPlus/Content/Delivery/T08_NuclearPower/DT_T08_Research_01.DT_T08_Research_01
+      - /SatisfactoryPlus/Content/Delivery/T08_NuclearPower/DT_T08_Research_02.DT_T08_Research_02
+      - /SatisfactoryPlus/Content/Delivery/T09_QuantumProduction/DT_T09_Research_01.DT_T09_Research_01
+      - /SatisfactoryPlus/Content/Delivery/T09_QuantumProduction/DT_T09_Research_02.DT_T09_Research_02
+      - /SatisfactoryPlus/Content/Delivery/T09_QuantumProduction/DT_T09_Research_03.DT_T09_Research_03
+      - /SatisfactoryPlus/Content/Delivery/T09_QuantumProduction/DT_T09_Research_04.DT_T09_Research_04
+      - /SatisfactoryPlus/Content/Delivery/T10_ProjectAssembly/DT_T10_Research_01.DT_T10_Research_01
+    properties:
+      - path: mCosts[0].ItemClass
+        value: /PEP_Mod/Science/Items/ChemicalScience/Cooked/SKBK_ItemDesc_ChemSci_Cooked.SKBK_ItemDesc_ChemSci_Cooked_C
+      - path: mCosts[0].Amount
+        value: 20

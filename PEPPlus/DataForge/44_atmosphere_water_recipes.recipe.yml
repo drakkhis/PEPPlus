@@ -1,0 +1,35 @@
+# Tier 4 high-output Water harvesting recipe for PEP's Atmosphere Collector:
+# 180 m³/min (3000 mB / 1.0 s) at 15 MW (via PEPPlus power hook),
+# matching SF+'s full Water Extractor unlocked on Schematic_SF+_T4_3.
+type: recipe
+conditions:
+  hasMod:
+    - PEP_Mod
+    - SatisfactoryPlus
+    - KDataForge
+    - KLib
+recipes:
+  - id: Recipe_HarvestWater_HighOutput
+    parent: /Script/FactoryGame.FGRecipe
+    properties:
+      - path: mDisplayName
+        value: Harvest Water (High Output)
+      - path: mDisplayNameOverride
+        value: true
+      - path: mOverriddenCategory
+        value: /Game/FactoryGame/Resource/ItemCategories/Cat_RawMaterials.Cat_RawMaterials_C
+      - path: mManufacturingMenuPriority
+        value: 11.0
+      - path: mManualManufacturingMultiplier
+        value: 1.0
+      - path: mManufactoringDuration
+        value: 1.0
+      - path: mProducedIn
+        value:
+          - /PEP_Mod/BuildableResourceNodes/Buildings/AtmoExtractor/SKBK_Build_AtmosphereCollector_MK1.SKBK_Build_AtmosphereCollector_MK1_C
+      - path: mIngredients
+        value: []
+      - path: mProduct
+        value:
+          - ItemClass: /Game/FactoryGame/Resource/RawResources/Water/Desc_Water.Desc_Water_C
+            Amount: 3000

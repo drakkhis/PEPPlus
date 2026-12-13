@@ -1,0 +1,102 @@
+# Toxic Air (Composter fermentation) and Chlorine Gas (Deacon Process) production recipes
+# so both resources are cleanly automatable without artificial Chlorine Gas Wells:
+# - Toxic Air (Mycelia): 30/min Mycelia + 90 m³/min Air -> 90 m³/min Toxic Air (4.0s, Composter)
+# - Toxic Air (Biomass): 90/min Biomass + 90 m³/min Air -> 90 m³/min Toxic Air (4.0s, Composter)
+# - Deacon Process - Chlorine Gas: 120 m³/min HCl + 90 m³/min Air -> 90 m³/min Chlorine Gas + 60 m³/min Water (4.0s, Chem Reactor)
+type: recipe
+conditions:
+  hasMod:
+    - PEP_Mod
+    - SatisfactoryPlus
+    - FicsitFarming
+    - KDataForge
+    - KLib
+recipes:
+  - id: Recipe_Compost_ToxicAir_Mycelia
+    parent: /Script/FactoryGame.FGRecipe
+    properties:
+      - path: mDisplayName
+        value: Toxic Air (Mycelia)
+      - path: mDisplayNameOverride
+        value: true
+      - path: mOverriddenCategory
+        value: /FicsitFarming/Resources/RC_FF_Compost.RC_FF_Compost_C
+      - path: mManufacturingMenuPriority
+        value: 20.0
+      - path: mManualManufacturingMultiplier
+        value: 1.0
+      - path: mManufactoringDuration
+        value: 4.0
+      - path: mProducedIn
+        value:
+          - /FicsitFarming/Buildings/Composter/Build_FF_Composter.Build_FF_Composter_C
+      - path: mIngredients
+        value:
+          - ItemClass: /Game/FactoryGame/Resource/Parts/GenericBiomass/Desc_Mycelia.Desc_Mycelia_C
+            Amount: 2
+          - ItemClass: /KLib/Assets/Ressources/Raw/Gas/Desc_Air.Desc_Air_C
+            Amount: 6000
+      - path: mProduct
+        value:
+          - ItemClass: /KLib/Assets/Ressources/Raw/Gas/Desc_ToxicAir.Desc_ToxicAir_C
+            Amount: 6000
+
+  - id: Recipe_Compost_ToxicAir_Biomass
+    parent: /Script/FactoryGame.FGRecipe
+    properties:
+      - path: mDisplayName
+        value: Toxic Air (Biomass)
+      - path: mDisplayNameOverride
+        value: true
+      - path: mOverriddenCategory
+        value: /FicsitFarming/Resources/RC_FF_Compost.RC_FF_Compost_C
+      - path: mManufacturingMenuPriority
+        value: 21.0
+      - path: mManualManufacturingMultiplier
+        value: 1.0
+      - path: mManufactoringDuration
+        value: 4.0
+      - path: mProducedIn
+        value:
+          - /FicsitFarming/Buildings/Composter/Build_FF_Composter.Build_FF_Composter_C
+      - path: mIngredients
+        value:
+          - ItemClass: /Game/FactoryGame/Resource/Parts/GenericBiomass/Desc_GenericBiomass.Desc_GenericBiomass_C
+            Amount: 6
+          - ItemClass: /KLib/Assets/Ressources/Raw/Gas/Desc_Air.Desc_Air_C
+            Amount: 6000
+      - path: mProduct
+        value:
+          - ItemClass: /KLib/Assets/Ressources/Raw/Gas/Desc_ToxicAir.Desc_ToxicAir_C
+            Amount: 6000
+
+  - id: Recipe_Chem_Deacon_Chlorine
+    parent: /Script/FactoryGame.FGRecipe
+    properties:
+      - path: mDisplayName
+        value: Deacon Process - Chlorine Gas
+      - path: mDisplayNameOverride
+        value: true
+      - path: mOverriddenCategory
+        value: /Game/FactoryGame/Resource/ItemCategories/Cat_AdvancedRefinement.Cat_AdvancedRefinement_C
+      - path: mManufacturingMenuPriority
+        value: 22.0
+      - path: mManualManufacturingMultiplier
+        value: 1.0
+      - path: mManufactoringDuration
+        value: 4.0
+      - path: mProducedIn
+        value:
+          - /KLib/Assets/Buildings/ChemReactor/Build_ChemReactor.Build_ChemReactor_C
+      - path: mIngredients
+        value:
+          - ItemClass: /KLib/Assets/Ressources/Raw/Fluids/Desc_LiquidHydrochloricAcid.Desc_LiquidHydrochloricAcid_C
+            Amount: 8000
+          - ItemClass: /KLib/Assets/Ressources/Raw/Gas/Desc_Air.Desc_Air_C
+            Amount: 6000
+      - path: mProduct
+        value:
+          - ItemClass: /KLib/Assets/Ressources/Raw/Gas/Desc_Gas_Chlor.Desc_Gas_Chlor_C
+            Amount: 6000
+          - ItemClass: /Game/FactoryGame/Resource/RawResources/Water/Desc_Water.Desc_Water_C
+            Amount: 4000

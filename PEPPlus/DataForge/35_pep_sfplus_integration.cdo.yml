@@ -1,0 +1,97 @@
+# Align PEP ore/fragment display names with Satisfactory Plus 2026.4+ and tag PEP Raw Biomass
+# for SF+ 2026.4.826+ extractor/scanner allow-lists (KMods.Scanner.Resource.Allowed).
+type: cdo
+conditions:
+  hasMod:
+    - PEP_Mod
+    - SatisfactoryPlus
+    - KDataForge
+    - KLib
+patches:
+  - target: /PEP_Mod/BuildableResourceNodes/NodeBuildables/Biomass/SKBK_RDesc_Biomass.SKBK_RDesc_Biomass_C
+    properties:
+      mGameplayTags:
+        $op: append
+        value:
+          - KMods.Scanner.Resource.Allowed
+
+  # Fragments
+  - target: /PEP_Mod/BuildableResourceNodes/Items/SKBK_ItemDesc_IronOreNodeFragment.SKBK_ItemDesc_IronOreNodeFragment_C
+    properties:
+      mDisplayName: "Siterite Node Fragment"
+  - target: /PEP_Mod/BuildableResourceNodes/Items/SKBK_ItemDesc_CopperOreNodeFragment.SKBK_ItemDesc_CopperOreNodeFragment_C
+    properties:
+      mDisplayName: "Callanite Node Fragment"
+  - target: /PEP_Mod/BuildableResourceNodes/Items/SKBK_ItemDesc_LimestoneNodeFragment.SKBK_ItemDesc_LimestoneNodeFragment_C
+    properties:
+      mDisplayName: "Larrussite Node Fragment"
+  - target: /PEP_Mod/BuildableResourceNodes/Items/SKBK_ItemDesc_CateriumNodeFragment.SKBK_ItemDesc_CateriumNodeFragment_C
+    properties:
+      mDisplayName: "Aurovite Node Fragment"
+  - target: /PEP_Mod/BuildableResourceNodes/Items/SKBK_ItemDesc_BauxiteNodeFragment.SKBK_ItemDesc_BauxiteNodeFragment_C
+    properties:
+      mDisplayName: "Montanion Node Fragment"
+  - target: /PEP_Mod/BuildableResourceNodes/Items/SKBK_ItemDesc_RawQuartzNodeFragment.SKBK_ItemDesc_RawQuartzNodeFragment_C
+    properties:
+      mDisplayName: "Kyalite Node Fragment"
+
+  # Ore Build Descriptors (Siterite, Callanite, Larrussite, Aurovite, Montanion, Kyalite)
+  - target: /PEP_Mod/BuildableResourceNodes/NodeBuildables/IronOre/Impure/SKBK_BuildDesc_IronOre_Impure.SKBK_BuildDesc_IronOre_Impure_C
+    properties:
+      mDisplayName: "Siterite Ore Node (Impure)"
+  - target: /PEP_Mod/BuildableResourceNodes/NodeBuildables/IronOre/Normal/SKBK_BuildDesc_IronOre_Normal.SKBK_BuildDesc_IronOre_Normal_C
+    properties:
+      mDisplayName: "Siterite Ore Node (Normal)"
+  - target: /PEP_Mod/BuildableResourceNodes/NodeBuildables/IronOre/Pure/SKBK_BuildDesc_IronOre_Pure.SKBK_BuildDesc_IronOre_Pure_C
+    properties:
+      mDisplayName: "Siterite Ore Node (Pure)"
+
+  - target: /PEP_Mod/BuildableResourceNodes/NodeBuildables/CopperOre/Impure/SKBK_BuildDesc_CopperOre_Impure.SKBK_BuildDesc_CopperOre_Impure_C
+    properties:
+      mDisplayName: "Callanite Ore Node (Impure)"
+  - target: /PEP_Mod/BuildableResourceNodes/NodeBuildables/CopperOre/Normal/SKBK_BuildDesc_CopperOre_Normal.SKBK_BuildDesc_CopperOre_Normal_C
+    properties:
+      mDisplayName: "Callanite Ore Node (Normal)"
+  - target: /PEP_Mod/BuildableResourceNodes/NodeBuildables/CopperOre/Pure/SKBK_BuildDesc_CopperOre_Pure.SKBK_BuildDesc_CopperOre_Pure_C
+    properties:
+      mDisplayName: "Callanite Ore Node (Pure)"
+
+  - target: /PEP_Mod/BuildableResourceNodes/NodeBuildables/Limestone/Impure/SKBK_BuildDesc_Limestone_Impure.SKBK_BuildDesc_Limestone_Impure_C
+    properties:
+      mDisplayName: "Larrussite Ore Node (Impure)"
+  - target: /PEP_Mod/BuildableResourceNodes/NodeBuildables/Limestone/Normal/SKBK_BuildDesc_Limestone_Normal.SKBK_BuildDesc_Limestone_Normal_C
+    properties:
+      mDisplayName: "Larrussite Ore Node (Normal)"
+  - target: /PEP_Mod/BuildableResourceNodes/NodeBuildables/Limestone/Pure/SKBK_BuildDesc_Limestone_Pure.SKBK_BuildDesc_Limestone_Pure_C
+    properties:
+      mDisplayName: "Larrussite Ore Node (Pure)"
+
+  - target: /PEP_Mod/BuildableResourceNodes/NodeBuildables/CateriumOre/Impure/SKBK_BuildDesc_CateriumOre_Impure.SKBK_BuildDesc_CateriumOre_Impure_C
+    properties:
+      mDisplayName: "Aurovite Ore Node (Impure)"
+  - target: /PEP_Mod/BuildableResourceNodes/NodeBuildables/CateriumOre/Normal/SKBK_BuildDesc_CateriumOre_Normal.SKBK_BuildDesc_CateriumOre_Normal_C
+    properties:
+      mDisplayName: "Aurovite Ore Node (Normal)"
+  - target: /PEP_Mod/BuildableResourceNodes/NodeBuildables/CateriumOre/Pure/SKBK_BuildDesc_CateriumOre_Pure.SKBK_BuildDesc_CateriumOre_Pure_C
+    properties:
+      mDisplayName: "Aurovite Ore Node (Pure)"
+
+  - target: /PEP_Mod/BuildableResourceNodes/NodeBuildables/Bauxite/Impure/SKBK_BuildDesc_Bauxite_Impure.SKBK_BuildDesc_Bauxite_Impure_C
+    properties:
+      mDisplayName: "Montanion Ore Node (Impure)"
+  - target: /PEP_Mod/BuildableResourceNodes/NodeBuildables/Bauxite/Normal/SKBK_BuildDesc_Bauxite_Normal.SKBK_BuildDesc_Bauxite_Normal_C
+    properties:
+      mDisplayName: "Montanion Ore Node (Normal)"
+  - target: /PEP_Mod/BuildableResourceNodes/NodeBuildables/Bauxite/Pure/SKBK_BuildDesc_Bauxite_Pure.SKBK_BuildDesc_Bauxite_Pure_C
+    properties:
+      mDisplayName: "Montanion Ore Node (Pure)"
+
+  - target: /PEP_Mod/BuildableResourceNodes/NodeBuildables/RawQuartz/Impure/SKBK_BuildDesc_RawQuartz_Impure.SKBK_BuildDesc_RawQuartz_Impure_C
+    properties:
+      mDisplayName: "Raw Kyalite Node (Impure)"
+  - target: /PEP_Mod/BuildableResourceNodes/NodeBuildables/RawQuartz/Normal/SKBK_BuildDesc_RawQuartz_Normal.SKBK_BuildDesc_RawQuartz_Normal_C
+    properties:
+      mDisplayName: "Raw Kyalite Node (Normal)"
+  - target: /PEP_Mod/BuildableResourceNodes/NodeBuildables/RawQuartz/Pure/SKBK_BuildDesc_RawQuartz_Pure.SKBK_BuildDesc_RawQuartz_Pure_C
+    properties:
+      mDisplayName: "Raw Kyalite Node (Pure)"

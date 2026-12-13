@@ -1,0 +1,61 @@
+#include "PEPPlusMath.h"
+
+#include <cassert>
+#include <iostream>
+
+namespace
+{
+	void TestDistanceThresholds()
+	{
+		assert(PEPPlusMath::IsWithinExtractorRebindRange(0.0, 0.0, 0.0));
+		assert(PEPPlusMath::IsWithinExtractorRebindRange(200.0, 200.0, 300.0));
+		assert(!PEPPlusMath::IsWithinExtractorRebindRange(360.0, 0.0, 0.0));
+		assert(!PEPPlusMath::IsWithinExtractorRebindRange(0.0, 0.0, 501.0));
+		assert(PEPPlusMath::IsDistanceBeyondThreshold(601.0, 0.0, 0.0, PEPPlusMath::kStaleNodeDistanceCm));
+		assert(!PEPPlusMath::IsDistanceBeyondThreshold(500.0, 0.0, 0.0, PEPPlusMath::kStaleNodeDistanceCm));
+	}
+
+	void TestAtmosphereCollectorPower()
+	{
+		assert(PEPPlusMath::ResolveAtmosphereCollectorPowerMw(
+			"SKBK_Build_AtmosphereCollector_MK1_C", "SKBK_Recipe_HarvestWater_C", 20.0f) == 5.0f);
+		assert(PEPPlusMath::ResolveAtmosphereCollectorPowerMw(
+			"SKBK_Build_AtmosphereCollector_MK1_C", "Gen_PEPPlus_Recipe_HarvestWater_HighOutput", 20.0f) == 15.0f);
+		assert(PEPPlusMath::ResolveAtmosphereCollectorPowerMw(
+			"SKBK_Build_AtmosphereCollector_MK1_C", "SKBK_Recipe_ExtractNitrogen_Normal_C", 20.0f) == 20.0f);
+		assert(PEPPlusMath::ResolveAtmosphereCollectorPowerMw(
+			"Build_SmelterMk1_C", "SKBK_Recipe_HarvestWater_C", 4.0f) == 4.0f);
+	}
+
+	void TestRecipeRemovalFilters()
+	{
+		assert(PEPPlusMath::IsKnownWaterPumpRecipeName("Recipe_AB_MiniExtractor_C"));
+		assert(PEPPlusMath::IsKnownWaterPumpRecipeName("Recipe_WaterPump_C"));
+		assert(!PEPPlusMath::IsKnownWaterPumpRecipeName("Recipe_BioWaterExtractor_SF+_C"));
+		assert(PEPPlusMath::ShouldRemoveWaterPumpBuildable(true, "Build_WaterPump_C"));
+		assert(!PEPPlusMath::ShouldRemoveWaterPumpBuildable(true, "Build_BioWaterExtractor_SF+_C"));
+		assert(!PEPPlusMath::ShouldRemoveWaterPumpBuildable(false, "Build_WaterPump_C"));
+		assert(PEPPlusMath::IsRemovedPepScienceUploaderRecipeName("SKBK_BuildRecipe_ScienceKiosk_C"));
+		assert(PEPPlusMath::IsRemovedPepScienceUploaderRecipeName("SKBK_ProcessRecipe_ChemSci_C"));
+		assert(!PEPPlusMath::IsRemovedPepScienceUploaderRecipeName("SKBK_ItemRecipe_MatSci_Cooked_C"));
+	}
+
+	void TestKLibPartPathFilter()
+	{
+		assert(PEPPlusMath::IsKLibPartPackagePath("/KLib/Assets/Parts/Production/Powder/MM/Sand/MI_SandBox"));
+		assert(PEPPlusMath::IsKLibPartPackagePath("/KModelLib/Assets/Parts/Production/Powder/MM/Sand/MI_SandBox"));
+		assert(PEPPlusMath::IsKLibPartPackagePath("/KModelLib/Assets/Parts/Packaged/Items/Gas/Material/MI_PChlorin"));
+		assert(!PEPPlusMath::IsKLibPartPackagePath("/KLib/Assets/Buildings/ModularExtractor/Mesh/Materials/MI_Stator"));
+		assert(!PEPPlusMath::IsKLibPartPackagePath("/Game/FactoryGame/MasterMaterials/MM_FactoryBaked"));
+	}
+} // namespace
+
+int main()
+{
+	TestDistanceThresholds();
+	TestAtmosphereCollectorPower();
+	TestRecipeRemovalFilters();
+	TestKLibPartPathFilter();
+	std::cout << "[PASS] All PEPPlus C++20 unit tests passed.\n";
+	return 0;
+}

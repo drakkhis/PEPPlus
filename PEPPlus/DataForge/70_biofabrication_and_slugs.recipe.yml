@@ -1,0 +1,112 @@
+# Creatureless Skyblock Biofabrication & Power Slug Hatchery DNA starter recipes
+# so Alien Organism, Evolution, and Power Slug MAM trees have zero soft-locks.
+type: recipe
+conditions:
+  hasMod:
+    - PEP_Mod
+    - SatisfactoryPlus
+    - KDataForge
+    - KLib
+    - FicsitFarming
+recipes:
+  - id: Recipe_PEPPlus_Bio_AlienProtein
+    properties:
+      - path: mDisplayName
+        value: "Biofabricated Alien Protein"
+      - path: mOverriddenCategory
+        value: /FicsitFarming/Resources/RC_FF_Compost.RC_FF_Compost_C
+      - path: mManufactoringDuration
+        value: 6.0
+      - path: mProducedIn
+        value:
+          - /FicsitFarming/Buildings/Composter/Build_FF_Composter.Build_FF_Composter_C
+      - path: mIngredients
+        value:
+          - ItemClass: /Game/FactoryGame/Resource/Parts/GenericBiomass/Desc_GenericBiomass.Desc_GenericBiomass_C
+            Amount: 12
+          - ItemClass: /Game/FactoryGame/Resource/RawResources/Water/Desc_Water.Desc_Water_C
+            Amount: 3000
+      - path: mProduct
+        value:
+          - ItemClass: /Game/FactoryGame/Resource/Parts/AlienProtein/Desc_AlienProtein.Desc_AlienProtein_C
+            Amount: 1
+
+  - id: Recipe_PEPPlus_Bio_HogRemains
+    properties:
+      - path: mDisplayName
+        value: "Cultured Hog Remains"
+      - path: mManufactoringDuration
+        value: 6.0
+      - path: mProducedIn
+        value:
+          - /Game/FactoryGame/Buildable/Factory/AssemblerMk1/Build_AssemblerMk1.Build_AssemblerMk1_C
+      - path: mIngredients
+        value:
+          - ItemClass: /Game/FactoryGame/Resource/Parts/AlienProtein/Desc_AlienProtein.Desc_AlienProtein_C
+            Amount: 2
+          - ItemClass: /Game/FactoryGame/Resource/Parts/GenericBiomass/Desc_GenericBiomass.Desc_GenericBiomass_C
+            Amount: 8
+      - path: mProduct
+        value:
+          - ItemClass: /Game/FactoryGame/Resource/Parts/AnimalParts/Desc_HogParts.Desc_HogParts_C
+            Amount: 1
+
+  - id: Recipe_PEPPlus_SlugDNA_Blue
+    properties:
+      - path: mDisplayName
+        value: "Blue Power Slug DNA Culture"
+      - path: mManufactoringDuration
+        value: 8.0
+      - path: mProducedIn
+        value:
+          - /Game/FactoryGame/Buildable/Factory/AssemblerMk1/Build_AssemblerMk1.Build_AssemblerMk1_C
+      - path: mIngredients
+        value:
+          - ItemClass: /Game/FactoryGame/Resource/Environment/Crystal/Desc_CrystalShard.Desc_CrystalShard_C
+            Amount: 1
+          - ItemClass: /Game/FactoryGame/Resource/Parts/AlienProtein/Desc_AlienProtein.Desc_AlienProtein_C
+            Amount: 4
+      - path: mProduct
+        value:
+          - ItemClass: /KLib/Assets/Buildings/SlugHatching/Desc/EggDNA/Desc_EggDNA_Blue.Desc_EggDNA_Blue_C
+            Amount: 1
+
+  - id: Recipe_PEPPlus_SlugDNA_Yellow
+    properties:
+      - path: mDisplayName
+        value: "Yellow Power Slug DNA Culture"
+      - path: mManufactoringDuration
+        value: 8.0
+      - path: mProducedIn
+        value:
+          - /Game/FactoryGame/Buildable/Factory/AssemblerMk1/Build_AssemblerMk1.Build_AssemblerMk1_C
+      - path: mIngredients
+        value:
+          - ItemClass: /Game/FactoryGame/Resource/Environment/Crystal/Desc_CrystalShard.Desc_CrystalShard_C
+            Amount: 2
+          - ItemClass: /Game/FactoryGame/Resource/Parts/AlienProtein/Desc_AlienProtein.Desc_AlienProtein_C
+            Amount: 8
+      - path: mProduct
+        value:
+          - ItemClass: /KLib/Assets/Buildings/SlugHatching/Desc/EggDNA/Desc_EggDNA_Yellow.Desc_EggDNA_Yellow_C
+            Amount: 1
+
+  - id: Recipe_PEPPlus_SlugDNA_Purple
+    properties:
+      - path: mDisplayName
+        value: "Purple Power Slug DNA Culture"
+      - path: mManufactoringDuration
+        value: 8.0
+      - path: mProducedIn
+        value:
+          - /Game/FactoryGame/Buildable/Factory/AssemblerMk1/Build_AssemblerMk1.Build_AssemblerMk1_C
+      - path: mIngredients
+        value:
+          - ItemClass: /Game/FactoryGame/Resource/Environment/Crystal/Desc_CrystalShard.Desc_CrystalShard_C
+            Amount: 5
+          - ItemClass: /Game/FactoryGame/Resource/Parts/AlienProtein/Desc_AlienProtein.Desc_AlienProtein_C
+            Amount: 12
+      - path: mProduct
+        value:
+          - ItemClass: /KLib/Assets/Buildings/SlugHatching/Desc/EggDNA/Desc_EggDNA_Purple.Desc_EggDNA_Purple_C
+            Amount: 1

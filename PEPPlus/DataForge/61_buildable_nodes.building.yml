@@ -1,0 +1,269 @@
+# 18 native 1x1-foundation-compact buildable resource node descriptors
+# (Dirt, Loam, Peat, Kerr Crystal, Crude Oil, Algal Mass x Impure / Normal / Pure).
+type: building
+conditions:
+  hasMod:
+    - PEP_Mod
+    - SatisfactoryPlus
+    - KDataForge
+    - KLib
+    - KModelLib
+    - FicsitFarming
+buildings:
+  # --- Dirt ---
+  - id: Desc_PEPPlus_Dirt_Impure
+    parent: /PEP_Mod/BuildableResourceNodes/NodeBuildables/IronOre/Impure/SKBK_BuildDesc_IronOre_Impure.SKBK_BuildDesc_IronOre_Impure_C
+    properties:
+      - path: mDisplayName
+        value: "Dirt Node (Impure)"
+      - path: mDescription
+        value: "Compact 1x1 buildable Impure Dirt node. Place a Modular Miner on top to extract Dirt for Ficsit Farming."
+      - path: mBuildableClass
+        value: /Script/PEPPlus.PEPPlusDirtImpureBuildable
+      - path: mSmallIcon
+        value: /FicsitFarming/Resources/RawResources/Dirt/UI/Icon_FF_Dirt_new.Icon_FF_Dirt_new
+      - path: mPersistentBigIcon
+        value: /FicsitFarming/Resources/RawResources/Dirt/UI/Icon_FF_Dirt_new.Icon_FF_Dirt_new
+
+  - id: Desc_PEPPlus_Dirt_Normal
+    parent: /PEP_Mod/BuildableResourceNodes/NodeBuildables/IronOre/Normal/SKBK_BuildDesc_IronOre_Normal.SKBK_BuildDesc_IronOre_Normal_C
+    properties:
+      - path: mDisplayName
+        value: "Dirt Node (Normal)"
+      - path: mDescription
+        value: "Compact 1x1 buildable Normal Dirt node. Place a Modular Miner on top to extract Dirt for Ficsit Farming."
+      - path: mBuildableClass
+        value: /Script/PEPPlus.PEPPlusDirtNormalBuildable
+      - path: mSmallIcon
+        value: /FicsitFarming/Resources/RawResources/Dirt/UI/Icon_FF_Dirt_new.Icon_FF_Dirt_new
+      - path: mPersistentBigIcon
+        value: /FicsitFarming/Resources/RawResources/Dirt/UI/Icon_FF_Dirt_new.Icon_FF_Dirt_new
+
+  - id: Desc_PEPPlus_Dirt_Pure
+    parent: /PEP_Mod/BuildableResourceNodes/NodeBuildables/IronOre/Pure/SKBK_BuildDesc_IronOre_Pure.SKBK_BuildDesc_IronOre_Pure_C
+    properties:
+      - path: mDisplayName
+        value: "Dirt Node (Pure)"
+      - path: mDescription
+        value: "Compact 1x1 buildable Pure Dirt node. Place a Modular Miner on top to extract Dirt for Ficsit Farming."
+      - path: mBuildableClass
+        value: /Script/PEPPlus.PEPPlusDirtPureBuildable
+      - path: mSmallIcon
+        value: /FicsitFarming/Resources/RawResources/Dirt/UI/Icon_FF_Dirt_new.Icon_FF_Dirt_new
+      - path: mPersistentBigIcon
+        value: /FicsitFarming/Resources/RawResources/Dirt/UI/Icon_FF_Dirt_new.Icon_FF_Dirt_new
+
+  # --- Loam (Fertilized Dirt) ---
+  - id: Desc_PEPPlus_Loam_Impure
+    parent: /PEP_Mod/BuildableResourceNodes/NodeBuildables/IronOre/Impure/SKBK_BuildDesc_IronOre_Impure.SKBK_BuildDesc_IronOre_Impure_C
+    properties:
+      - path: mDisplayName
+        value: "Loam Node (Impure)"
+      - path: mDescription
+        value: "Compact 1x1 buildable Impure Loam (Fertilized Dirt) node for Modular Miners."
+      - path: mBuildableClass
+        value: /Script/PEPPlus.PEPPlusLoamImpureBuildable
+      - path: mSmallIcon
+        value: /FicsitFarming/Resources/RawResources/Dirt/UI/Icon_FF_Dirt_Fertilized.Icon_FF_Dirt_Fertilized
+      - path: mPersistentBigIcon
+        value: /FicsitFarming/Resources/RawResources/Dirt/UI/Icon_FF_Dirt_Fertilized.Icon_FF_Dirt_Fertilized
+
+  - id: Desc_PEPPlus_Loam_Normal
+    parent: /PEP_Mod/BuildableResourceNodes/NodeBuildables/IronOre/Normal/SKBK_BuildDesc_IronOre_Normal.SKBK_BuildDesc_IronOre_Normal_C
+    properties:
+      - path: mDisplayName
+        value: "Loam Node (Normal)"
+      - path: mDescription
+        value: "Compact 1x1 buildable Normal Loam (Fertilized Dirt) node for Modular Miners."
+      - path: mBuildableClass
+        value: /Script/PEPPlus.PEPPlusLoamNormalBuildable
+      - path: mSmallIcon
+        value: /FicsitFarming/Resources/RawResources/Dirt/UI/Icon_FF_Dirt_Fertilized.Icon_FF_Dirt_Fertilized
+      - path: mPersistentBigIcon
+        value: /FicsitFarming/Resources/RawResources/Dirt/UI/Icon_FF_Dirt_Fertilized.Icon_FF_Dirt_Fertilized
+
+  - id: Desc_PEPPlus_Loam_Pure
+    parent: /PEP_Mod/BuildableResourceNodes/NodeBuildables/IronOre/Pure/SKBK_BuildDesc_IronOre_Pure.SKBK_BuildDesc_IronOre_Pure_C
+    properties:
+      - path: mDisplayName
+        value: "Loam Node (Pure)"
+      - path: mDescription
+        value: "Compact 1x1 buildable Pure Loam (Fertilized Dirt) node for Modular Miners."
+      - path: mBuildableClass
+        value: /Script/PEPPlus.PEPPlusLoamPureBuildable
+      - path: mSmallIcon
+        value: /FicsitFarming/Resources/RawResources/Dirt/UI/Icon_FF_Dirt_Fertilized.Icon_FF_Dirt_Fertilized
+      - path: mPersistentBigIcon
+        value: /FicsitFarming/Resources/RawResources/Dirt/UI/Icon_FF_Dirt_Fertilized.Icon_FF_Dirt_Fertilized
+
+  # --- Peat (Wet Dirt) ---
+  - id: Desc_PEPPlus_Peat_Impure
+    parent: /PEP_Mod/BuildableResourceNodes/NodeBuildables/IronOre/Impure/SKBK_BuildDesc_IronOre_Impure.SKBK_BuildDesc_IronOre_Impure_C
+    properties:
+      - path: mDisplayName
+        value: "Peat Node (Impure)"
+      - path: mDescription
+        value: "Compact 1x1 buildable Impure Peat (Wet Dirt) node for Modular Miners."
+      - path: mBuildableClass
+        value: /Script/PEPPlus.PEPPlusPeatImpureBuildable
+      - path: mSmallIcon
+        value: /FicsitFarming/Resources/RawResources/Dirt/UI/Icon_FF_Dirt_Wet.Icon_FF_Dirt_Wet
+      - path: mPersistentBigIcon
+        value: /FicsitFarming/Resources/RawResources/Dirt/UI/Icon_FF_Dirt_Wet.Icon_FF_Dirt_Wet
+
+  - id: Desc_PEPPlus_Peat_Normal
+    parent: /PEP_Mod/BuildableResourceNodes/NodeBuildables/IronOre/Normal/SKBK_BuildDesc_IronOre_Normal.SKBK_BuildDesc_IronOre_Normal_C
+    properties:
+      - path: mDisplayName
+        value: "Peat Node (Normal)"
+      - path: mDescription
+        value: "Compact 1x1 buildable Normal Peat (Wet Dirt) node for Modular Miners."
+      - path: mBuildableClass
+        value: /Script/PEPPlus.PEPPlusPeatNormalBuildable
+      - path: mSmallIcon
+        value: /FicsitFarming/Resources/RawResources/Dirt/UI/Icon_FF_Dirt_Wet.Icon_FF_Dirt_Wet
+      - path: mPersistentBigIcon
+        value: /FicsitFarming/Resources/RawResources/Dirt/UI/Icon_FF_Dirt_Wet.Icon_FF_Dirt_Wet
+
+  - id: Desc_PEPPlus_Peat_Pure
+    parent: /PEP_Mod/BuildableResourceNodes/NodeBuildables/IronOre/Pure/SKBK_BuildDesc_IronOre_Pure.SKBK_BuildDesc_IronOre_Pure_C
+    properties:
+      - path: mDisplayName
+        value: "Peat Node (Pure)"
+      - path: mDescription
+        value: "Compact 1x1 buildable Pure Peat (Wet Dirt) node for Modular Miners."
+      - path: mBuildableClass
+        value: /Script/PEPPlus.PEPPlusPeatPureBuildable
+      - path: mSmallIcon
+        value: /FicsitFarming/Resources/RawResources/Dirt/UI/Icon_FF_Dirt_Wet.Icon_FF_Dirt_Wet
+      - path: mPersistentBigIcon
+        value: /FicsitFarming/Resources/RawResources/Dirt/UI/Icon_FF_Dirt_Wet.Icon_FF_Dirt_Wet
+
+  # --- Kerr Crystal ---
+  - id: Desc_PEPPlus_Kerr_Impure
+    parent: /PEP_Mod/BuildableResourceNodes/NodeBuildables/RawQuartz/Impure/SKBK_BuildDesc_RawQuartz_Impure.SKBK_BuildDesc_RawQuartz_Impure_C
+    properties:
+      - path: mDisplayName
+        value: "Kerr Crystal Node (Impure)"
+      - path: mDescription
+        value: "Compact 1x1 buildable Impure Kerr Crystal node. Place a Modular Miner on top to extract Kerr Crystal."
+      - path: mBuildableClass
+        value: /Script/PEPPlus.PEPPlusKerrImpureBuildable
+      - path: mSmallIcon
+        value: /KLib/Assets/Parts/Production/Crystals/Diamond/UI/IconDesc_Res_KerrCrystal_256.IconDesc_Res_KerrCrystal_256
+      - path: mPersistentBigIcon
+        value: /KLib/Assets/Parts/Production/Crystals/Diamond/UI/IconDesc_Res_KerrCrystal_256.IconDesc_Res_KerrCrystal_256
+
+  - id: Desc_PEPPlus_Kerr_Normal
+    parent: /PEP_Mod/BuildableResourceNodes/NodeBuildables/RawQuartz/Normal/SKBK_BuildDesc_RawQuartz_Normal.SKBK_BuildDesc_RawQuartz_Normal_C
+    properties:
+      - path: mDisplayName
+        value: "Kerr Crystal Node (Normal)"
+      - path: mDescription
+        value: "Compact 1x1 buildable Normal Kerr Crystal node. Place a Modular Miner on top to extract Kerr Crystal."
+      - path: mBuildableClass
+        value: /Script/PEPPlus.PEPPlusKerrNormalBuildable
+      - path: mSmallIcon
+        value: /KLib/Assets/Parts/Production/Crystals/Diamond/UI/IconDesc_Res_KerrCrystal_256.IconDesc_Res_KerrCrystal_256
+      - path: mPersistentBigIcon
+        value: /KLib/Assets/Parts/Production/Crystals/Diamond/UI/IconDesc_Res_KerrCrystal_256.IconDesc_Res_KerrCrystal_256
+
+  - id: Desc_PEPPlus_Kerr_Pure
+    parent: /PEP_Mod/BuildableResourceNodes/NodeBuildables/RawQuartz/Pure/SKBK_BuildDesc_RawQuartz_Pure.SKBK_BuildDesc_RawQuartz_Pure_C
+    properties:
+      - path: mDisplayName
+        value: "Kerr Crystal Node (Pure)"
+      - path: mDescription
+        value: "Compact 1x1 buildable Pure Kerr Crystal node. Place a Modular Miner on top to extract Kerr Crystal."
+      - path: mBuildableClass
+        value: /Script/PEPPlus.PEPPlusKerrPureBuildable
+      - path: mSmallIcon
+        value: /KLib/Assets/Parts/Production/Crystals/Diamond/UI/IconDesc_Res_KerrCrystal_256.IconDesc_Res_KerrCrystal_256
+      - path: mPersistentBigIcon
+        value: /KLib/Assets/Parts/Production/Crystals/Diamond/UI/IconDesc_Res_KerrCrystal_256.IconDesc_Res_KerrCrystal_256
+
+  # --- Crude Oil ---
+  - id: Desc_PEPPlus_Oil_Impure
+    parent: /PEP_Mod/BuildableResourceNodes/NodeBuildables/Coal/Impure/SKBK_BuildDesc_Coal_Impure.SKBK_BuildDesc_Coal_Impure_C
+    properties:
+      - path: mDisplayName
+        value: "Crude Oil Node (Impure)"
+      - path: mDescription
+        value: "Compact 1x1 buildable Impure Crude Oil node. Place an Oil Extractor on top and connect power and pipelines."
+      - path: mBuildableClass
+        value: /Script/PEPPlus.PEPPlusOilImpureBuildable
+      - path: mSmallIcon
+        value: /Game/FactoryGame/Resource/RawResources/CrudeOil/UI/LiquidOil_256.LiquidOil_256
+      - path: mPersistentBigIcon
+        value: /Game/FactoryGame/Resource/RawResources/CrudeOil/UI/LiquidOil_256.LiquidOil_256
+
+  - id: Desc_PEPPlus_Oil_Normal
+    parent: /PEP_Mod/BuildableResourceNodes/NodeBuildables/Coal/Normal/SKBK_BuildDesc_Coal_Normal.SKBK_BuildDesc_Coal_Normal_C
+    properties:
+      - path: mDisplayName
+        value: "Crude Oil Node (Normal)"
+      - path: mDescription
+        value: "Compact 1x1 buildable Normal Crude Oil node. Place an Oil Extractor on top and connect power and pipelines."
+      - path: mBuildableClass
+        value: /Script/PEPPlus.PEPPlusOilNormalBuildable
+      - path: mSmallIcon
+        value: /Game/FactoryGame/Resource/RawResources/CrudeOil/UI/LiquidOil_256.LiquidOil_256
+      - path: mPersistentBigIcon
+        value: /Game/FactoryGame/Resource/RawResources/CrudeOil/UI/LiquidOil_256.LiquidOil_256
+
+  - id: Desc_PEPPlus_Oil_Pure
+    parent: /PEP_Mod/BuildableResourceNodes/NodeBuildables/Coal/Pure/SKBK_BuildDesc_Coal_Pure.SKBK_BuildDesc_Coal_Pure_C
+    properties:
+      - path: mDisplayName
+        value: "Crude Oil Node (Pure)"
+      - path: mDescription
+        value: "Compact 1x1 buildable Pure Crude Oil node. Place an Oil Extractor on top and connect power and pipelines."
+      - path: mBuildableClass
+        value: /Script/PEPPlus.PEPPlusOilPureBuildable
+      - path: mSmallIcon
+        value: /Game/FactoryGame/Resource/RawResources/CrudeOil/UI/LiquidOil_256.LiquidOil_256
+      - path: mPersistentBigIcon
+        value: /Game/FactoryGame/Resource/RawResources/CrudeOil/UI/LiquidOil_256.LiquidOil_256
+
+  # --- Algal Mass (BioWater) ---
+  - id: Desc_PEPPlus_Algal_Impure
+    parent: /PEP_Mod/BuildableResourceNodes/NodeBuildables/IronOre/Impure/SKBK_BuildDesc_IronOre_Impure.SKBK_BuildDesc_IronOre_Impure_C
+    properties:
+      - path: mDisplayName
+        value: "Algal Mass Node (Impure)"
+      - path: mDescription
+        value: "Compact 1x1 buildable Impure Algal Mass reservoir. Place SF+'s Algal Mass Extractor on top and connect power and pipelines."
+      - path: mBuildableClass
+        value: /Script/PEPPlus.PEPPlusAlgalImpureBuildable
+      - path: mSmallIcon
+        value: /KLib/Assets/Ressources/Raw/Fluids/UI/LiquidBioWater.LiquidBioWater
+      - path: mPersistentBigIcon
+        value: /KLib/Assets/Ressources/Raw/Fluids/UI/LiquidBioWater.LiquidBioWater
+
+  - id: Desc_PEPPlus_Algal_Normal
+    parent: /PEP_Mod/BuildableResourceNodes/NodeBuildables/IronOre/Normal/SKBK_BuildDesc_IronOre_Normal.SKBK_BuildDesc_IronOre_Normal_C
+    properties:
+      - path: mDisplayName
+        value: "Algal Mass Node (Normal)"
+      - path: mDescription
+        value: "Compact 1x1 buildable Normal Algal Mass reservoir. Place SF+'s Algal Mass Extractor on top and connect power and pipelines."
+      - path: mBuildableClass
+        value: /Script/PEPPlus.PEPPlusAlgalNormalBuildable
+      - path: mSmallIcon
+        value: /KLib/Assets/Ressources/Raw/Fluids/UI/LiquidBioWater.LiquidBioWater
+      - path: mPersistentBigIcon
+        value: /KLib/Assets/Ressources/Raw/Fluids/UI/LiquidBioWater.LiquidBioWater
+
+  - id: Desc_PEPPlus_Algal_Pure
+    parent: /PEP_Mod/BuildableResourceNodes/NodeBuildables/IronOre/Pure/SKBK_BuildDesc_IronOre_Pure.SKBK_BuildDesc_IronOre_Pure_C
+    properties:
+      - path: mDisplayName
+        value: "Algal Mass Node (Pure)"
+      - path: mDescription
+        value: "Compact 1x1 buildable Pure Algal Mass reservoir. Place SF+'s Algal Mass Extractor on top and connect power and pipelines."
+      - path: mBuildableClass
+        value: /Script/PEPPlus.PEPPlusAlgalPureBuildable
+      - path: mSmallIcon
+        value: /KLib/Assets/Ressources/Raw/Fluids/UI/LiquidBioWater.LiquidBioWater
+      - path: mPersistentBigIcon
+        value: /KLib/Assets/Ressources/Raw/Fluids/UI/LiquidBioWater.LiquidBioWater

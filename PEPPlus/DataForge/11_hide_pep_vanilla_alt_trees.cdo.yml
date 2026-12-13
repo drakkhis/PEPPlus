@@ -1,0 +1,61 @@
+# Two-layer fallback matching SF+'s hidden_vanilla_research_trees.cdo.yml so no
+# blank or stale MAM tabs remain for PEP's 8 vanilla Alternate-Recipe trees or
+# the unused Hard Drive MAM scanner tree (even on existing saves).
+type: cdo
+conditions:
+  hasMod:
+    - PEP_Mod
+    - SatisfactoryPlus
+    - KDataForge
+    - KLib
+patches:
+  - target:
+      - /PEP_Mod/CollectableReplacements/HardDriveResearch/SKBK_BPD_ResearchTree_Alt_Circuits.SKBK_BPD_ResearchTree_Alt_Circuits_C
+      - /PEP_Mod/CollectableReplacements/HardDriveResearch/SKBK_BPD_ResearchTree_Alt_Ingots.SKBK_BPD_ResearchTree_Alt_Ingots_C
+      - /PEP_Mod/CollectableReplacements/HardDriveResearch/SKBK_BPD_ResearchTree_Alt_Intermediates.SKBK_BPD_ResearchTree_Alt_Intermediates_C
+      - /PEP_Mod/CollectableReplacements/HardDriveResearch/SKBK_BPD_ResearchTree_Alt_Motors.SKBK_BPD_ResearchTree_Alt_Motors_C
+      - /PEP_Mod/CollectableReplacements/HardDriveResearch/SKBK_BPD_ResearchTree_Alt_OilBased.SKBK_BPD_ResearchTree_Alt_OilBased_C
+      - /PEP_Mod/CollectableReplacements/HardDriveResearch/SKBK_BPD_ResearchTree_Alt_Project_Assembly.SKBK_BPD_ResearchTree_Alt_Project_Assembly_C
+      - /PEP_Mod/CollectableReplacements/HardDriveResearch/SKBK_BPD_ResearchTree_Alt_Radioactive.SKBK_BPD_ResearchTree_Alt_Radioactive_C
+      - /PEP_Mod/CollectableReplacements/HardDriveResearch/SKBK_BPD_ResearchTree_Alt_Rocks.SKBK_BPD_ResearchTree_Alt_Rocks_C
+    properties:
+      - path: mDisplayName
+        value: ''
+      - path: mNodes
+        value: []
+      - path: mPostUnlockDescription
+        value: ''
+      - path: mPreUnlockDescription
+        value: ''
+      - path: mPreUnlockDisplayName
+        value: ''
+  - target: /Game/FactoryGame/Schematics/Research/BPD_ResearchTree_HardDrive.BPD_ResearchTree_HardDrive_C
+    properties:
+      - path: mDisplayName
+        value: ''
+      - path: mNodes
+        value: []
+      - path: mPostUnlockDescription
+        value: ''
+      - path: mPreUnlockDescription
+        value: ''
+      - path: mPreUnlockDisplayName
+        value: ''
+      - path: mUnlockDependencies
+        value:
+          - class: /Game/FactoryGame/AvailabilityDependencies/BP_ItemPickedUpDependency.BP_ItemPickedUpDependency_C
+            properties:
+              - path: mItems
+                value:
+                  /Game/FactoryGame/Resource/FilteringRules/Desc_None.Desc_None_C: 45245
+              - path: mRequireAllItemsToBePickedUp
+                value: false
+      - path: mVisibilityDependencies
+        value:
+          - class: /Game/FactoryGame/AvailabilityDependencies/BP_ItemPickedUpDependency.BP_ItemPickedUpDependency_C
+            properties:
+              - path: mItems
+                value:
+                  /Game/FactoryGame/Resource/FilteringRules/Desc_None.Desc_None_C: 45245
+              - path: mRequireAllItemsToBePickedUp
+                value: false

@@ -1,0 +1,83 @@
+# HUB milestones unlocking creatureless Biofabrication (Tier 2) and Power Slug DNA
+# starter cultures (Tier 3) for SF+'s Alien, Evolution, and Power Slugs MAM trees.
+type: schematic
+conditions:
+  hasMod:
+    - PEP_Mod
+    - SatisfactoryPlus
+    - KDataForge
+    - KLib
+    - FicsitFarming
+schematics:
+  - id: Milestone_PEPPlus_Biofabrication
+    parent: /Script/FactoryGame.FGSchematic
+    register: true
+    properties:
+      - path: mType
+        value: EST_Milestone
+      - path: mDisplayName
+        value: "PEP Plus: Skyblock Biofabrication"
+      - path: mDescription
+        value: "Synthesize Alien Protein and Hog Remains from Biomass and Water so Alien & Evolution MAM trees can progress without wild fauna."
+      - path: mTechTier
+        value: 2
+      - path: mTimeToComplete
+        value: 10.0
+      - path: mMenuPriority
+        value: 96.0
+      - path: mSmallSchematicIcon
+        value: /Game/FactoryGame/Resource/Parts/AlienProtein/UI/IconDesc_AlienProtein_256.IconDesc_AlienProtein_256
+      - path: mSchematicIcon.ResourceObject
+        value: /Game/FactoryGame/Resource/Parts/AlienProtein/UI/IconDesc_AlienProtein_256.IconDesc_AlienProtein_256
+      - path: mCost
+        value:
+          - ItemClass: /Game/FactoryGame/Resource/Parts/GenericBiomass/Desc_GenericBiomass.Desc_GenericBiomass_C
+            Amount: 150
+          - ItemClass: /Game/FactoryGame/Resource/Parts/IronPlate/Desc_IronPlate.Desc_IronPlate_C
+            Amount: 100
+          - ItemClass: /Game/FactoryGame/Resource/Parts/CopperSheet/Desc_CopperSheet.Desc_CopperSheet_C
+            Amount: 50
+    unlocks:
+      - class: /Game/FactoryGame/Unlocks/BP_UnlockRecipe.BP_UnlockRecipe_C
+        properties:
+          - path: mRecipes
+            value:
+              - /KDataForge/Gen/PEPPlus.Gen_PEPPlus_Recipe_PEPPlus_Bio_AlienProtein
+              - /KDataForge/Gen/PEPPlus.Gen_PEPPlus_Recipe_PEPPlus_Bio_HogRemains
+
+  - id: Milestone_PEPPlus_SlugDNA_Starter
+    parent: /Script/FactoryGame.FGSchematic
+    register: true
+    properties:
+      - path: mType
+        value: EST_Milestone
+      - path: mDisplayName
+        value: "PEP Plus: Power Slug DNA Synthesis"
+      - path: mDescription
+        value: "Synthesize Blue, Yellow, and Purple Power Slug Egg DNA from Power Shards and Alien Protein to kick-start SF+'s Slug Hatchery on Skyblock."
+      - path: mTechTier
+        value: 3
+      - path: mTimeToComplete
+        value: 15.0
+      - path: mMenuPriority
+        value: 96.0
+      - path: mSmallSchematicIcon
+        value: /KLib/Assets/Buildings/SlugHatching/UI/IconDesc_Hatchery_256.IconDesc_Hatchery_256
+      - path: mSchematicIcon.ResourceObject
+        value: /KLib/Assets/Buildings/SlugHatching/UI/IconDesc_Hatchery_256.IconDesc_Hatchery_256
+      - path: mCost
+        value:
+          - ItemClass: /Game/FactoryGame/Resource/Parts/AlienProtein/Desc_AlienProtein.Desc_AlienProtein_C
+            Amount: 25
+          - ItemClass: /Game/FactoryGame/Resource/Parts/IronPlateReinforced/Desc_IronPlateReinforced.Desc_IronPlateReinforced_C
+            Amount: 25
+          - ItemClass: /Game/FactoryGame/Resource/Parts/Rotor/Desc_Rotor.Desc_Rotor_C
+            Amount: 25
+    unlocks:
+      - class: /Game/FactoryGame/Unlocks/BP_UnlockRecipe.BP_UnlockRecipe_C
+        properties:
+          - path: mRecipes
+            value:
+              - /KDataForge/Gen/PEPPlus.Gen_PEPPlus_Recipe_PEPPlus_SlugDNA_Blue
+              - /KDataForge/Gen/PEPPlus.Gen_PEPPlus_Recipe_PEPPlus_SlugDNA_Yellow
+              - /KDataForge/Gen/PEPPlus.Gen_PEPPlus_Recipe_PEPPlus_SlugDNA_Purple

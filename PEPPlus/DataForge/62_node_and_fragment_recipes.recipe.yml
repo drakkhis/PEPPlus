@@ -1,0 +1,413 @@
+# Fragment crafting recipes (6) and Build Gun node construction recipes (18)
+# for PEP Plus buildable resource nodes (Dirt, Loam, Peat, Kerr Crystal, Crude Oil, Algal Mass).
+type: recipe
+conditions:
+  hasMod:
+    - PEP_Mod
+    - SatisfactoryPlus
+    - KDataForge
+    - KLib
+    - KModelLib
+    - FicsitFarming
+recipes:
+  # =========================================================================
+  # Fragment Production Recipes
+  # =========================================================================
+  - id: Recipe_PEPPlus_Frag_Dirt
+    properties:
+      - path: mDisplayName
+        value: "Dirt Node Fragment"
+      - path: mManufactoringDuration
+        value: 4.0
+      - path: mProducedIn
+        value:
+          - /Game/FactoryGame/Buildable/Factory/ConstructorMk1/Build_ConstructorMk1.Build_ConstructorMk1_C
+      - path: mIngredients
+        value:
+          - ItemClass: /FicsitFarming/Resources/RawResources/Dirt/Desc_FF_Dirt.Desc_FF_Dirt_C
+            Amount: 20
+      - path: mProduct
+        value:
+          - ItemClass: /KDataForge/Gen/PEPPlus.Gen_PEPPlus_Frag_Dirt
+            Amount: 1
+
+  - id: Recipe_PEPPlus_Frag_Loam
+    properties:
+      - path: mDisplayName
+        value: "Loam Node Fragment"
+      - path: mManufactoringDuration
+        value: 4.0
+      - path: mProducedIn
+        value:
+          - /Game/FactoryGame/Buildable/Factory/ConstructorMk1/Build_ConstructorMk1.Build_ConstructorMk1_C
+      - path: mIngredients
+        value:
+          - ItemClass: /FicsitFarming/Resources/RawResources/Dirt/Desc_FF_Dirt_Fertilized.Desc_FF_Dirt_Fertilized_C
+            Amount: 20
+      - path: mProduct
+        value:
+          - ItemClass: /KDataForge/Gen/PEPPlus.Gen_PEPPlus_Frag_Loam
+            Amount: 1
+
+  - id: Recipe_PEPPlus_Frag_Peat
+    properties:
+      - path: mDisplayName
+        value: "Peat Node Fragment"
+      - path: mManufactoringDuration
+        value: 4.0
+      - path: mProducedIn
+        value:
+          - /Game/FactoryGame/Buildable/Factory/ConstructorMk1/Build_ConstructorMk1.Build_ConstructorMk1_C
+      - path: mIngredients
+        value:
+          - ItemClass: /FicsitFarming/Resources/RawResources/Dirt/Desc_FF_Dirt_Wet.Desc_FF_Dirt_Wet_C
+            Amount: 20
+      - path: mProduct
+        value:
+          - ItemClass: /KDataForge/Gen/PEPPlus.Gen_PEPPlus_Frag_Peat
+            Amount: 1
+
+  - id: Recipe_PEPPlus_Frag_Kerr
+    properties:
+      - path: mDisplayName
+        value: "Kerr Crystal Node Fragment"
+      - path: mManufactoringDuration
+        value: 4.0
+      - path: mProducedIn
+        value:
+          - /Game/FactoryGame/Buildable/Factory/ConstructorMk1/Build_ConstructorMk1.Build_ConstructorMk1_C
+      - path: mIngredients
+        value:
+          - ItemClass: /KLib/Assets/Ressources/Raw/Nodes/QuantumCystal/Res_KerrCrystal.Res_KerrCrystal_C
+            Amount: 20
+      - path: mProduct
+        value:
+          - ItemClass: /KDataForge/Gen/PEPPlus.Gen_PEPPlus_Frag_Kerr
+            Amount: 1
+
+  - id: Recipe_PEPPlus_Frag_Oil
+    properties:
+      - path: mDisplayName
+        value: "Crude Oil Node Fragment"
+      - path: mManufactoringDuration
+        value: 4.0
+      - path: mProducedIn
+        value:
+          - /Game/FactoryGame/Buildable/Factory/OilRefinery/Build_OilRefinery.Build_OilRefinery_C
+      - path: mIngredients
+        value:
+          - ItemClass: /Game/FactoryGame/Resource/RawResources/CrudeOil/Desc_LiquidOil.Desc_LiquidOil_C
+            Amount: 10000
+      - path: mProduct
+        value:
+          - ItemClass: /KDataForge/Gen/PEPPlus.Gen_PEPPlus_Frag_Oil
+            Amount: 1
+
+  - id: Recipe_PEPPlus_Frag_Algal
+    properties:
+      - path: mDisplayName
+        value: "Algal Mass Node Fragment"
+      - path: mManufactoringDuration
+        value: 4.0
+      - path: mProducedIn
+        value:
+          - /Game/FactoryGame/Buildable/Factory/OilRefinery/Build_OilRefinery.Build_OilRefinery_C
+      - path: mIngredients
+        value:
+          - ItemClass: /KLib/Assets/Ressources/Raw/Ores/Fluids/BioWater/Res_LiquidBioWater.Res_LiquidBioWater_C
+            Amount: 10000
+      - path: mProduct
+        value:
+          - ItemClass: /KDataForge/Gen/PEPPlus.Gen_PEPPlus_Frag_Algal
+            Amount: 1
+
+  # =========================================================================
+  # Build Gun Node Construction Recipes (20 Impure / 50 Normal / 100 Pure)
+  # =========================================================================
+  - id: Recipe_Build_PEPPlus_Dirt_Impure
+    properties:
+      - path: mDisplayName
+        value: "Dirt Node (Impure)"
+      - path: mProducedIn
+        value:
+          - /Game/FactoryGame/Equipment/BuildGun/BP_BuildGun.BP_BuildGun_C
+      - path: mIngredients
+        value:
+          - ItemClass: /KDataForge/Gen/PEPPlus.Gen_PEPPlus_Frag_Dirt
+            Amount: 20
+      - path: mProduct
+        value:
+          - ItemClass: /KDataForge/Gen/PEPPlus.Gen_PEPPlus_Desc_PEPPlus_Dirt_Impure
+            Amount: 1
+
+  - id: Recipe_Build_PEPPlus_Dirt_Normal
+    properties:
+      - path: mDisplayName
+        value: "Dirt Node (Normal)"
+      - path: mProducedIn
+        value:
+          - /Game/FactoryGame/Equipment/BuildGun/BP_BuildGun.BP_BuildGun_C
+      - path: mIngredients
+        value:
+          - ItemClass: /KDataForge/Gen/PEPPlus.Gen_PEPPlus_Frag_Dirt
+            Amount: 50
+      - path: mProduct
+        value:
+          - ItemClass: /KDataForge/Gen/PEPPlus.Gen_PEPPlus_Desc_PEPPlus_Dirt_Normal
+            Amount: 1
+
+  - id: Recipe_Build_PEPPlus_Dirt_Pure
+    properties:
+      - path: mDisplayName
+        value: "Dirt Node (Pure)"
+      - path: mProducedIn
+        value:
+          - /Game/FactoryGame/Equipment/BuildGun/BP_BuildGun.BP_BuildGun_C
+      - path: mIngredients
+        value:
+          - ItemClass: /KDataForge/Gen/PEPPlus.Gen_PEPPlus_Frag_Dirt
+            Amount: 100
+      - path: mProduct
+        value:
+          - ItemClass: /KDataForge/Gen/PEPPlus.Gen_PEPPlus_Desc_PEPPlus_Dirt_Pure
+            Amount: 1
+
+  - id: Recipe_Build_PEPPlus_Loam_Impure
+    properties:
+      - path: mDisplayName
+        value: "Loam Node (Impure)"
+      - path: mProducedIn
+        value:
+          - /Game/FactoryGame/Equipment/BuildGun/BP_BuildGun.BP_BuildGun_C
+      - path: mIngredients
+        value:
+          - ItemClass: /KDataForge/Gen/PEPPlus.Gen_PEPPlus_Frag_Loam
+            Amount: 20
+      - path: mProduct
+        value:
+          - ItemClass: /KDataForge/Gen/PEPPlus.Gen_PEPPlus_Desc_PEPPlus_Loam_Impure
+            Amount: 1
+
+  - id: Recipe_Build_PEPPlus_Loam_Normal
+    properties:
+      - path: mDisplayName
+        value: "Loam Node (Normal)"
+      - path: mProducedIn
+        value:
+          - /Game/FactoryGame/Equipment/BuildGun/BP_BuildGun.BP_BuildGun_C
+      - path: mIngredients
+        value:
+          - ItemClass: /KDataForge/Gen/PEPPlus.Gen_PEPPlus_Frag_Loam
+            Amount: 50
+      - path: mProduct
+        value:
+          - ItemClass: /KDataForge/Gen/PEPPlus.Gen_PEPPlus_Desc_PEPPlus_Loam_Normal
+            Amount: 1
+
+  - id: Recipe_Build_PEPPlus_Loam_Pure
+    properties:
+      - path: mDisplayName
+        value: "Loam Node (Pure)"
+      - path: mProducedIn
+        value:
+          - /Game/FactoryGame/Equipment/BuildGun/BP_BuildGun.BP_BuildGun_C
+      - path: mIngredients
+        value:
+          - ItemClass: /KDataForge/Gen/PEPPlus.Gen_PEPPlus_Frag_Loam
+            Amount: 100
+      - path: mProduct
+        value:
+          - ItemClass: /KDataForge/Gen/PEPPlus.Gen_PEPPlus_Desc_PEPPlus_Loam_Pure
+            Amount: 1
+
+  - id: Recipe_Build_PEPPlus_Peat_Impure
+    properties:
+      - path: mDisplayName
+        value: "Peat Node (Impure)"
+      - path: mProducedIn
+        value:
+          - /Game/FactoryGame/Equipment/BuildGun/BP_BuildGun.BP_BuildGun_C
+      - path: mIngredients
+        value:
+          - ItemClass: /KDataForge/Gen/PEPPlus.Gen_PEPPlus_Frag_Peat
+            Amount: 20
+      - path: mProduct
+        value:
+          - ItemClass: /KDataForge/Gen/PEPPlus.Gen_PEPPlus_Desc_PEPPlus_Peat_Impure
+            Amount: 1
+
+  - id: Recipe_Build_PEPPlus_Peat_Normal
+    properties:
+      - path: mDisplayName
+        value: "Peat Node (Normal)"
+      - path: mProducedIn
+        value:
+          - /Game/FactoryGame/Equipment/BuildGun/BP_BuildGun.BP_BuildGun_C
+      - path: mIngredients
+        value:
+          - ItemClass: /KDataForge/Gen/PEPPlus.Gen_PEPPlus_Frag_Peat
+            Amount: 50
+      - path: mProduct
+        value:
+          - ItemClass: /KDataForge/Gen/PEPPlus.Gen_PEPPlus_Desc_PEPPlus_Peat_Normal
+            Amount: 1
+
+  - id: Recipe_Build_PEPPlus_Peat_Pure
+    properties:
+      - path: mDisplayName
+        value: "Peat Node (Pure)"
+      - path: mProducedIn
+        value:
+          - /Game/FactoryGame/Equipment/BuildGun/BP_BuildGun.BP_BuildGun_C
+      - path: mIngredients
+        value:
+          - ItemClass: /KDataForge/Gen/PEPPlus.Gen_PEPPlus_Frag_Peat
+            Amount: 100
+      - path: mProduct
+        value:
+          - ItemClass: /KDataForge/Gen/PEPPlus.Gen_PEPPlus_Desc_PEPPlus_Peat_Pure
+            Amount: 1
+
+  - id: Recipe_Build_PEPPlus_Kerr_Impure
+    properties:
+      - path: mDisplayName
+        value: "Kerr Crystal Node (Impure)"
+      - path: mProducedIn
+        value:
+          - /Game/FactoryGame/Equipment/BuildGun/BP_BuildGun.BP_BuildGun_C
+      - path: mIngredients
+        value:
+          - ItemClass: /KDataForge/Gen/PEPPlus.Gen_PEPPlus_Frag_Kerr
+            Amount: 20
+      - path: mProduct
+        value:
+          - ItemClass: /KDataForge/Gen/PEPPlus.Gen_PEPPlus_Desc_PEPPlus_Kerr_Impure
+            Amount: 1
+
+  - id: Recipe_Build_PEPPlus_Kerr_Normal
+    properties:
+      - path: mDisplayName
+        value: "Kerr Crystal Node (Normal)"
+      - path: mProducedIn
+        value:
+          - /Game/FactoryGame/Equipment/BuildGun/BP_BuildGun.BP_BuildGun_C
+      - path: mIngredients
+        value:
+          - ItemClass: /KDataForge/Gen/PEPPlus.Gen_PEPPlus_Frag_Kerr
+            Amount: 50
+      - path: mProduct
+        value:
+          - ItemClass: /KDataForge/Gen/PEPPlus.Gen_PEPPlus_Desc_PEPPlus_Kerr_Normal
+            Amount: 1
+
+  - id: Recipe_Build_PEPPlus_Kerr_Pure
+    properties:
+      - path: mDisplayName
+        value: "Kerr Crystal Node (Pure)"
+      - path: mProducedIn
+        value:
+          - /Game/FactoryGame/Equipment/BuildGun/BP_BuildGun.BP_BuildGun_C
+      - path: mIngredients
+        value:
+          - ItemClass: /KDataForge/Gen/PEPPlus.Gen_PEPPlus_Frag_Kerr
+            Amount: 100
+      - path: mProduct
+        value:
+          - ItemClass: /KDataForge/Gen/PEPPlus.Gen_PEPPlus_Desc_PEPPlus_Kerr_Pure
+            Amount: 1
+
+  - id: Recipe_Build_PEPPlus_Oil_Impure
+    properties:
+      - path: mDisplayName
+        value: "Crude Oil Node (Impure)"
+      - path: mProducedIn
+        value:
+          - /Game/FactoryGame/Equipment/BuildGun/BP_BuildGun.BP_BuildGun_C
+      - path: mIngredients
+        value:
+          - ItemClass: /KDataForge/Gen/PEPPlus.Gen_PEPPlus_Frag_Oil
+            Amount: 20
+      - path: mProduct
+        value:
+          - ItemClass: /KDataForge/Gen/PEPPlus.Gen_PEPPlus_Desc_PEPPlus_Oil_Impure
+            Amount: 1
+
+  - id: Recipe_Build_PEPPlus_Oil_Normal
+    properties:
+      - path: mDisplayName
+        value: "Crude Oil Node (Normal)"
+      - path: mProducedIn
+        value:
+          - /Game/FactoryGame/Equipment/BuildGun/BP_BuildGun.BP_BuildGun_C
+      - path: mIngredients
+        value:
+          - ItemClass: /KDataForge/Gen/PEPPlus.Gen_PEPPlus_Frag_Oil
+            Amount: 50
+      - path: mProduct
+        value:
+          - ItemClass: /KDataForge/Gen/PEPPlus.Gen_PEPPlus_Desc_PEPPlus_Oil_Normal
+            Amount: 1
+
+  - id: Recipe_Build_PEPPlus_Oil_Pure
+    properties:
+      - path: mDisplayName
+        value: "Crude Oil Node (Pure)"
+      - path: mProducedIn
+        value:
+          - /Game/FactoryGame/Equipment/BuildGun/BP_BuildGun.BP_BuildGun_C
+      - path: mIngredients
+        value:
+          - ItemClass: /KDataForge/Gen/PEPPlus.Gen_PEPPlus_Frag_Oil
+            Amount: 100
+      - path: mProduct
+        value:
+          - ItemClass: /KDataForge/Gen/PEPPlus.Gen_PEPPlus_Desc_PEPPlus_Oil_Pure
+            Amount: 1
+
+  - id: Recipe_Build_PEPPlus_Algal_Impure
+    properties:
+      - path: mDisplayName
+        value: "Algal Mass Node (Impure)"
+      - path: mProducedIn
+        value:
+          - /Game/FactoryGame/Equipment/BuildGun/BP_BuildGun.BP_BuildGun_C
+      - path: mIngredients
+        value:
+          - ItemClass: /KDataForge/Gen/PEPPlus.Gen_PEPPlus_Frag_Algal
+            Amount: 20
+      - path: mProduct
+        value:
+          - ItemClass: /KDataForge/Gen/PEPPlus.Gen_PEPPlus_Desc_PEPPlus_Algal_Impure
+            Amount: 1
+
+  - id: Recipe_Build_PEPPlus_Algal_Normal
+    properties:
+      - path: mDisplayName
+        value: "Algal Mass Node (Normal)"
+      - path: mProducedIn
+        value:
+          - /Game/FactoryGame/Equipment/BuildGun/BP_BuildGun.BP_BuildGun_C
+      - path: mIngredients
+        value:
+          - ItemClass: /KDataForge/Gen/PEPPlus.Gen_PEPPlus_Frag_Algal
+            Amount: 50
+      - path: mProduct
+        value:
+          - ItemClass: /KDataForge/Gen/PEPPlus.Gen_PEPPlus_Desc_PEPPlus_Algal_Normal
+            Amount: 1
+
+  - id: Recipe_Build_PEPPlus_Algal_Pure
+    properties:
+      - path: mDisplayName
+        value: "Algal Mass Node (Pure)"
+      - path: mProducedIn
+        value:
+          - /Game/FactoryGame/Equipment/BuildGun/BP_BuildGun.BP_BuildGun_C
+      - path: mIngredients
+        value:
+          - ItemClass: /KDataForge/Gen/PEPPlus.Gen_PEPPlus_Frag_Algal
+            Amount: 100
+      - path: mProduct
+        value:
+          - ItemClass: /KDataForge/Gen/PEPPlus.Gen_PEPPlus_Desc_PEPPlus_Algal_Pure
+            Amount: 1

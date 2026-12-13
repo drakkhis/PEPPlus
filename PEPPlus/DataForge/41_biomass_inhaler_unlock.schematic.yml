@@ -1,0 +1,18 @@
+# Restore PEP's Skyblock-craftable Medicinal Inhaler (SKBK_Recipie_BiomassInhaler,
+# "Vegan Inhaler": 42x Raw Biomass -> 3x Desc_Medkit) after removing PEP's
+# SKBK_BPD_ResearchTree_Alt_OilBased MAM tree (which hosted SKBK_T5_Schematic_PPE).
+# Attached to SF+'s ResearchTree_Evo Gas Mask Filter node (100x Fabric, Tier 5)
+# so it matches PEP's original 100x Fabric cost without bypassing SF+'s Gas Mask,
+# Parachute, or Tier 7 Hazmat Suit progression.
+type: schematic
+conditions:
+  hasMod:
+    - PEP_Mod
+    - SatisfactoryPlus
+    - KDataForge
+    - KLib
+schematics:
+  - class: /SatisfactoryPlus/Content/SchematicManager/MAM/Schematics/Evo/Schematic_Trees_Evo_Mush_4_0.Schematic_Trees_Evo_Mush_4_0_C
+    register: false
+    recipes:
+      - /PEP_Mod/BuildableResourceNodes/NodeBuildables/Biomass/SKBK_Recipie_BiomassInhaler.SKBK_Recipie_BiomassInhaler_C

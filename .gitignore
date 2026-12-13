@@ -1,0 +1,9 @@
+build/
+dist/
+*.smod
+*.zip
+PEPPlus/Binaries/
+PEPPlus/Intermediate/
+PEPPlus/Saved/
+__pycache__/
+*.pyc

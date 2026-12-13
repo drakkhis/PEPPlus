@@ -1,0 +1,79 @@
+# Bridge SF+'s Tier 2 Aurovite (Caterium) progression with PEP buildable nodes.
+# SF+ unlocks Aurovite Ore (Desc_OreGold) scanning in Schematic_SF+_T2_1 and
+# requires 50x Quickwire (Desc_HighSpeedWire) in Schematic_SF+_T2_3, whereas PEP
+# bundles Impure Caterium nodes into Tier 3 (SKBK_Tier3_IntermediateResourceNodes).
+# A dedicated Tier 2 HUB milestone works on both fresh saves and existing saves
+# (even if Schematic_SF+_T2_1 was already purchased) and does not require SkyblockPlus.
+type: schematic
+conditions:
+  hasMod:
+    - PEP_Mod
+    - SatisfactoryPlus
+    - KDataForge
+    - KLib
+schematics:
+  - id: Milestone_Aurovite_Impure_T2
+    parent: /Script/FactoryGame.FGSchematic
+    register: true
+    properties:
+      - path: mDisplayName
+        value: "Skyblock Aurovite Starter"
+      - path: mDescription
+        value: >-
+          Unlocks Impure Aurovite (Caterium) Ore nodes, the Constructor fragment recipe,
+          and Aurovite node scanning for Tier 2 Quickwire progression. One-time reward:
+          20 Aurovite Ore Node Fragments delivered to your HUB Personal Storage Box (or
+          a crate beside the HUB if full), enough to build one Impure node. Expand using
+          fragments crafted from mined Aurovite Ore (50 ore per fragment); Normal and
+          Pure upgrades remain in PEP Tiers 5 and 7.
+      - path: mType
+        value: EST_Milestone
+      - path: mTechTier
+        value: 2
+      - path: mTimeToComplete
+        value: 180.0
+      - path: mMenuPriority
+        value: 52.0
+      - path: mIsPlayerSpecific
+        value: false
+      - path: mSmallSchematicIcon
+        value: /KLib/Assets/Ressources/Raw/Nodes/Satmonium/UI/Icon_SatmoniumOre_256.Icon_SatmoniumOre_256
+      - path: mSchematicIcon.ResourceObject
+        value: /KLib/Assets/Ressources/Raw/Nodes/Satmonium/UI/Icon_SatmoniumOre_256.Icon_SatmoniumOre_256
+      - path: mSchematicDependencies
+        value: []
+      - path: mHiddenUntilDependenciesMet
+        value: false
+      - path: mDependenciesBlocksSchematicAccess
+        value: false
+      - path: mCost
+        value:
+          - ItemClass: /Game/FactoryGame/Resource/Parts/IronPlate/Desc_IronPlate.Desc_IronPlate_C
+            Amount: 100
+          - ItemClass: /Game/FactoryGame/Resource/Parts/Wire/Desc_Wire.Desc_Wire_C
+            Amount: 150
+          - ItemClass: /Game/FactoryGame/Resource/Parts/Cement/Desc_Cement.Desc_Cement_C
+            Amount: 100
+          - ItemClass: /Game/FactoryGame/Resource/Parts/IronPlateReinforced/Desc_IronPlateReinforced.Desc_IronPlateReinforced_C
+            Amount: 15
+    unlocks:
+      - class: /Game/FactoryGame/Unlocks/BP_UnlockRecipe.BP_UnlockRecipe_C
+        properties:
+          - path: mRecipes
+            value:
+              - /PEP_Mod/BuildableResourceNodes/NodeBuildables/CateriumOre/Impure/SKBK_BuildRecipe_CateriumOreNode_Impure.SKBK_BuildRecipe_CateriumOreNode_Impure_C
+              - /PEP_Mod/BuildableResourceNodes/Items/Recipies/SKBK_ItemRecipe_CateriumNodeFragment.SKBK_ItemRecipe_CateriumNodeFragment_C
+      - class: /Game/FactoryGame/Unlocks/BP_UnlockScannableResource.BP_UnlockScannableResource_C
+        properties:
+          - path: mResourcePairsToAddToScanner
+            value:
+              - ResourceDescriptor: /Game/FactoryGame/Resource/RawResources/OreGold/Desc_OreGold.Desc_OreGold_C
+                ResourceNodeType: Node
+      - class: /KLib/Unlocks/BP_GiveToPlayersUnlock.BP_GiveToPlayersUnlock_C
+        properties:
+          - path: bCanRepeat
+            value: false
+          - path: mAmounts
+            value:
+              - ItemClass: /PEP_Mod/BuildableResourceNodes/Items/SKBK_ItemDesc_CateriumNodeFragment.SKBK_ItemDesc_CateriumNodeFragment_C
+                Amount: 20

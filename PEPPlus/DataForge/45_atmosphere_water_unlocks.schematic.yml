@@ -1,0 +1,25 @@
+# Align PEP's Atmosphere Collector Water progression with SF+'s Water Extractors:
+# - Tier 2 (Schematic_SF+_T2_6, Mini Water Extractor): unlocks Atmosphere Collector +
+#   75 m³/min Harvest Water (Low Output) at 5 MW.
+# - Tier 4 (Schematic_SF+_T4_3, Water Extractor): unlocks 180 m³/min Harvest Water
+#   (High Output) at 15 MW.
+# PEP's Tier 3 SKBK_Tier3_IntermediateResourceNodes and Tier 8 Nitrogen Gas recipes
+# remain untouched.
+type: schematic
+conditions:
+  hasMod:
+    - PEP_Mod
+    - SatisfactoryPlus
+    - KDataForge
+    - KLib
+schematics:
+  - class: /SatisfactoryPlus/Content/SchematicManager/Schematics/Milestones/T2/Schematic_SF+_T2_6.Schematic_SF+_T2_6_C
+    register: false
+    recipes:
+      - /PEP_Mod/BuildableResourceNodes/Buildings/AtmoExtractor/SKBK_BuildRecipe_AtmosphereExtractor_MK1.SKBK_BuildRecipe_AtmosphereExtractor_MK1_C
+      - /PEP_Mod/BuildableResourceNodes/Fluids/SKBK_Recipe_HarvestWater.SKBK_Recipe_HarvestWater_C
+
+  - class: /SatisfactoryPlus/Content/SchematicManager/Schematics/Milestones/T4/Schematic_SF+_T4_3.Schematic_SF+_T4_3_C
+    register: false
+    recipes:
+      - /KDataForge/Gen/PEPPlus.Gen_PEPPlus_Recipe_HarvestWater_HighOutput

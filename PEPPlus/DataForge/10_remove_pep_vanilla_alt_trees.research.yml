@@ -1,0 +1,20 @@
+# Remove PEP's 8 vanilla Alternate-Recipe MAM research trees (so vanilla alts
+# do not clutter the MAM or conflict with Satisfactory Plus progression) and
+# remove the unused vanilla Hard Drive MAM research tree.
+type: research
+conditions:
+  hasMod:
+    - PEP_Mod
+    - SatisfactoryPlus
+    - KDataForge
+    - KLib
+remove:
+  - /PEP_Mod/CollectableReplacements/HardDriveResearch/SKBK_BPD_ResearchTree_Alt_Circuits.SKBK_BPD_ResearchTree_Alt_Circuits_C
+  - /PEP_Mod/CollectableReplacements/HardDriveResearch/SKBK_BPD_ResearchTree_Alt_Ingots.SKBK_BPD_ResearchTree_Alt_Ingots_C
+  - /PEP_Mod/CollectableReplacements/HardDriveResearch/SKBK_BPD_ResearchTree_Alt_Intermediates.SKBK_BPD_ResearchTree_Alt_Intermediates_C
+  - /PEP_Mod/CollectableReplacements/HardDriveResearch/SKBK_BPD_ResearchTree_Alt_Motors.SKBK_BPD_ResearchTree_Alt_Motors_C
+  - /PEP_Mod/CollectableReplacements/HardDriveResearch/SKBK_BPD_ResearchTree_Alt_OilBased.SKBK_BPD_ResearchTree_Alt_OilBased_C
+  - /PEP_Mod/CollectableReplacements/HardDriveResearch/SKBK_BPD_ResearchTree_Alt_Project_Assembly.SKBK_BPD_ResearchTree_Alt_Project_Assembly_C
+  - /PEP_Mod/CollectableReplacements/HardDriveResearch/SKBK_BPD_ResearchTree_Alt_Radioactive.SKBK_BPD_ResearchTree_Alt_Radioactive_C
+  - /PEP_Mod/CollectableReplacements/HardDriveResearch/SKBK_BPD_ResearchTree_Alt_Rocks.SKBK_BPD_ResearchTree_Alt_Rocks_C
+  - /Game/FactoryGame/Schematics/Research/BPD_ResearchTree_HardDrive.BPD_ResearchTree_HardDrive_C

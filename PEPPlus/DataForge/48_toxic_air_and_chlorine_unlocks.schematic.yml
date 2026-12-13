@@ -1,0 +1,22 @@
+# Unlock Toxic Air Composter recipes alongside SF+'s Tier 6 Toxic Air consumers (T6_2)
+# and the Deacon Process Chlorine Gas recipe alongside SF+'s Tier 8 Titanium/Chlorine
+# milestone (T8_0, alongside SF+'s built-in Electrolysis - Chlorine Gas).
+type: schematic
+conditions:
+  hasMod:
+    - PEP_Mod
+    - SatisfactoryPlus
+    - FicsitFarming
+    - KDataForge
+    - KLib
+schematics:
+  - class: /SatisfactoryPlus/Content/SchematicManager/Schematics/Milestones/T6/Schematic_SF+_T6_2.Schematic_SF+_T6_2_C
+    register: false
+    recipes:
+      - /KDataForge/Gen/PEPPlus.Gen_PEPPlus_Recipe_Compost_ToxicAir_Mycelia
+      - /KDataForge/Gen/PEPPlus.Gen_PEPPlus_Recipe_Compost_ToxicAir_Biomass
+
+  - class: /SatisfactoryPlus/Content/SchematicManager/Schematics/Milestones/T8/Schematic_SF+_T8_0.Schematic_SF+_T8_0_C
+    register: false
+    recipes:
+      - /KDataForge/Gen/PEPPlus.Gen_PEPPlus_Recipe_Chem_Deacon_Chlorine

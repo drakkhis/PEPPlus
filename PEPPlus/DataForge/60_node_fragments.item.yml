@@ -1,0 +1,82 @@
+# Node fragment descriptors for PEP Plus buildable resource nodes
+# (Dirt, Loam, Peat, Kerr Crystal, Crude Oil, Algal Mass).
+type: item
+conditions:
+  hasMod:
+    - PEP_Mod
+    - SatisfactoryPlus
+    - KDataForge
+    - KLib
+    - FicsitFarming
+items:
+  - id: Frag_Dirt
+    parent: /PEP_Mod/BuildableResourceNodes/Items/SKBK_ItemDesc_LimestoneNodeFragment.SKBK_ItemDesc_LimestoneNodeFragment_C
+    properties:
+      - path: mDisplayName
+        value: "Dirt Node Fragment"
+      - path: mDescription
+        value: "Compacted mineral soil core used to construct Dirt Resource Nodes on Skyblock platforms."
+      - path: mSmallIcon
+        value: /FicsitFarming/Resources/RawResources/Dirt/UI/Icon_FF_Dirt_new.Icon_FF_Dirt_new
+      - path: mPersistentBigIcon
+        value: /FicsitFarming/Resources/RawResources/Dirt/UI/Icon_FF_Dirt_new.Icon_FF_Dirt_new
+
+  - id: Frag_Loam
+    parent: /PEP_Mod/BuildableResourceNodes/Items/SKBK_ItemDesc_LimestoneNodeFragment.SKBK_ItemDesc_LimestoneNodeFragment_C
+    properties:
+      - path: mDisplayName
+        value: "Loam Node Fragment"
+      - path: mDescription
+        value: "Nutrient-rich fertilized soil core used to construct Loam (Fertilized Dirt) Resource Nodes."
+      - path: mSmallIcon
+        value: /FicsitFarming/Resources/RawResources/Dirt/UI/Icon_FF_Dirt_Fertilized.Icon_FF_Dirt_Fertilized
+      - path: mPersistentBigIcon
+        value: /FicsitFarming/Resources/RawResources/Dirt/UI/Icon_FF_Dirt_Fertilized.Icon_FF_Dirt_Fertilized
+
+  - id: Frag_Peat
+    parent: /PEP_Mod/BuildableResourceNodes/Items/SKBK_ItemDesc_LimestoneNodeFragment.SKBK_ItemDesc_LimestoneNodeFragment_C
+    properties:
+      - path: mDisplayName
+        value: "Peat Node Fragment"
+      - path: mDescription
+        value: "Moisture-saturated organic soil core used to construct Peat (Wet Dirt) Resource Nodes."
+      - path: mSmallIcon
+        value: /FicsitFarming/Resources/RawResources/Dirt/UI/Icon_FF_Dirt_Wet.Icon_FF_Dirt_Wet
+      - path: mPersistentBigIcon
+        value: /FicsitFarming/Resources/RawResources/Dirt/UI/Icon_FF_Dirt_Wet.Icon_FF_Dirt_Wet
+
+  - id: Frag_Kerr
+    parent: /PEP_Mod/BuildableResourceNodes/Items/SKBK_ItemDesc_RawQuartzNodeFragment.SKBK_ItemDesc_RawQuartzNodeFragment_C
+    properties:
+      - path: mDisplayName
+        value: "Kerr Crystal Node Fragment"
+      - path: mDescription
+        value: "Crystalline seed matrix used to construct Kerr Crystal Resource Nodes for FaxIT and late-game photonics."
+      - path: mSmallIcon
+        value: /KLib/Assets/Parts/Production/Crystals/Diamond/UI/IconDesc_Res_KerrCrystal_256.IconDesc_Res_KerrCrystal_256
+      - path: mPersistentBigIcon
+        value: /KLib/Assets/Parts/Production/Crystals/Diamond/UI/IconDesc_Res_KerrCrystal_256.IconDesc_Res_KerrCrystal_256
+
+  - id: Frag_Oil
+    parent: /PEP_Mod/BuildableResourceNodes/Items/SKBK_ItemDesc_CoalNodeFragment.SKBK_ItemDesc_CoalNodeFragment_C
+    properties:
+      - path: mDisplayName
+        value: "Crude Oil Node Fragment"
+      - path: mDescription
+        value: "Pressurized hydrocarbon core used to construct Crude Oil Resource Nodes for Oil Extractors."
+      - path: mSmallIcon
+        value: /Game/FactoryGame/Resource/RawResources/CrudeOil/UI/LiquidOil_256.LiquidOil_256
+      - path: mPersistentBigIcon
+        value: /Game/FactoryGame/Resource/RawResources/CrudeOil/UI/LiquidOil_256.LiquidOil_256
+
+  - id: Frag_Algal
+    parent: /PEP_Mod/BuildableResourceNodes/Items/SKBK_ItemDesc_LimestoneNodeFragment.SKBK_ItemDesc_LimestoneNodeFragment_C
+    properties:
+      - path: mDisplayName
+        value: "Algal Mass Node Fragment"
+      - path: mDescription
+        value: "Concentrated bio-culture reservoir core used to construct Algal Mass (BioWater) Nodes for the Algal Mass Extractor."
+      - path: mSmallIcon
+        value: /KLib/Assets/Ressources/Raw/Fluids/UI/LiquidBioWater.LiquidBioWater
+      - path: mPersistentBigIcon
+        value: /KLib/Assets/Ressources/Raw/Fluids/UI/LiquidBioWater.LiquidBioWater

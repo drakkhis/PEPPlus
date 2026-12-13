@@ -1,0 +1,23 @@
+# Remove PEP's Science Kiosk and 4 Science Uploaders/Processors + their 4 processing recipes.
+# Satisfactory Plus alternate recipes are unlocked directly via the MAM and Delivery
+# Research contracts using PEP Cooked Science, so the Kiosk and Uploaders are no longer needed.
+# All 4 PEP Science HUB milestones and all 14 Uncalibrated/Raw/Cooked Science crafting recipes
+# stay intact, and underlying building classes remain loaded so any already-placed buildings in
+# existing saves can be dismantled safely.
+type: recipe
+conditions:
+  hasMod:
+    - PEP_Mod
+    - SatisfactoryPlus
+    - KDataForge
+    - KLib
+remove:
+  - /PEP_Mod/Science/Buildings/ScienceKiosk/SKBK_BuildRecipe_ScienceKiosk.SKBK_BuildRecipe_ScienceKiosk_C
+  - /PEP_Mod/Science/Buildings/MatSciProcessor/SKBK_BuildRecipe_MatSciProcessor.SKBK_BuildRecipe_MatSciProcessor_C
+  - /PEP_Mod/Science/Buildings/MfgSciProcessor/SKBK_BuildRecipe_MfgSciProcessor.SKBK_BuildRecipe_MfgSciProcessor_C
+  - /PEP_Mod/Science/Buildings/ElecSciProcessor/SKBK_BuildRecipe_ElecSciProcessor.SKBK_BuildRecipe_ElecSciProcessor_C
+  - /PEP_Mod/Science/Buildings/ChemSciProcessor/SKBK_BuildRecipe_ChemSciProcessor.SKBK_BuildRecipe_ChemSciProcessor_C
+  - /PEP_Mod/Science/Items/MaterialsScience/SKBK_ProcessRecipe_MatSci.SKBK_ProcessRecipe_MatSci_C
+  - /PEP_Mod/Science/Items/ManufacturingScience/SKBK_ProcessRecipe_MfgSci.SKBK_ProcessRecipe_MfgSci_C
+  - /PEP_Mod/Science/Items/ElectricalScience/SKBK_ProcessRecipe_ElecSci.SKBK_ProcessRecipe_ElecSci_C
+  - /PEP_Mod/Science/Items/ChemicalScience/SKBK_ProcessRecipe_ChemSci.SKBK_ProcessRecipe_ChemSci_C

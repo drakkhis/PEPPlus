@@ -1,0 +1,16 @@
+# Remove surface-water extractors that cannot be placed in a Skyblock world with no
+# bodies of water (replaced by PEP's tiered Atmosphere Collector at Tier 2 & Tier 4):
+# - Mini Water Extractor: /AB_FluidExtras/MiniExtractor/Recipe_AB_MiniExtractor.Recipe_AB_MiniExtractor_C
+# - Water Extractor: /Game/FactoryGame/Recipes/Buildings/Recipe_WaterPump.Recipe_WaterPump_C
+# Keeps Algal Mass Extractor (BioWaterExtractor, which extracts from buildable Algal
+# Mass nodes), Oil Extractor, Resource Well Extractor, and Pipeline Pumps untouched.
+type: recipe
+conditions:
+  hasMod:
+    - PEP_Mod
+    - SatisfactoryPlus
+    - KDataForge
+    - KLib
+remove:
+  - /AB_FluidExtras/MiniExtractor/Recipe_AB_MiniExtractor.Recipe_AB_MiniExtractor_C
+  - /Game/FactoryGame/Recipes/Buildings/Recipe_WaterPump.Recipe_WaterPump_C
