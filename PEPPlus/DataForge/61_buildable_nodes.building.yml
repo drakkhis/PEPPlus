@@ -193,9 +193,9 @@ buildings:
       - path: mBuildableClass
         value: /Script/PEPPlus.PEPPlusOilImpureBuildable
       - path: mSmallIcon
-        value: /Game/FactoryGame/Resource/RawResources/CrudeOil/UI/LiquidOil_256.LiquidOil_256
+        value: /Game/FactoryGame/Resource/RawResources/CrudeOil/UI/LiquidOil_Pipe_256.LiquidOil_Pipe_256
       - path: mPersistentBigIcon
-        value: /Game/FactoryGame/Resource/RawResources/CrudeOil/UI/LiquidOil_256.LiquidOil_256
+        value: /Game/FactoryGame/Resource/RawResources/CrudeOil/UI/LiquidOil_Pipe_512.LiquidOil_Pipe_512
 
   - id: Desc_PEPPlus_Oil_Normal
     parent: /PEP_Mod/BuildableResourceNodes/NodeBuildables/Coal/Normal/SKBK_BuildDesc_Coal_Normal.SKBK_BuildDesc_Coal_Normal_C
@@ -207,9 +207,9 @@ buildings:
       - path: mBuildableClass
         value: /Script/PEPPlus.PEPPlusOilNormalBuildable
       - path: mSmallIcon
-        value: /Game/FactoryGame/Resource/RawResources/CrudeOil/UI/LiquidOil_256.LiquidOil_256
+        value: /Game/FactoryGame/Resource/RawResources/CrudeOil/UI/LiquidOil_Pipe_256.LiquidOil_Pipe_256
       - path: mPersistentBigIcon
-        value: /Game/FactoryGame/Resource/RawResources/CrudeOil/UI/LiquidOil_256.LiquidOil_256
+        value: /Game/FactoryGame/Resource/RawResources/CrudeOil/UI/LiquidOil_Pipe_512.LiquidOil_Pipe_512
 
   - id: Desc_PEPPlus_Oil_Pure
     parent: /PEP_Mod/BuildableResourceNodes/NodeBuildables/Coal/Pure/SKBK_BuildDesc_Coal_Pure.SKBK_BuildDesc_Coal_Pure_C
@@ -221,9 +221,9 @@ buildings:
       - path: mBuildableClass
         value: /Script/PEPPlus.PEPPlusOilPureBuildable
       - path: mSmallIcon
-        value: /Game/FactoryGame/Resource/RawResources/CrudeOil/UI/LiquidOil_256.LiquidOil_256
+        value: /Game/FactoryGame/Resource/RawResources/CrudeOil/UI/LiquidOil_Pipe_256.LiquidOil_Pipe_256
       - path: mPersistentBigIcon
-        value: /Game/FactoryGame/Resource/RawResources/CrudeOil/UI/LiquidOil_256.LiquidOil_256
+        value: /Game/FactoryGame/Resource/RawResources/CrudeOil/UI/LiquidOil_Pipe_512.LiquidOil_Pipe_512
 
   # --- Algal Mass (BioWater) ---
   - id: Desc_PEPPlus_Algal_Impure

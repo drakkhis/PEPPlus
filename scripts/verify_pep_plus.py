@@ -28,7 +28,11 @@ CLASS_REF_RE = re.compile(
 )
 
 EXTRA_VERIFIED_GAME_REFS = {
-    "/Game/FactoryGame/Resource/RawResources/CrudeOil/UI/LiquidOil_256.LiquidOil_256",
+    "/Game/FactoryGame/Resource/RawResources/CrudeOil/UI/LiquidOil_Pipe_256.LiquidOil_Pipe_256",
+    "/Game/FactoryGame/Resource/RawResources/CrudeOil/UI/LiquidOil_Pipe_512.LiquidOil_Pipe_512",
+    "/Game/FactoryGame/Recipes/Buildings/Recipe_TradingPost.Recipe_TradingPost_C",
+    "/Game/FactoryGame/Resource/RawResources/SAM/Desc_SAM.Desc_SAM_C",
+    "/Game/FactoryGame/Resource/RawResources/OreIron/Desc_OreIron.Desc_OreIron_C",
     "/Game/FactoryGame/Resource/Parts/AlienProtein/UI/IconDesc_AlienProtein_256.IconDesc_AlienProtein_256",
     "/Game/FactoryGame/Resource/ItemCategories/Cat_AdvancedRefinement.Cat_AdvancedRefinement_C",
     "/Game/FactoryGame/Resource/Environment/CrashSites/Desc_HardDrive.Desc_HardDrive_C",
@@ -99,6 +103,7 @@ VERIFIED_SCRIPT_REFS = {
     "/Script/PEPPlus.PEPPlusAlgalImpureBuildable",
     "/Script/PEPPlus.PEPPlusAlgalNormalBuildable",
     "/Script/PEPPlus.PEPPlusAlgalPureBuildable",
+    "/Script/PEPPlus.PEPPlusKerrStarterMilestone",
 }
 
 

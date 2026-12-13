@@ -56,6 +56,12 @@ schematics:
             value:
               - ItemClass: /KDataForge/Gen/PEPPlus.Gen_PEPPlus_Frag_Dirt
                 Amount: 20
+      - class: /Game/FactoryGame/Unlocks/BP_UnlockScannableResource.BP_UnlockScannableResource_C
+        properties:
+          - path: mResourcePairsToAddToScanner
+            value:
+              - ResourceDescriptor: /FicsitFarming/Resources/RawResources/Dirt/Desc_FF_Dirt.Desc_FF_Dirt_C
+                ResourceNodeType: Node
 
   - id: Milestone_PEPPlus_Soils_Normal
     parent: /Script/FactoryGame.FGSchematic
@@ -107,6 +113,14 @@ schematics:
                 Amount: 20
               - ItemClass: /KDataForge/Gen/PEPPlus.Gen_PEPPlus_Frag_Peat
                 Amount: 20
+      - class: /Game/FactoryGame/Unlocks/BP_UnlockScannableResource.BP_UnlockScannableResource_C
+        properties:
+          - path: mResourcePairsToAddToScanner
+            value:
+              - ResourceDescriptor: /FicsitFarming/Resources/RawResources/Dirt/Desc_FF_Dirt_Fertilized.Desc_FF_Dirt_Fertilized_C
+                ResourceNodeType: Node
+              - ResourceDescriptor: /FicsitFarming/Resources/RawResources/Dirt/Desc_FF_Dirt_Wet.Desc_FF_Dirt_Wet_C
+                ResourceNodeType: Node
 
   - id: Milestone_PEPPlus_Soils_Pure
     parent: /Script/FactoryGame.FGSchematic
@@ -156,7 +170,7 @@ schematics:
       - path: mDisplayName
         value: "PEP Plus: Kerr Crystal Starter"
       - path: mDescription
-        value: "Granted upon completing the Kerr Crystal FaxIT intro contract (DT_Tutorial_09). Unlocks Impure Kerr Crystal Nodes, fragment synthesis, and a one-time 20x fragment starter pack."
+        value: "Granted upon completing the Kerr Crystal FaxIT intro contract (DT_Tutorial_09). Unlocks Impure Kerr Crystal Nodes, fragment synthesis, Kerr Crystal knowledge, and a one-time 20x fragment starter pack."
       - path: mTechTier
         value: 1
       - path: mSmallSchematicIcon
@@ -178,6 +192,12 @@ schematics:
             value:
               - ItemClass: /KDataForge/Gen/PEPPlus.Gen_PEPPlus_Frag_Kerr
                 Amount: 20
+      - class: /Game/FactoryGame/Unlocks/BP_UnlockScannableResource.BP_UnlockScannableResource_C
+        properties:
+          - path: mResourcePairsToAddToScanner
+            value:
+              - ResourceDescriptor: /KLib/Assets/Ressources/Raw/Nodes/QuantumCystal/Res_KerrCrystal.Res_KerrCrystal_C
+                ResourceNodeType: Node
 
   - id: Milestone_PEPPlus_Kerr_NormalPure
     parent: /Script/FactoryGame.FGSchematic
@@ -240,9 +260,9 @@ schematics:
       - path: mMenuPriority
         value: 94.0
       - path: mSmallSchematicIcon
-        value: /Game/FactoryGame/Resource/RawResources/CrudeOil/UI/LiquidOil_256.LiquidOil_256
+        value: /Game/FactoryGame/Resource/RawResources/CrudeOil/UI/LiquidOil_Pipe_256.LiquidOil_Pipe_256
       - path: mSchematicIcon.ResourceObject
-        value: /Game/FactoryGame/Resource/RawResources/CrudeOil/UI/LiquidOil_256.LiquidOil_256
+        value: /Game/FactoryGame/Resource/RawResources/CrudeOil/UI/LiquidOil_Pipe_512.LiquidOil_Pipe_512
       - path: mCost
         value:
           - ItemClass: /Game/FactoryGame/Resource/Parts/Motor/Desc_Motor.Desc_Motor_C
@@ -267,6 +287,12 @@ schematics:
             value:
               - ItemClass: /KDataForge/Gen/PEPPlus.Gen_PEPPlus_Frag_Oil
                 Amount: 20
+      - class: /Game/FactoryGame/Unlocks/BP_UnlockScannableResource.BP_UnlockScannableResource_C
+        properties:
+          - path: mResourcePairsToAddToScanner
+            value:
+              - ResourceDescriptor: /Game/FactoryGame/Resource/RawResources/CrudeOil/Desc_LiquidOil.Desc_LiquidOil_C
+                ResourceNodeType: Node
 
   - id: Milestone_PEPPlus_Oil_Pure
     parent: /Script/FactoryGame.FGSchematic
@@ -285,9 +311,9 @@ schematics:
       - path: mMenuPriority
         value: 94.0
       - path: mSmallSchematicIcon
-        value: /Game/FactoryGame/Resource/RawResources/CrudeOil/UI/LiquidOil_256.LiquidOil_256
+        value: /Game/FactoryGame/Resource/RawResources/CrudeOil/UI/LiquidOil_Pipe_256.LiquidOil_Pipe_256
       - path: mSchematicIcon.ResourceObject
-        value: /Game/FactoryGame/Resource/RawResources/CrudeOil/UI/LiquidOil_256.LiquidOil_256
+        value: /Game/FactoryGame/Resource/RawResources/CrudeOil/UI/LiquidOil_Pipe_512.LiquidOil_Pipe_512
       - path: mCost
         value:
           - ItemClass: /Game/FactoryGame/Resource/Parts/Computer/Desc_Computer.Desc_Computer_C
@@ -347,6 +373,12 @@ schematics:
             value:
               - ItemClass: /KDataForge/Gen/PEPPlus.Gen_PEPPlus_Frag_Algal
                 Amount: 20
+      - class: /Game/FactoryGame/Unlocks/BP_UnlockScannableResource.BP_UnlockScannableResource_C
+        properties:
+          - path: mResourcePairsToAddToScanner
+            value:
+              - ResourceDescriptor: /KLib/Assets/Ressources/Raw/Ores/Fluids/BioWater/Res_LiquidBioWater.Res_LiquidBioWater_C
+                ResourceNodeType: Node
 
   - id: Milestone_PEPPlus_Algal_Pure
     parent: /Script/FactoryGame.FGSchematic

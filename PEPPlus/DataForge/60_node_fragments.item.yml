@@ -65,9 +65,9 @@ items:
       - path: mDescription
         value: "Pressurized hydrocarbon core used to construct Crude Oil Resource Nodes for Oil Extractors."
       - path: mSmallIcon
-        value: /Game/FactoryGame/Resource/RawResources/CrudeOil/UI/LiquidOil_256.LiquidOil_256
+        value: /Game/FactoryGame/Resource/RawResources/CrudeOil/UI/LiquidOil_Pipe_256.LiquidOil_Pipe_256
       - path: mPersistentBigIcon
-        value: /Game/FactoryGame/Resource/RawResources/CrudeOil/UI/LiquidOil_256.LiquidOil_256
+        value: /Game/FactoryGame/Resource/RawResources/CrudeOil/UI/LiquidOil_Pipe_512.LiquidOil_Pipe_512
 
   - id: Frag_Algal
     parent: /PEP_Mod/BuildableResourceNodes/Items/SKBK_ItemDesc_LimestoneNodeFragment.SKBK_ItemDesc_LimestoneNodeFragment_C

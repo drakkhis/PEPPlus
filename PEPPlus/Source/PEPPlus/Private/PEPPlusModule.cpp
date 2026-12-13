@@ -257,6 +257,77 @@ namespace
 		const FVector Delta = A->GetActorLocation() - B->GetActorLocation();
 		return PEPPlusMath::IsDistanceBeyondThreshold(Delta.X, Delta.Y, Delta.Z, ThresholdCm);
 	}
+
+	void PatchKerrDeliveryTutorialReward()
+	{
+		UObject* DT9 = LoadObject<UObject>(
+			nullptr,
+			TEXT("/SatisfactoryPlus/Content/Delivery/Tutorial_Checkmark/DT_Tutorial_09.DT_Tutorial_09"));
+		UClass* RewardClass = LoadClass<UObject>(
+			nullptr,
+			TEXT("/KPrivateCodeLib/Rewards/BP_DeliverySchematicReward.BP_DeliverySchematicReward_C"));
+		UClass* KerrMilestoneClass = LoadClass<UFGSchematic>(
+			nullptr,
+			TEXT("/KDataForge/Gen/PEPPlus.Gen_PEPPlus_Milestone_PEPPlus_Kerr_Starter"));
+		if (!IsValid(DT9) || !RewardClass || !KerrMilestoneClass)
+		{
+			return;
+		}
+
+		FArrayProperty* RewardsProp = FindFProperty<FArrayProperty>(DT9->GetClass(), TEXT("mRewardObjects"));
+		if (!RewardsProp)
+		{
+			return;
+		}
+
+		TArray<TObjectPtr<UObject>>* RewardsArray = RewardsProp->ContainerPtrToValuePtr<TArray<TObjectPtr<UObject>>>(DT9);
+		if (!RewardsArray)
+		{
+			return;
+		}
+
+		for (const TObjectPtr<UObject>& Existing : *RewardsArray)
+		{
+			if (!IsValid(Existing) || !Existing->IsA(RewardClass))
+			{
+				continue;
+			}
+			if (FArrayProperty* SchemProp = FindFProperty<FArrayProperty>(Existing->GetClass(), TEXT("mSchematics")))
+			{
+				if (const TArray<TSubclassOf<UFGSchematic>>* Schems =
+					SchemProp->ContainerPtrToValuePtr<TArray<TSubclassOf<UFGSchematic>>>(Existing.Get()))
+				{
+					if (Schems->Contains(KerrMilestoneClass))
+					{
+						return;
+					}
+				}
+			}
+		}
+
+		UObject* NewReward = NewObject<UObject>(DT9, RewardClass);
+		if (!NewReward)
+		{
+			return;
+		}
+
+		if (FIntProperty* ReqProp = FindFProperty<FIntProperty>(NewReward->GetClass(), TEXT("mRequiredCompletion")))
+		{
+			ReqProp->SetPropertyValue_InContainer(NewReward, 1);
+		}
+		if (FArrayProperty* SchemProp = FindFProperty<FArrayProperty>(NewReward->GetClass(), TEXT("mSchematics")))
+		{
+			if (TArray<TSubclassOf<UFGSchematic>>* Schems =
+				SchemProp->ContainerPtrToValuePtr<TArray<TSubclassOf<UFGSchematic>>>(NewReward))
+			{
+				Schems->Add(KerrMilestoneClass);
+			}
+		}
+
+		RewardsArray->Add(NewReward);
+		UE_LOG(LogPEPPlus, Log,
+			TEXT("Patched DT_Tutorial_09.mRewardObjects with BP_DeliverySchematicReward -> Gen_PEPPlus_Milestone_PEPPlus_Kerr_Starter."));
+	}
 } // namespace
 
 void FPEPPlusModule::PruneTrackedMaps()
@@ -859,6 +930,7 @@ void FPEPPlusModule::HandleSchematicManagerAfterBeginPlay(AFGSchematicManager* S
 	}
 
 	StripRemovedRecipesFromSchematics(SchematicManager);
+	PatchKerrDeliveryTutorialReward();
 	RepairBrokenKLibItemMaterials(nullptr);
 
 	if (UWorld* World = SchematicManager->GetWorld())
@@ -1022,6 +1094,7 @@ void FPEPPlusModule::HandleWorldSettingsBeforeNotifyBeginPlay(
 {
 	(void)Scope;
 	(void)WorldSettings;
+	PatchKerrDeliveryTutorialReward();
 	RepairBrokenKLibItemMaterials(nullptr);
 }
 

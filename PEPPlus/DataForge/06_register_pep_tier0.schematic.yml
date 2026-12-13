@@ -1,0 +1,12 @@
+# Ensure PEP's Tier 0 starter node milestone stays visible in the HUB alongside SF+'s onboarding.
+type: schematic
+conditions:
+  hasMod:
+    - PEP_Mod
+    - SatisfactoryPlus
+schematics:
+  - class: /PEP_Mod/BuildableResourceNodes/Schematics/SKBK_Tier0_BasicImpureNodes.SKBK_Tier0_BasicImpureNodes_C
+    register: true
+    properties:
+      - path: mHiddenUntilDependenciesMet
+        value: false
