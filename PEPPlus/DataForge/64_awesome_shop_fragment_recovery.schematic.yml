@@ -302,3 +302,51 @@ schematics:
             value:
               - ItemClass: /PEP_Mod/BuildableResourceNodes/Items/SKBK_ItemDesc_BauxiteNodeFragment.SKBK_ItemDesc_BauxiteNodeFragment_C
                 Amount: 20
+
+  - id: Shop_PEPPlus_Adopt_Doggo
+    parent: /Script/FactoryGame.FGSchematic
+    register: true
+    properties:
+      - path: mType
+        value: EST_ResourceSink
+      - path: mDisplayName
+        value: "Lizard Doggo Adoption (Caged)"
+      - path: mDescription
+        value: "Adopt a domesticated Lizard Doggo in a Full Doggo Cage for Ficsit Farming's Doggo House on Skyblock (5 AWESOME Coupons). Unlocked after Ficsit Farming MAM: Doggo Love."
+      - path: mTechTier
+        value: 3
+      - path: mTimeToComplete
+        value: 0.0
+      - path: mMenuPriority
+        value: 86.0
+      - path: mSchematicCategory
+        value: /PEP_Mod/AwesomeShop/SKBK_SkyblockCategory.SKBK_SkyblockCategory_C
+      - path: mSubCategories
+        value:
+          - /PEP_Mod/AwesomeShop/SKBK_SkyblockSubCategoryRecipies.SKBK_SkyblockSubCategoryRecipies_C
+      - path: mSmallSchematicIcon
+        value: /FicsitFarming/Resources/Parts/Misc/DoggoCage/UI/Icon_DoggoCageFull.Icon_DoggoCageFull
+      - path: mSchematicIcon.ResourceObject
+        value: /FicsitFarming/Resources/Parts/Misc/DoggoCage/UI/Icon_DoggoCageFull.Icon_DoggoCageFull
+      - path: mHiddenUntilDependenciesMet
+        value: true
+      - path: mSchematicDependencies
+        value:
+          - class: /Game/FactoryGame/AvailabilityDependencies/BP_SchematicPurchasedDependency.BP_SchematicPurchasedDependency_C
+            properties:
+              - path: mSchematics
+                value:
+                  - /SatisfactoryPlus/Content/SchematicManager/MAM/Schematics/Farming/Schematic_Tree_Farming_DoggoLove.Schematic_Tree_Farming_DoggoLove_C
+              - path: mRequireAllSchematicsToBePurchased
+                value: true
+      - path: mCost
+        value:
+          - ItemClass: /Game/FactoryGame/Resource/Parts/ResourceSinkCoupon/Desc_ResourceSinkCoupon.Desc_ResourceSinkCoupon_C
+            Amount: 5
+    unlocks:
+      - class: /Game/FactoryGame/Unlocks/BP_UnlockGiveItem.BP_UnlockGiveItem_C
+        properties:
+          - path: mItemsToGive
+            value:
+              - ItemClass: /FicsitFarming/Resources/Parts/Misc/DoggoCage/Desc_FF_DoggoCageFull.Desc_FF_DoggoCageFull_C
+                Amount: 1
