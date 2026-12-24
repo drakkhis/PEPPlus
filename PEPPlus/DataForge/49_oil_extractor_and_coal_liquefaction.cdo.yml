@@ -1,7 +1,10 @@
-# Lean toward Satisfactory Plus progression for Oil and Nitrogen:
+# Lean toward Satisfactory Plus progression for Oil, Montanion, and Nitrogen:
 # 1. Retire PEP's 3 Coal Liquefaction HUB milestones (Crude Oil now comes from PEPPlus's
 #    1x1 buildable Crude Oil nodes + SF+'s Oil Extractor, using Crude Oil Node Fragments).
-# 2. Retire PEP's redundant Tier 8 SKBK_Tier8_NitrogenGas HUB milestone (its 3 Atmosphere
+# 2. Retire PEP's redundant Tier 7 SKBK_Tier7_AluminumResourceNodes HUB milestone
+#    (Impure Montanion + Fragment recipe + 20 starter fragments are now unlocked on-tier
+#    in Tier 6 via Milestone_PEPPlus_Montanion_Starter; Normal/Pure stay in PEP T8/T9).
+# 3. Retire PEP's redundant Tier 8 SKBK_Tier8_NitrogenGas HUB milestone (its 3 Atmosphere
 #    Collector Nitrogen/Atmosphere recipes are now unlocked directly on SF+'s Tier 7
 #    Schematic_SF+_T7_1 so Cooling Systems, Fused Modular Frames, and Nitric Acid are
 #    buildable on-tier before Phase 4). PEP's Tier 9 Pure Nitrogen Gas upgrade stays intact.
@@ -17,6 +20,7 @@ patches:
       - /PEP_Mod/BuildableResourceNodes/Schematics/SKBK_Tier5_CoalLiquifaction.SKBK_Tier5_CoalLiquifaction_C
       - /PEP_Mod/BuildableResourceNodes/Schematics/SKBK_Tier7_ImprovedCoalLiquifaction.SKBK_Tier7_ImprovedCoalLiquifaction_C
       - /PEP_Mod/BuildableResourceNodes/Schematics/SKBK_Tier9_PureCoalLiquifaction.SKBK_Tier9_PureCoalLiquifaction_C
+      - /PEP_Mod/BuildableResourceNodes/Schematics/SKBK_Tier7_AluminumResourceNodes.SKBK_Tier7_AluminumResourceNodes_C
       - /PEP_Mod/BuildableResourceNodes/Schematics/SKBK_Tier8_NitrogenGas.SKBK_Tier8_NitrogenGas_C
     properties:
       - path: mCost

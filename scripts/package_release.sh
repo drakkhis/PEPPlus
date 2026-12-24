@@ -21,20 +21,47 @@ g++ -std=c++20 -Wall -Wextra -Werror \
 echo "=== [2/6] Validating PEPPlus .uplugin and DataForge YAML refs ==="
 python3 "${SCRIPT_DIR}/verify_pep_plus.py"
 
-echo "=== [3/6] Building FactoryEditor Linux Development module for UAT Cook ==="
+echo "=== [3/6] Building PEPPlus module for Editor + Win64 (Steam/EGS) + Win64Server + LinuxServer ==="
 "${BUILD_LINUX_SH}" \
   FactoryEditor Linux Development \
   -Project="${UPROJECT}" \
   -Module=PEPPlus \
   -WaitMutex
 
-echo "=== [4/6] Packaging PEPPlus for Windows, WindowsServer, LinuxServer ==="
-UBT_EXTRA_ARGS=(-ubtargs="-Module=PEPPlus")
-if ! grep -q '"PEPPlus"' "${SML_ROOT}/Binaries/Win64/FactoryGameSteam-Win64-Shipping.target" 2>/dev/null; then
-  echo "  (First-time target receipt registration for PEPPlus — running full receipt pass)"
-  UBT_EXTRA_ARGS=()
-fi
+UE_WINE_MSVC="${UE_WINE_MSVC:-/home/drakkhis/.local/share/msvc-wine}" \
+WINE_MSVC_SHORT_PREFIX="${SML_ROOT}" \
+WINE_MSVC_SHORT_DRIVE="s" \
+"${BUILD_LINUX_SH}" \
+  FactoryGameSteam Win64 Shipping \
+  -Project="${UPROJECT}" \
+  -Module=PEPPlus \
+  -WaitMutex
 
+UE_WINE_MSVC="${UE_WINE_MSVC:-/home/drakkhis/.local/share/msvc-wine}" \
+WINE_MSVC_SHORT_PREFIX="${SML_ROOT}" \
+WINE_MSVC_SHORT_DRIVE="s" \
+"${BUILD_LINUX_SH}" \
+  FactoryGameEGS Win64 Shipping \
+  -Project="${UPROJECT}" \
+  -Module=PEPPlus \
+  -WaitMutex
+
+UE_WINE_MSVC="${UE_WINE_MSVC:-/home/drakkhis/.local/share/msvc-wine}" \
+WINE_MSVC_SHORT_PREFIX="${SML_ROOT}" \
+WINE_MSVC_SHORT_DRIVE="s" \
+"${BUILD_LINUX_SH}" \
+  FactoryServer Win64 Shipping \
+  -Project="${UPROJECT}" \
+  -Module=PEPPlus \
+  -WaitMutex
+
+"${BUILD_LINUX_SH}" \
+  FactoryServer Linux Shipping \
+  -Project="${UPROJECT}" \
+  -Module=PEPPlus \
+  -WaitMutex
+
+echo "=== [4/6] Cooking, staging, and archiving PEPPlus for Windows, WindowsServer, LinuxServer ==="
 UE_WINE_MSVC="${UE_WINE_MSVC:-/home/drakkhis/.local/share/msvc-wine}" \
 WINE_MSVC_SHORT_PREFIX="${SML_ROOT}" \
 WINE_MSVC_SHORT_DRIVE="s" \
@@ -46,14 +73,13 @@ WINE_MSVC_SHORT_DRIVE="s" \
   -serverconfig=Shipping \
   -utf8output \
   -DLCName=PEPPlus \
-  -build \
+  -skipbuild \
   -platform=Win64 \
   -server \
   -serverplatform=Win64+Linux \
   -nocompileeditor \
   -installed \
-  -merge \
-  "${UBT_EXTRA_ARGS[@]}"
+  -merge
 
 echo "=== [5/6] Staging release archives to ${DIST_DIR} ==="
 mkdir -p "${DIST_DIR}"

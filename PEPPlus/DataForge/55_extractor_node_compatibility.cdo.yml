@@ -1,0 +1,37 @@
+# Compatibility fixes discovered during full SF+ 2026.4.851 gameplay audit:
+# 1. Widen mRestrictToNodeType from BP_ResourceNode_C -> /Script/FactoryGame.FGResourceNode
+#    on SF+ Modular Miners, Algal Mass Extractor, Oil Extractor, and vanilla Miners so all
+#    18 PEPPlus buildable resource nodes (APEPPlusResourceNode : AFGResourceNode) accept
+#    extractor placement cleanly while still rejecting Geysers & Fracking Wells.
+#    (Backed up at runtime by FPEPPlusModule::WidenExtractorNodeTypeRestrictions for any
+#    additional third-party extractors.)
+# 2. Add SF+'s Fluid Packer (Build_AB_FluidPacker) and Refinery to SKBK_Recipe_CoatedUnkSci
+#    so Chemical Science does not depend on vanilla Build_Packager or external KPatchwork.
+type: cdo
+conditions:
+  hasMod:
+    - PEP_Mod
+    - SatisfactoryPlus
+    - KDataForge
+    - KLib
+patches:
+  - target:
+      - /KLib/Assets/Buildings/ModularExtractor/BP_ModularExtractor.BP_ModularExtractor_C
+      - /KLib/Assets/Buildings/ModularExtractor/Build_ModularMiner_01.Build_ModularMiner_01_C
+      - /KLib/Assets/Buildings/BioWaterExtractor/Build_BioWaterExtractor_SF+.Build_BioWaterExtractor_SF+_C
+      - /Game/FactoryGame/Buildable/Factory/OilPump/Build_OilPump.Build_OilPump_C
+      - /Game/FactoryGame/Buildable/Factory/MinerMK1/Build_MinerMk1.Build_MinerMk1_C
+      - /Game/FactoryGame/Buildable/Factory/MinerMk2/Build_MinerMk2.Build_MinerMk2_C
+      - /Game/FactoryGame/Buildable/Factory/MinerMk3/Build_MinerMk3.Build_MinerMk3_C
+    applyToSubclasses: true
+    properties:
+      - path: mRestrictToNodeType
+        value: /Script/FactoryGame.FGResourceNode
+
+  - target: /PEP_Mod/Science/Items/ChemicalScience/Uncalibrated/SKBK_Recipe_CoatedUnkSci.SKBK_Recipe_CoatedUnkSci_C
+    properties:
+      - path: mProducedIn
+        value:
+          - /AB_FluidExtras/FluidPacker/Build_AB_FluidPacker.Build_AB_FluidPacker_C
+          - /Game/FactoryGame/Buildable/Factory/OilRefinery/Build_OilRefinery.Build_OilRefinery_C
+          - /Game/FactoryGame/Buildable/Factory/Packager/Build_Packager.Build_Packager_C

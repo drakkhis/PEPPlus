@@ -1,7 +1,19 @@
-# Replace 1x Desc_HardDrive at mCosts[0] across all 35 Satisfactory Plus
-# Delivery Research contracts with 20x tier-matched PEP Cooked Science, and pin
-# all 4 Cooked Science items in KPCLDeliveryTaskSubsystem.mFixedItemCosts to 20
-# so SF+'s Delivery cost policy curve does not rescale or round them.
+# Replace Desc_HardDrive across ALL Satisfactory Plus 2026.4.851+ Delivery &
+# Alternate Shop contracts (74 active + 40 disabled/legacy = 114 total) with
+# Option A tiered PEP Cooked Science per Hard Drive (balanced around PEP's
+# Mercer Sphere / SAM recipe costs):
+#   - Tiers 2-4: 20x Cooked Materials Science (MatSci)
+#   - Tier 5:     5x Cooked Manufacturing Science (MfgSci)
+#   - Tiers 6-7: 10x Cooked Electrical Science (ElecSci)
+#   - Tiers 8-10: 2x Cooked Chemical Science (ChemSci)
+# - Pin all 4 Cooked Science items in KPCLDeliveryTaskSubsystem.mFixedItemCosts
+#   to 20/5/10/2 and tag them with KMods.GameMode.CostExempt (matching
+#   KPrivateCodeLib 2026.4.851+) so SF+'s Delivery cost policy & Game Mode
+#   multipliers keep science amounts exact.
+# - DT_T06_Research_03 (BP_DeliveryTheme_Titan_C, ACTIVE) moved Desc_HardDrive
+#   to mCosts[2] in 2026.4.851 (mCosts[0]=CobaltIngot, mCosts[1]=CobaltPlates).
+# - All 73 active DT_AltShop_* contracts and 34 disabled legacy DT_T*_Research_*
+#   contracts place Desc_HardDrive at mCosts[0].
 type: cdo
 conditions:
   hasMod:
@@ -10,7 +22,7 @@ conditions:
     - KDataForge
     - KLib
   modVersion:
-    SatisfactoryPlus: ">=2026.4.0"
+    SatisfactoryPlus: ">=2026.4.851"
 patches:
   - target: /Script/KPrivateCodeLib.KPCLDeliveryTaskSubsystem
     applyToSubclasses: true
@@ -20,11 +32,176 @@ patches:
         op: append
         value:
           /PEP_Mod/Science/Items/MaterialsScience/Cooked/SKBK_ItemDesc_MatSci_Cooked.SKBK_ItemDesc_MatSci_Cooked_C: 20
-          /PEP_Mod/Science/Items/ManufacturingScience/Cooked/SKBK_ItemDesc_MfgSci_Cooked.SKBK_ItemDesc_MfgSci_Cooked_C: 20
-          /PEP_Mod/Science/Items/ElectricalScience/Cooked/SKBK_ItemDesc_ElecSci_Cooked.SKBK_ItemDesc_ElecSci_Cooked_C: 20
-          /PEP_Mod/Science/Items/ChemicalScience/Cooked/SKBK_ItemDesc_ChemSci_Cooked.SKBK_ItemDesc_ChemSci_Cooked_C: 20
+          /PEP_Mod/Science/Items/ManufacturingScience/Cooked/SKBK_ItemDesc_MfgSci_Cooked.SKBK_ItemDesc_MfgSci_Cooked_C: 5
+          /PEP_Mod/Science/Items/ElectricalScience/Cooked/SKBK_ItemDesc_ElecSci_Cooked.SKBK_ItemDesc_ElecSci_Cooked_C: 10
+          /PEP_Mod/Science/Items/ChemicalScience/Cooked/SKBK_ItemDesc_ChemSci_Cooked.SKBK_ItemDesc_ChemSci_Cooked_C: 2
 
-  # Tiers 2-3 (9 contracts) -> 20x Cooked Materials Science
+  - target:
+      - /PEP_Mod/Science/Items/MaterialsScience/Cooked/SKBK_ItemDesc_MatSci_Cooked.SKBK_ItemDesc_MatSci_Cooked_C
+      - /PEP_Mod/Science/Items/ManufacturingScience/Cooked/SKBK_ItemDesc_MfgSci_Cooked.SKBK_ItemDesc_MfgSci_Cooked_C
+      - /PEP_Mod/Science/Items/ElectricalScience/Cooked/SKBK_ItemDesc_ElecSci_Cooked.SKBK_ItemDesc_ElecSci_Cooked_C
+      - /PEP_Mod/Science/Items/ChemicalScience/Cooked/SKBK_ItemDesc_ChemSci_Cooked.SKBK_ItemDesc_ChemSci_Cooked_C
+    properties:
+      mGameplayTags:
+        $op: append
+        value:
+          - KMods.GameMode.CostExempt
+
+  # =========================================================================
+  # ACTIVE SF+ 2026.4.851 Alternate Shop & Themed Delivery Contracts (74)
+  # =========================================================================
+
+  # Tiers 2-4 (22 active Alternate Shop contracts) -> 20x Cooked Materials Science
+  - target:
+      - /SatisfactoryPlus/Content/Delivery/AlternateShop/DT_AltShop_DT_T02_Research_01.DT_AltShop_DT_T02_Research_01
+      - /SatisfactoryPlus/Content/Delivery/AlternateShop/DT_AltShop_DT_T02_Research_02.DT_AltShop_DT_T02_Research_02
+      - /SatisfactoryPlus/Content/Delivery/AlternateShop/DT_AltShop_DT_T03_Research_01.DT_AltShop_DT_T03_Research_01
+      - /SatisfactoryPlus/Content/Delivery/AlternateShop/DT_AltShop_DT_T03_Research_02.DT_AltShop_DT_T03_Research_02
+      - /SatisfactoryPlus/Content/Delivery/AlternateShop/DT_AltShop_DT_T03_Research_03.DT_AltShop_DT_T03_Research_03
+      - /SatisfactoryPlus/Content/Delivery/AlternateShop/DT_AltShop_DT_T03_Research_04.DT_AltShop_DT_T03_Research_04
+      - /SatisfactoryPlus/Content/Delivery/AlternateShop/DT_AltShop_DT_T03_Research_05.DT_AltShop_DT_T03_Research_05
+      - /SatisfactoryPlus/Content/Delivery/AlternateShop/DT_AltShop_DT_T03_Research_06.DT_AltShop_DT_T03_Research_06
+      - /SatisfactoryPlus/Content/Delivery/AlternateShop/DT_AltShop_DT_T03_Research_07.DT_AltShop_DT_T03_Research_07
+      - /SatisfactoryPlus/Content/Delivery/AlternateShop/DT_AltShop_Mam_Alt_Tree_1_0.DT_AltShop_Mam_Alt_Tree_1_0
+      - /SatisfactoryPlus/Content/Delivery/AlternateShop/DT_AltShop_Mam_Alt_Tree_1_1.DT_AltShop_Mam_Alt_Tree_1_1
+      - /SatisfactoryPlus/Content/Delivery/AlternateShop/DT_AltShop_Mam_Alt_Tree_1_3.DT_AltShop_Mam_Alt_Tree_1_3
+      - /SatisfactoryPlus/Content/Delivery/AlternateShop/DT_AltShop_Mam_Alt_Tree_1_4.DT_AltShop_Mam_Alt_Tree_1_4
+      - /SatisfactoryPlus/Content/Delivery/AlternateShop/DT_AltShop_Mam_Alt_Tree_2_1.DT_AltShop_Mam_Alt_Tree_2_1
+      - /SatisfactoryPlus/Content/Delivery/AlternateShop/DT_AltShop_Mam_Alt_Tree_2_4.DT_AltShop_Mam_Alt_Tree_2_4
+      - /SatisfactoryPlus/Content/Delivery/AlternateShop/DT_AltShop_Mam_Alt_Tree_4_1.DT_AltShop_Mam_Alt_Tree_4_1
+      - /SatisfactoryPlus/Content/Delivery/AlternateShop/DT_AltShop_Mam_Alt_Tree_4_4.DT_AltShop_Mam_Alt_Tree_4_4
+      - /SatisfactoryPlus/Content/Delivery/AlternateShop/DT_AltShop_Mam_Alt_Tree_5_0.DT_AltShop_Mam_Alt_Tree_5_0
+      - /SatisfactoryPlus/Content/Delivery/AlternateShop/DT_AltShop_Mam_Alt_Tree_5_1.DT_AltShop_Mam_Alt_Tree_5_1
+      - /SatisfactoryPlus/Content/Delivery/AlternateShop/DT_AltShop_Mam_Alt_Tree_5_3.DT_AltShop_Mam_Alt_Tree_5_3
+      - /SatisfactoryPlus/Content/Delivery/AlternateShop/DT_AltShop_Mam_Alt_Tree_5_4.DT_AltShop_Mam_Alt_Tree_5_4
+      - /SatisfactoryPlus/Content/Delivery/AlternateShop/DT_AltShop_Other_Mam_Schematic_Trees_Cryolit_4_2.DT_AltShop_Other_Mam_Schematic_Trees_Cryolit_4_2
+    properties:
+      - path: mCosts[0].ItemClass
+        value: /PEP_Mod/Science/Items/MaterialsScience/Cooked/SKBK_ItemDesc_MatSci_Cooked.SKBK_ItemDesc_MatSci_Cooked_C
+      - path: mCosts[0].Amount
+        value: 20
+
+  # Tier 5 (14 active Alternate Shop contracts) -> 5x Cooked Manufacturing Science
+  - target:
+      - /SatisfactoryPlus/Content/Delivery/AlternateShop/DT_AltShop_DT_T05_Research_01.DT_AltShop_DT_T05_Research_01
+      - /SatisfactoryPlus/Content/Delivery/AlternateShop/DT_AltShop_DT_T05_Research_02.DT_AltShop_DT_T05_Research_02
+      - /SatisfactoryPlus/Content/Delivery/AlternateShop/DT_AltShop_DT_T05_Research_03.DT_AltShop_DT_T05_Research_03
+      - /SatisfactoryPlus/Content/Delivery/AlternateShop/DT_AltShop_DT_T05_Research_04.DT_AltShop_DT_T05_Research_04
+      - /SatisfactoryPlus/Content/Delivery/AlternateShop/DT_AltShop_DT_T05_Research_05.DT_AltShop_DT_T05_Research_05
+      - /SatisfactoryPlus/Content/Delivery/AlternateShop/DT_AltShop_DT_T05_Research_06.DT_AltShop_DT_T05_Research_06
+      - /SatisfactoryPlus/Content/Delivery/AlternateShop/DT_AltShop_DT_T05_Research_07.DT_AltShop_DT_T05_Research_07
+      - /SatisfactoryPlus/Content/Delivery/AlternateShop/DT_AltShop_DT_T05_Research_08.DT_AltShop_DT_T05_Research_08
+      - /SatisfactoryPlus/Content/Delivery/AlternateShop/DT_AltShop_Mam_Alt_Tree_1_6.DT_AltShop_Mam_Alt_Tree_1_6
+      - /SatisfactoryPlus/Content/Delivery/AlternateShop/DT_AltShop_Mam_Alt_Tree_1_7.DT_AltShop_Mam_Alt_Tree_1_7
+      - /SatisfactoryPlus/Content/Delivery/AlternateShop/DT_AltShop_Mam_Alt_Tree_4_7.DT_AltShop_Mam_Alt_Tree_4_7
+      - /SatisfactoryPlus/Content/Delivery/AlternateShop/DT_AltShop_Mam_Alt_Tree_5_6.DT_AltShop_Mam_Alt_Tree_5_6
+      - /SatisfactoryPlus/Content/Delivery/AlternateShop/DT_AltShop_Mam_Alt_Tree_5_7.DT_AltShop_Mam_Alt_Tree_5_7
+      - /SatisfactoryPlus/Content/Delivery/AlternateShop/DT_AltShop_Other_Mam_Schematic_Trees_Sulfur_5_5.DT_AltShop_Other_Mam_Schematic_Trees_Sulfur_5_5
+    properties:
+      - path: mCosts[0].ItemClass
+        value: /PEP_Mod/Science/Items/ManufacturingScience/Cooked/SKBK_ItemDesc_MfgSci_Cooked.SKBK_ItemDesc_MfgSci_Cooked_C
+      - path: mCosts[0].Amount
+        value: 5
+
+  # Tiers 6-7 (17 active Alternate Shop contracts) -> 10x Cooked Electrical Science
+  - target:
+      - /SatisfactoryPlus/Content/Delivery/AlternateShop/DT_AltShop_DT_T06_Research_01.DT_AltShop_DT_T06_Research_01
+      - /SatisfactoryPlus/Content/Delivery/AlternateShop/DT_AltShop_DT_T06_Research_02.DT_AltShop_DT_T06_Research_02
+      - /SatisfactoryPlus/Content/Delivery/AlternateShop/DT_AltShop_DT_T06_Research_04.DT_AltShop_DT_T06_Research_04
+      - /SatisfactoryPlus/Content/Delivery/AlternateShop/DT_AltShop_DT_T06_Research_05.DT_AltShop_DT_T06_Research_05
+      - /SatisfactoryPlus/Content/Delivery/AlternateShop/DT_AltShop_DT_T07_Research_01.DT_AltShop_DT_T07_Research_01
+      - /SatisfactoryPlus/Content/Delivery/AlternateShop/DT_AltShop_DT_T07_Research_02.DT_AltShop_DT_T07_Research_02
+      - /SatisfactoryPlus/Content/Delivery/AlternateShop/DT_AltShop_DT_T07_Research_03.DT_AltShop_DT_T07_Research_03
+      - /SatisfactoryPlus/Content/Delivery/AlternateShop/DT_AltShop_DT_T07_Research_04.DT_AltShop_DT_T07_Research_04
+      - /SatisfactoryPlus/Content/Delivery/AlternateShop/DT_AltShop_DT_T07_Research_05.DT_AltShop_DT_T07_Research_05
+      - /SatisfactoryPlus/Content/Delivery/AlternateShop/DT_AltShop_DT_T07_Research_06.DT_AltShop_DT_T07_Research_06
+      - /SatisfactoryPlus/Content/Delivery/AlternateShop/DT_AltShop_Mam_Alt_Tree_1_9.DT_AltShop_Mam_Alt_Tree_1_9
+      - /SatisfactoryPlus/Content/Delivery/AlternateShop/DT_AltShop_Mam_Alt_Tree_1_10.DT_AltShop_Mam_Alt_Tree_1_10
+      - /SatisfactoryPlus/Content/Delivery/AlternateShop/DT_AltShop_Mam_Alt_Tree_2_7.DT_AltShop_Mam_Alt_Tree_2_7
+      - /SatisfactoryPlus/Content/Delivery/AlternateShop/DT_AltShop_Mam_Alt_Tree_2_10.DT_AltShop_Mam_Alt_Tree_2_10
+      - /SatisfactoryPlus/Content/Delivery/AlternateShop/DT_AltShop_Mam_Alt_Tree_4_10.DT_AltShop_Mam_Alt_Tree_4_10
+      - /SatisfactoryPlus/Content/Delivery/AlternateShop/DT_AltShop_Mam_Alt_Tree_5_9.DT_AltShop_Mam_Alt_Tree_5_9
+      - /SatisfactoryPlus/Content/Delivery/AlternateShop/DT_AltShop_Mam_Alt_Tree_5_10.DT_AltShop_Mam_Alt_Tree_5_10
+    properties:
+      - path: mCosts[0].ItemClass
+        value: /PEP_Mod/Science/Items/ElectricalScience/Cooked/SKBK_ItemDesc_ElecSci_Cooked.SKBK_ItemDesc_ElecSci_Cooked_C
+      - path: mCosts[0].Amount
+        value: 10
+
+  # Tier 6 ACTIVE Titan-theme contract: DT_T06_Research_03 (Desc_HardDrive is at mCosts[2] in 851!)
+  - target: /SatisfactoryPlus/Content/Delivery/T06_MagneticEngineering/DT_T06_Research_03.DT_T06_Research_03
+    properties:
+      - path: mCosts[2].ItemClass
+        value: /PEP_Mod/Science/Items/ElectricalScience/Cooked/SKBK_ItemDesc_ElecSci_Cooked.SKBK_ItemDesc_ElecSci_Cooked_C
+      - path: mCosts[2].Amount
+        value: 10
+
+  # Tiers 8-10 (20 active Alternate Shop contracts) -> 2x Cooked Chemical Science
+  - target:
+      - /SatisfactoryPlus/Content/Delivery/AlternateShop/DT_AltShop_DT_T08_Research_01.DT_AltShop_DT_T08_Research_01
+      - /SatisfactoryPlus/Content/Delivery/AlternateShop/DT_AltShop_DT_T08_Research_02.DT_AltShop_DT_T08_Research_02
+      - /SatisfactoryPlus/Content/Delivery/AlternateShop/DT_AltShop_DT_T09_Research_01.DT_AltShop_DT_T09_Research_01
+      - /SatisfactoryPlus/Content/Delivery/AlternateShop/DT_AltShop_DT_T09_Research_02.DT_AltShop_DT_T09_Research_02
+      - /SatisfactoryPlus/Content/Delivery/AlternateShop/DT_AltShop_DT_T09_Research_03.DT_AltShop_DT_T09_Research_03
+      - /SatisfactoryPlus/Content/Delivery/AlternateShop/DT_AltShop_DT_T09_Research_04.DT_AltShop_DT_T09_Research_04
+      - /SatisfactoryPlus/Content/Delivery/AlternateShop/DT_AltShop_DT_T10_Research_01.DT_AltShop_DT_T10_Research_01
+      - /SatisfactoryPlus/Content/Delivery/AlternateShop/DT_AltShop_Mam_Alt_Tree_1_12.DT_AltShop_Mam_Alt_Tree_1_12
+      - /SatisfactoryPlus/Content/Delivery/AlternateShop/DT_AltShop_Mam_Alt_Tree_1_13.DT_AltShop_Mam_Alt_Tree_1_13
+      - /SatisfactoryPlus/Content/Delivery/AlternateShop/DT_AltShop_Mam_Alt_Tree_1_15.DT_AltShop_Mam_Alt_Tree_1_15
+      - /SatisfactoryPlus/Content/Delivery/AlternateShop/DT_AltShop_Mam_Alt_Tree_1_16.DT_AltShop_Mam_Alt_Tree_1_16
+      - /SatisfactoryPlus/Content/Delivery/AlternateShop/DT_AltShop_Mam_Alt_Tree_2_13.DT_AltShop_Mam_Alt_Tree_2_13
+      - /SatisfactoryPlus/Content/Delivery/AlternateShop/DT_AltShop_Mam_Alt_Tree_2_16.DT_AltShop_Mam_Alt_Tree_2_16
+      - /SatisfactoryPlus/Content/Delivery/AlternateShop/DT_AltShop_Mam_Alt_Tree_4_13.DT_AltShop_Mam_Alt_Tree_4_13
+      - /SatisfactoryPlus/Content/Delivery/AlternateShop/DT_AltShop_Mam_Alt_Tree_4_16.DT_AltShop_Mam_Alt_Tree_4_16
+      - /SatisfactoryPlus/Content/Delivery/AlternateShop/DT_AltShop_Mam_Alt_Tree_5_12.DT_AltShop_Mam_Alt_Tree_5_12
+      - /SatisfactoryPlus/Content/Delivery/AlternateShop/DT_AltShop_Mam_Alt_Tree_5_13.DT_AltShop_Mam_Alt_Tree_5_13
+      - /SatisfactoryPlus/Content/Delivery/AlternateShop/DT_AltShop_Mam_Alt_Tree_5_15.DT_AltShop_Mam_Alt_Tree_5_15
+      - /SatisfactoryPlus/Content/Delivery/AlternateShop/DT_AltShop_Mam_Alt_Tree_5_16.DT_AltShop_Mam_Alt_Tree_5_16
+      - /SatisfactoryPlus/Content/Delivery/AlternateShop/DT_AltShop_Other_Mam_Slugs_2_4_Syntheticpowershard.DT_AltShop_Other_Mam_Slugs_2_4_Syntheticpowershard
+    properties:
+      - path: mCosts[0].ItemClass
+        value: /PEP_Mod/Science/Items/ChemicalScience/Cooked/SKBK_ItemDesc_ChemSci_Cooked.SKBK_ItemDesc_ChemSci_Cooked_C
+      - path: mCosts[0].Amount
+        value: 2
+
+  # =========================================================================
+  # DISABLED / LEGACY SF+ 2026.4.851 Entries (40) — kept patched for safety
+  # =========================================================================
+
+  # Disabled DT_AltShop_Phase_0..5 (matches MAM Phase 0..5 Option A science costs)
+  - target:
+      - /SatisfactoryPlus/Content/Delivery/AlternateShop/DT_AltShop_Phase_0.DT_AltShop_Phase_0
+      - /SatisfactoryPlus/Content/Delivery/AlternateShop/DT_AltShop_Phase_1.DT_AltShop_Phase_1
+    properties:
+      - path: mCosts[0].ItemClass
+        value: /PEP_Mod/Science/Items/MaterialsScience/Cooked/SKBK_ItemDesc_MatSci_Cooked.SKBK_ItemDesc_MatSci_Cooked_C
+      - path: mCosts[0].Amount
+        value: 40
+
+  - target: /SatisfactoryPlus/Content/Delivery/AlternateShop/DT_AltShop_Phase_2.DT_AltShop_Phase_2
+    properties:
+      - path: mCosts[0].ItemClass
+        value: /PEP_Mod/Science/Items/ManufacturingScience/Cooked/SKBK_ItemDesc_MfgSci_Cooked.SKBK_ItemDesc_MfgSci_Cooked_C
+      - path: mCosts[0].Amount
+        value: 20
+
+  - target: /SatisfactoryPlus/Content/Delivery/AlternateShop/DT_AltShop_Phase_3.DT_AltShop_Phase_3
+    properties:
+      - path: mCosts[0].ItemClass
+        value: /PEP_Mod/Science/Items/ElectricalScience/Cooked/SKBK_ItemDesc_ElecSci_Cooked.SKBK_ItemDesc_ElecSci_Cooked_C
+      - path: mCosts[0].Amount
+        value: 40
+
+  - target:
+      - /SatisfactoryPlus/Content/Delivery/AlternateShop/DT_AltShop_Phase_4.DT_AltShop_Phase_4
+      - /SatisfactoryPlus/Content/Delivery/AlternateShop/DT_AltShop_Phase_5.DT_AltShop_Phase_5
+    properties:
+      - path: mCosts[0].ItemClass
+        value: /PEP_Mod/Science/Items/ChemicalScience/Cooked/SKBK_ItemDesc_ChemSci_Cooked.SKBK_ItemDesc_ChemSci_Cooked_C
+      - path: mCosts[0].Amount
+        value: 12
+
+  # Disabled legacy DT_T*_Research_* (34 contracts; DT_T06_Research_03 handled above at mCosts[2])
   - target:
       - /SatisfactoryPlus/Content/Delivery/T02_BronzeSolar/DT_T02_Research_01.DT_T02_Research_01
       - /SatisfactoryPlus/Content/Delivery/T02_BronzeSolar/DT_T02_Research_02.DT_T02_Research_02
@@ -41,7 +218,6 @@ patches:
       - path: mCosts[0].Amount
         value: 20
 
-  # Tier 5 (8 contracts) -> 20x Cooked Manufacturing Science
   - target:
       - /SatisfactoryPlus/Content/Delivery/T05_OilRefinery/DT_T05_Research_01.DT_T05_Research_01
       - /SatisfactoryPlus/Content/Delivery/T05_OilRefinery/DT_T05_Research_02.DT_T05_Research_02
@@ -55,13 +231,11 @@ patches:
       - path: mCosts[0].ItemClass
         value: /PEP_Mod/Science/Items/ManufacturingScience/Cooked/SKBK_ItemDesc_MfgSci_Cooked.SKBK_ItemDesc_MfgSci_Cooked_C
       - path: mCosts[0].Amount
-        value: 20
+        value: 5
 
-  # Tiers 6-7 (11 contracts) -> 20x Cooked Electrical Science
   - target:
       - /SatisfactoryPlus/Content/Delivery/T06_MagneticEngineering/DT_T06_Research_01.DT_T06_Research_01
       - /SatisfactoryPlus/Content/Delivery/T06_MagneticEngineering/DT_T06_Research_02.DT_T06_Research_02
-      - /SatisfactoryPlus/Content/Delivery/T06_MagneticEngineering/DT_T06_Research_03.DT_T06_Research_03
       - /SatisfactoryPlus/Content/Delivery/T06_MagneticEngineering/DT_T06_Research_04.DT_T06_Research_04
       - /SatisfactoryPlus/Content/Delivery/T06_MagneticEngineering/DT_T06_Research_05.DT_T06_Research_05
       - /SatisfactoryPlus/Content/Delivery/T07_AluminumCooling/DT_T07_Research_01.DT_T07_Research_01
@@ -74,9 +248,8 @@ patches:
       - path: mCosts[0].ItemClass
         value: /PEP_Mod/Science/Items/ElectricalScience/Cooked/SKBK_ItemDesc_ElecSci_Cooked.SKBK_ItemDesc_ElecSci_Cooked_C
       - path: mCosts[0].Amount
-        value: 20
+        value: 10
 
-  # Tiers 8-10 (7 contracts) -> 20x Cooked Chemical Science
   - target:
       - /SatisfactoryPlus/Content/Delivery/T08_NuclearPower/DT_T08_Research_01.DT_T08_Research_01
       - /SatisfactoryPlus/Content/Delivery/T08_NuclearPower/DT_T08_Research_02.DT_T08_Research_02
@@ -89,4 +262,4 @@ patches:
       - path: mCosts[0].ItemClass
         value: /PEP_Mod/Science/Items/ChemicalScience/Cooked/SKBK_ItemDesc_ChemSci_Cooked.SKBK_ItemDesc_ChemSci_Cooked_C
       - path: mCosts[0].Amount
-        value: 20
+        value: 2

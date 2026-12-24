@@ -17,11 +17,12 @@ import yaml
 ROOT = Path(__file__).resolve().parent.parent
 PLUGIN_DIR = ROOT / "PEPPlus"
 DIST_DIR = ROOT / "dist"
-REF_ARCHIVE_DIR = Path("/mnt/Workspace/Antigravity/SkyblockPlusRedux")
-
-PEP_SMOD = REF_ARCHIVE_DIR / "Platform_Expansion_Program-Windows-1.1.5.smod"
-SFP_ZIP = REF_ARCHIVE_DIR / "SatisfactoryPlus-Windows.2026.4.826.zip"
-FF_SMOD = REF_ARCHIVE_DIR / "Ficsit_Farming-2026.4.4.smod"
+REFS_DIR = ROOT / "refs"
+SFP_REF_DIR = REFS_DIR / "sfplus-2026.4.851"
+PEP_REF_DIR = REFS_DIR / "PEP_Mod"
+SATISSWAP_PROFILES = Path("/home/drakkhis/.local/share/SatisSwap/profiles")
+FALLBACK_SFP_DIR = SATISSWAP_PROFILES / "SF Plus"
+FALLBACK_PEP_DIR = SATISSWAP_PROFILES / "PEP Plus" / "PEP_Mod"
 
 CLASS_REF_RE = re.compile(
     r"/(?:PEP_Mod|SatisfactoryPlus|KLib|KModelLib|KPrivateCodeLib|KAPI|FicsitFarming|AB_FluidExtras|KDataForge|Game|Script)/[A-Za-z0-9_+./-]+"
@@ -71,6 +72,7 @@ EXTRA_VERIFIED_GAME_REFS = {
     "/Game/FactoryGame/Buildable/Factory/ConstructorMk1/Build_ConstructorMk1.Build_ConstructorMk1_C",
     "/Game/FactoryGame/Buildable/Factory/AssemblerMk1/Build_AssemblerMk1.Build_AssemblerMk1_C",
     "/Game/FactoryGame/Buildable/Factory/OilRefinery/Build_OilRefinery.Build_OilRefinery_C",
+    "/Game/FactoryGame/Buildable/Factory/Packager/Build_Packager.Build_Packager_C",
     "/Game/FactoryGame/Buildable/Factory/MinerMK1/Build_MinerMk1.Build_MinerMk1_C",
     "/Game/FactoryGame/Buildable/Factory/MinerMk2/Build_MinerMk2.Build_MinerMk2_C",
     "/Game/FactoryGame/Buildable/Factory/MinerMk3/Build_MinerMk3.Build_MinerMk3_C",
@@ -99,6 +101,7 @@ VERIFIED_SCRIPT_REFS = {
     "/Script/KAPI.KAPIModularMinerDescription",
     "/Script/KPrivateCodeLib.KPCLDeliveryTaskSubsystem",
     "/Script/FactoryGame.FGResourceDescriptor",
+    "/Script/FactoryGame.FGResourceNode",
     "/Script/PEPPlus.PEPPlusDirtImpureBuildable",
     "/Script/PEPPlus.PEPPlusDirtNormalBuildable",
     "/Script/PEPPlus.PEPPlusDirtPureBuildable",
@@ -187,26 +190,42 @@ def validate() -> None:
     print(f"[OK] Validated PEPPlus.uplugin ({len(uplugin['Plugins'])} dependencies, GameVersion={uplugin['GameVersion']})")
 
     known_assets: set[str] = set()
-    with zipfile.ZipFile(PEP_SMOD) as z:
-        utoc = next(n for n in z.namelist() if n.endswith(".utoc"))
-        known_assets.update(read_utoc_paths(z.read(utoc), "/PEP_Mod/"))
-    with zipfile.ZipFile(FF_SMOD) as z:
-        utoc = next(n for n in z.namelist() if n.endswith(".utoc") and "Windows/" in n)
-        known_assets.update(read_utoc_paths(z.read(utoc), "/FicsitFarming/"))
-    with zipfile.ZipFile(SFP_ZIP) as z:
-        for n in z.namelist():
-            if n.endswith(".utoc"):
-                parts = n.split("/")
-                plugin = parts[parts.index("Content") - 1]
-                known_assets.update(read_utoc_paths(z.read(n), f"/{plugin}/"))
-            elif n.endswith(".yml"):
-                txt = z.read(n).decode("utf-8", "replace")
-                for ref in CLASS_REF_RE.findall(txt):
-                    if ref.startswith("/AB_FluidExtras/"):
-                        known_assets.add(ref.split(".", 1)[0])
-                    elif ref.startswith("/Game/"):
-                        EXTRA_VERIFIED_GAME_REFS.add(ref)
-                        EXTRA_VERIFIED_GAME_REFS.add(ref.split(".", 1)[0])
+    sfp_dir = SFP_REF_DIR if SFP_REF_DIR.is_dir() else FALLBACK_SFP_DIR
+    pep_dir = PEP_REF_DIR if PEP_REF_DIR.is_dir() else FALLBACK_PEP_DIR
+    assert sfp_dir.is_dir(), f"Missing SF+ 2026.4.851 reference directory: {sfp_dir}"
+    assert pep_dir.is_dir(), f"Missing PEP_Mod reference directory: {pep_dir}"
+
+    sfp_uplugin = json.loads((sfp_dir / "GameFeatures" / "SatisfactoryPlus" / "SatisfactoryPlus.uplugin").read_text(encoding="utf-8"))
+    print(f"[OK] Reference SatisfactoryPlus version: {sfp_uplugin.get('SemVersion')} ({sfp_dir})")
+
+    plugin_dirs = [pep_dir]
+    for child in sorted(sfp_dir.iterdir()):
+        if child.is_dir() and child.name != "GameFeatures":
+            plugin_dirs.append(child)
+    gf_dir = sfp_dir / "GameFeatures"
+    if gf_dir.is_dir():
+        for child in sorted(gf_dir.iterdir()):
+            if child.is_dir():
+                plugin_dirs.append(child)
+
+    for pdir in plugin_dirs:
+        pname = pdir.name
+        for utoc in pdir.rglob("*.utoc"):
+            known_assets.update(read_utoc_paths(utoc.read_bytes(), f"/{pname}/"))
+        for yml in pdir.rglob("*.yml"):
+            txt = yml.read_text(encoding="utf-8", errors="replace")
+            for ref in CLASS_REF_RE.findall(txt):
+                if ref.startswith("/Game/"):
+                    EXTRA_VERIFIED_GAME_REFS.add(ref)
+                    EXTRA_VERIFIED_GAME_REFS.add(ref.split(".", 1)[0])
+
+    # Guardrail: every DT_AltShop_DT_T*_Research_* / DT_AltShop_Mam_Alt_Tree_* / DT_AltShop_Other_Mam_*
+    # asset present in SF+ 2026.4.851 must be covered in 31_replace_delivery_hard_drives.cdo.yml!
+    alt_shop_assets = sorted(
+        a for a in known_assets
+        if a.startswith("/SatisfactoryPlus/Content/Delivery/AlternateShop/DT_AltShop_")
+        and not a.endswith("DT_AltShop_Endless_01")
+    )
 
     # Load all PEPPlus DataForge YAMLs
     df_dir = PLUGIN_DIR / "DataForge"
@@ -240,6 +259,12 @@ def validate() -> None:
                     generated_asset_ids.add(f"/KDataForge/GenAssets/PEPPlus.Gen_PEPPlus_{e['id']}")
 
     assert docs["pack.yml"][1]["ref"] == "PEPPlus"
+
+    # Verify 100% Alternate Shop HardDrive coverage in 31_replace_delivery_hard_drives.cdo.yml
+    delivery_hd_raw = docs["31_replace_delivery_hard_drives.cdo.yml"][0]
+    missing_alt_shop = [a for a in alt_shop_assets if a not in delivery_hd_raw]
+    assert not missing_alt_shop, f"Unpatched DT_AltShop_* contracts in 31_replace_delivery_hard_drives.cdo.yml: {missing_alt_shop}"
+    print(f"[OK] Verified 100% coverage of all {len(alt_shop_assets)} SF+ Alternate Shop HardDrive contracts")
 
     checked: set[str] = set()
     for fname, (raw, _) in docs.items():

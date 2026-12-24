@@ -121,6 +121,7 @@ private:
 	static void RestoreBuildableAfterBlueprintSave(AFGBuildable* Buildable);
 	static bool IsRemovedRecipe(const UClass* RecipeClass);
 	static void StripRemovedRecipesFromSchematics(AFGSchematicManager* SchematicManager);
+	static void WidenExtractorNodeTypeRestrictions();
 	static void PruneTrackedMaps();
 
 	FDelegateHandle DesignerBeforeSaveBlueprintHandle;

@@ -1,6 +1,7 @@
 # Replace every Desc_HardDrive cost across Satisfactory Plus's MAM trees
-# with 20x PEP Cooked Science per Hard Drive, matched to the tier of the parts
-# required for each unlock (Phase 1 uses MatSci since MfgSci requires T5 Oil).
+# with Option A tiered PEP Cooked Science per Hard Drive (20x MatSci, 5x MfgSci,
+# 10x ElecSci, 2x ChemSci), balanced around PEP's Mercer Sphere / SAM recipe costs
+# (Phase 1 uses MatSci since MfgSci requires T5 Oil + Mercer Spheres).
 type: cdo
 conditions:
   hasMod:
@@ -19,31 +20,31 @@ patches:
       - path: mCost[0].Amount
         value: 40
 
-  # Alternate Recipes MAM tree: Phase 2 (4x HD -> 80x MfgSci)
+  # Alternate Recipes MAM tree: Phase 2 (4x HD -> 20x MfgSci; 5x MfgSci per HD)
   - target: /SatisfactoryPlus/Content/SchematicManager/MAM/Schematics/AlternateRecipes/Schematic_AlternateRecipe_Tree_3_6.Schematic_AlternateRecipe_Tree_3_6_C
     properties:
       - path: mCost[0].ItemClass
         value: /PEP_Mod/Science/Items/ManufacturingScience/Cooked/SKBK_ItemDesc_MfgSci_Cooked.SKBK_ItemDesc_MfgSci_Cooked_C
       - path: mCost[0].Amount
-        value: 80
+        value: 20
 
-  # Sulfur MAM tree: Turbofuel (1x HD at mCost[2] -> 20x MfgSci; preserves SulfurPowder & Plastic)
+  # Sulfur MAM tree: Turbofuel (1x HD at mCost[2] -> 5x MfgSci; preserves SulfurPowder & Plastic)
   - target: /SatisfactoryPlus/Content/SchematicManager/MAM/Schematics/Sulfur/U6/Schematic_Trees_Sulfur_5_5.Schematic_Trees_Sulfur_5_5_C
     properties:
       - path: mCost[2].ItemClass
         value: /PEP_Mod/Science/Items/ManufacturingScience/Cooked/SKBK_ItemDesc_MfgSci_Cooked.SKBK_ItemDesc_MfgSci_Cooked_C
       - path: mCost[2].Amount
-        value: 20
+        value: 5
 
-  # Alternate Recipes MAM tree: Phase 3 (4x HD -> 80x ElecSci)
+  # Alternate Recipes MAM tree: Phase 3 (4x HD -> 40x ElecSci; 10x ElecSci per HD)
   - target: /SatisfactoryPlus/Content/SchematicManager/MAM/Schematics/AlternateRecipes/Schematic_AlternateRecipe_Tree_3_9.Schematic_AlternateRecipe_Tree_3_9_C
     properties:
       - path: mCost[0].ItemClass
         value: /PEP_Mod/Science/Items/ElectricalScience/Cooked/SKBK_ItemDesc_ElecSci_Cooked.SKBK_ItemDesc_ElecSci_Cooked_C
       - path: mCost[0].Amount
-        value: 80
+        value: 40
 
-  # Alternate Recipes MAM tree: Phase 4 (6x HD -> 120x ChemSci) & Phase 5 (6x HD -> 120x ChemSci)
+  # Alternate Recipes MAM tree: Phase 4 (6x HD -> 12x ChemSci) & Phase 5 (6x HD -> 12x ChemSci; 2x ChemSci per HD)
   - target:
       - /SatisfactoryPlus/Content/SchematicManager/MAM/Schematics/AlternateRecipes/Schematic_AlternateRecipe_Tree_3_12.Schematic_AlternateRecipe_Tree_3_12_C
       - /SatisfactoryPlus/Content/SchematicManager/MAM/Schematics/AlternateRecipes/Schematic_AlternateRecipe_Tree_3_15.Schematic_AlternateRecipe_Tree_3_15_C
@@ -51,4 +52,4 @@ patches:
       - path: mCost[0].ItemClass
         value: /PEP_Mod/Science/Items/ChemicalScience/Cooked/SKBK_ItemDesc_ChemSci_Cooked.SKBK_ItemDesc_ChemSci_Cooked_C
       - path: mCost[0].Amount
-        value: 120
+        value: 12

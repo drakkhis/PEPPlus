@@ -934,6 +934,47 @@ void FPEPPlusModule::StripRemovedRecipesFromSchematics(AFGSchematicManager* Sche
 	}
 }
 
+void FPEPPlusModule::WidenExtractorNodeTypeRestrictions()
+{
+	UClass* BaseNodeClass = AFGResourceNode::StaticClass();
+	if (!BaseNodeClass)
+	{
+		return;
+	}
+
+	int32 WidenedCount = 0;
+	for (TObjectIterator<UClass> It; It; ++It)
+	{
+		UClass* Cls = *It;
+		if (!Cls || Cls->HasAnyClassFlags(CLASS_Abstract) || !Cls->IsChildOf(AFGBuildableResourceExtractorBase::StaticClass()))
+		{
+			continue;
+		}
+		AFGBuildableResourceExtractorBase* CDO = Cast<AFGBuildableResourceExtractorBase>(Cls->GetDefaultObject(false));
+		if (!CDO || !CDO->mRestrictToNodeType)
+		{
+			continue;
+		}
+		const FString RestrictName = CDO->mRestrictToNodeType->GetName();
+		const auto RestrictUtf8 = StringCast<UTF8CHAR>(*RestrictName);
+		const std::string_view RestrictView(
+			reinterpret_cast<const char*>(RestrictUtf8.Get()),
+			RestrictUtf8.Length());
+		if (PEPPlusMath::ShouldWidenExtractorNodeRestriction(RestrictView))
+		{
+			CDO->mRestrictToNodeType = BaseNodeClass;
+			++WidenedCount;
+		}
+	}
+
+	if (WidenedCount > 0)
+	{
+		UE_LOG(LogPEPPlus, Log,
+			TEXT("Widened mRestrictToNodeType from BP_ResourceNode_C -> AFGResourceNode on %d extractor class(es) for PEPPlus buildable resource nodes."),
+			WidenedCount);
+	}
+}
+
 void FPEPPlusModule::HandleSchematicManagerAfterBeginPlay(AFGSchematicManager* SchematicManager)
 {
 	if (!IsValid(SchematicManager))
@@ -943,6 +984,7 @@ void FPEPPlusModule::HandleSchematicManagerAfterBeginPlay(AFGSchematicManager* S
 
 	StripRemovedRecipesFromSchematics(SchematicManager);
 	PatchKerrDeliveryTutorialReward();
+	WidenExtractorNodeTypeRestrictions();
 	RepairBrokenKLibItemMaterials(nullptr);
 
 	if (UWorld* World = SchematicManager->GetWorld())
@@ -951,6 +993,7 @@ void FPEPPlusModule::HandleSchematicManagerAfterBeginPlay(AFGSchematicManager* S
 		World->GetTimerManager().SetTimerForNextTick(FTimerDelegate::CreateLambda([WeakManager]()
 		{
 			FPEPPlusModule::StripRemovedRecipesFromSchematics(WeakManager.Get());
+			FPEPPlusModule::WidenExtractorNodeTypeRestrictions();
 			FPEPPlusModule::RepairBrokenKLibItemMaterials(nullptr);
 		}));
 	}
@@ -1107,6 +1150,7 @@ void FPEPPlusModule::HandleWorldSettingsBeforeNotifyBeginPlay(
 	(void)Scope;
 	(void)WorldSettings;
 	PatchKerrDeliveryTutorialReward();
+	WidenExtractorNodeTypeRestrictions();
 	RepairBrokenKLibItemMaterials(nullptr);
 }
 

@@ -131,6 +131,32 @@ namespace PEPPlusMath
 			|| PackagePath.starts_with("/KModelLib/Assets/Parts/");
 	}
 
+	/**
+	 * Vanilla & SF+ extractors restrict placement to BP_ResourceNode_C (a Blueprint sibling
+	 * of APEPPlusResourceNode under AFGResourceNode). Widening BP_ResourceNode_C to
+	 * AFGResourceNode preserves Geyser/Fracking exclusions while accepting PEPPlus nodes.
+	 */
+	constexpr bool ShouldWidenExtractorNodeRestriction(std::string_view RestrictClassName) noexcept
+	{
+		return RestrictClassName == "BP_ResourceNode_C";
+	}
+
+	/**
+	 * Option A tiered PEP Cooked Science cost per Hard Drive:
+	 *   0 = MatSci (20), 1 = MfgSci (5), 2 = ElecSci (10), 3 = ChemSci (2).
+	 */
+	constexpr int32_t ComputeSciencePerHardDrive(int32_t ScienceTierIndex) noexcept
+	{
+		switch (ScienceTierIndex)
+		{
+		case 0: return 20;
+		case 1: return 5;
+		case 2: return 10;
+		case 3: return 2;
+		default: return 0;
+		}
+	}
+
 	constexpr int32_t ComputeMissingHubStarterOre(
 		int32_t CurrentCount,
 		int32_t RequiredCount = kHubStarterSiteriteRequired) noexcept

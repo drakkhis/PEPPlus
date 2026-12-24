@@ -1,5 +1,5 @@
 # Align PEP ore/fragment display names with Satisfactory Plus 2026.4+ and tag PEP Raw Biomass
-# for SF+ 2026.4.826+ extractor/scanner allow-lists (KMods.Scanner.Resource.Allowed).
+# for SF+ 2026.4.851+ extractor/scanner allow-lists (KMods.Scanner.Resource.Allowed).
 type: cdo
 conditions:
   hasMod:

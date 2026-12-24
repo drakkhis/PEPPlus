@@ -1,7 +1,7 @@
 # HUB & Delivery progression milestones for PEP Plus buildable resource nodes:
 # - Skyblock Soils Starter: Impure Dirt, Loam & Peat (T2), Normal Soils (T4), Pure Soils (T6)
 # - Algal Mass Starter: Impure Algal Mass (T2, aligned with SF+ T2_6), Normal (T5), Pure (T7)
-# - Kerr Crystal Starter (EST_Custom, granted by DT_Tutorial_09), Kerr Normal/Pure (T8)
+# - Kerr Crystal Starter (EST_Custom, granted by DT_Tutorial_09), Kerr Normal (T5), Kerr Pure (T8)
 # - Crude Oil Starter: Impure & Normal Crude Oil + Oil Extractor (T5), Pure Crude Oil (T7)
 type: schematic
 conditions:
@@ -189,6 +189,47 @@ schematics:
               - ResourceDescriptor: /KLib/Assets/Ressources/Raw/Nodes/QuantumCystal/Res_KerrCrystal.Res_KerrCrystal_C
                 ResourceNodeType: Node
 
+  - id: Milestone_PEPPlus_Kerr_Normal
+    parent: /Script/FactoryGame.FGSchematic
+    register: true
+    properties:
+      - path: mType
+        value: EST_Milestone
+      - path: mDisplayName
+        value: "PEP Plus: Normal Kerr Crystal Node"
+      - path: mDescription
+        value: "Unlocks Normal Kerr Crystal 1x1 buildable resource nodes for mid-game FaxIT & optical component scaling."
+      - path: mTechTier
+        value: 5
+      - path: mTimeToComplete
+        value: 20.0
+      - path: mMenuPriority
+        value: 95.0
+      - path: mSmallSchematicIcon
+        value: /KLib/Assets/Parts/Production/Crystals/Diamond/UI/IconDesc_Res_KerrCrystal_256.IconDesc_Res_KerrCrystal_256
+      - path: mSchematicIcon.ResourceObject
+        value: /KLib/Assets/Parts/Production/Crystals/Diamond/UI/IconDesc_Res_KerrCrystal_256.IconDesc_Res_KerrCrystal_256
+      - path: mCost
+        value:
+          - ItemClass: /Game/FactoryGame/Resource/Parts/Motor/Desc_Motor.Desc_Motor_C
+            Amount: 50
+          - ItemClass: /Game/FactoryGame/Resource/Parts/SteelPipe/Desc_SteelPipe.Desc_SteelPipe_C
+            Amount: 200
+          - ItemClass: /Game/FactoryGame/Resource/Parts/Plastic/Desc_Plastic.Desc_Plastic_C
+            Amount: 150
+    unlocks:
+      - class: /Game/FactoryGame/Unlocks/BP_UnlockRecipe.BP_UnlockRecipe_C
+        properties:
+          - path: mRecipes
+            value:
+              - /KDataForge/Gen/PEPPlus.Gen_PEPPlus_Recipe_Build_PEPPlus_Kerr_Normal
+      - class: /Game/FactoryGame/Unlocks/BP_UnlockScannableResource.BP_UnlockScannableResource_C
+        properties:
+          - path: mResourcePairsToAddToScanner
+            value:
+              - ResourceDescriptor: /KLib/Assets/Ressources/Raw/Nodes/QuantumCystal/Res_KerrCrystal.Res_KerrCrystal_C
+                ResourceNodeType: Node
+
   - id: Milestone_PEPPlus_Kerr_NormalPure
     parent: /Script/FactoryGame.FGSchematic
     register: true
@@ -196,9 +237,9 @@ schematics:
       - path: mType
         value: EST_Milestone
       - path: mDisplayName
-        value: "PEP Plus: Kerr Crystal Expansion"
+        value: "PEP Plus: Pure Kerr Crystal Node"
       - path: mDescription
-        value: "Unlocks Normal and Pure Kerr Crystal Nodes plus Kerr Crystal resource scanning."
+        value: "Unlocks Pure Kerr Crystal 1x1 buildable resource nodes (also grants Normal Kerr Crystal if not previously claimed)."
       - path: mTechTier
         value: 8
       - path: mTimeToComplete

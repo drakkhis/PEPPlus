@@ -66,6 +66,19 @@ namespace
 		assert(!PEPPlusMath::ShouldGrantFreshSaveHubStarterOre(false, true, 0, 0));
 		assert(!PEPPlusMath::ShouldGrantFreshSaveHubStarterOre(false, false, 120, 0));
 	}
+
+	void TestExtractorRestrictionAndScienceScaling()
+	{
+		assert(PEPPlusMath::ShouldWidenExtractorNodeRestriction("BP_ResourceNode_C"));
+		assert(!PEPPlusMath::ShouldWidenExtractorNodeRestriction("FGResourceNode"));
+		assert(!PEPPlusMath::ShouldWidenExtractorNodeRestriction("BP_GeyserNode_C"));
+		assert(!PEPPlusMath::ShouldWidenExtractorNodeRestriction("BP_FrackingSatellite_C"));
+		assert(PEPPlusMath::ComputeSciencePerHardDrive(0) == 20);
+		assert(PEPPlusMath::ComputeSciencePerHardDrive(1) == 5);
+		assert(PEPPlusMath::ComputeSciencePerHardDrive(2) == 10);
+		assert(PEPPlusMath::ComputeSciencePerHardDrive(3) == 2);
+		assert(PEPPlusMath::ComputeSciencePerHardDrive(99) == 0);
+	}
 } // namespace
 
 int main()
@@ -75,6 +88,7 @@ int main()
 	TestRecipeRemovalFilters();
 	TestKLibPartPathFilter();
 	TestFreshSaveHubStarterOre();
+	TestExtractorRestrictionAndScienceScaling();
 	std::cout << "[PASS] All PEPPlus C++20 unit tests passed.\n";
 	return 0;
 }

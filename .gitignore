@@ -1,5 +1,6 @@
 build/
 dist/
+refs/
 *.smod
 *.zip
 PEPPlus/Binaries/
