@@ -39,7 +39,7 @@
     {
       "Name": "SatisfactoryPlus",
       "Enabled": true,
-      "SemVersion": ">=2026.4.826"
+      "SemVersion": ">=2026.4.826 <2026.4.851"
     },
     {
       "Name": "KDataForge",

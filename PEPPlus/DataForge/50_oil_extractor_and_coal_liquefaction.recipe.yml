@@ -1,6 +1,7 @@
-# Restore the Oil Extractor Build Gun recipe (PEP_Mod clears Recipe_OilPump_C.mProducedIn)
-# using Satisfactory Plus's exact oil_pump.cdo.yml ingredients, and remove PEP's 3 obsolete
-# Coal Liquefaction refinery/blender recipes in favor of PEPPlus buildable Crude Oil nodes.
+# Restore the Oil Extractor Build Gun recipe and Hover Pack Equipment Workshop recipe
+# (PEP_Mod disables vanilla Recipe_OilPump_C and Recipe_Hoverpack_C) using Satisfactory Plus's
+# exact oil_pump.cdo.yml and hoverpack.cdo.yml ingredients, and remove PEP's 3 obsolete Coal
+# Liquefaction recipes plus PEP's duplicate SKBK_Recipe_Hoverpack.
 type: recipe
 conditions:
   hasMod:
@@ -12,6 +13,7 @@ remove:
   - /PEP_Mod/BuildableResourceNodes/Fluids/SKBK_Recipe_CoalLiquifaction_Impure.SKBK_Recipe_CoalLiquifaction_Impure_C
   - /PEP_Mod/BuildableResourceNodes/Fluids/SKBK_Recipe_CoalLiquifaction_Normal.SKBK_Recipe_CoalLiquifaction_Normal_C
   - /PEP_Mod/BuildableResourceNodes/Fluids/SKBK_Recipe_CoalLiquifaction_Pure.SKBK_Recipe_CoalLiquifaction_Pure_C
+  - /PEP_Mod/CollectableReplacements/SKBK_Recipe_Hoverpack.SKBK_Recipe_Hoverpack_C
 recipes:
   - id: Recipe_PEPPlus_OilExtractor
     parent: /Game/FactoryGame/Recipes/Buildings/Recipe_OilPump.Recipe_OilPump_C
@@ -40,4 +42,35 @@ recipes:
       - path: mProduct
         value:
           - ItemClass: /Game/FactoryGame/Buildable/Factory/OilPump/Desc_OilPump.Desc_OilPump_C
+            Amount: 1
+
+  - id: Recipe_PEPPlus_Hoverpack
+    parent: /Game/FactoryGame/Recipes/Equipment/Recipe_Hoverpack.Recipe_Hoverpack_C
+    properties:
+      - path: mDisplayName
+        value: "Hover Pack"
+      - path: mDisplayNameOverride
+        value: true
+      - path: mManufactoringDuration
+        value: 60.0
+      - path: mManualManufacturingMultiplier
+        value: 2.0
+      - path: mProducedIn
+        value:
+          - /Game/FactoryGame/Buildable/-Shared/WorkBench/BP_WorkshopComponent.BP_WorkshopComponent_C
+      - path: mIngredients
+        value:
+          - ItemClass: /Game/FactoryGame/Resource/Parts/Motor/Desc_Motor.Desc_Motor_C
+            Amount: 15
+          - ItemClass: /Game/FactoryGame/Resource/Parts/ModularFrame/Desc_ModularFrame.Desc_ModularFrame_C
+            Amount: 10
+          - ItemClass: /KLib/Assets/Parts/Production/WaterBlade/Desc_FanBlade.Desc_FanBlade_C
+            Amount: 16
+          - ItemClass: /KLib/Assets/Parts/Production/Metal/Plates/Desc_BrassPlates.Desc_BrassPlates_C
+            Amount: 40
+          - ItemClass: /KLib/Assets/Parts/Production/Metal/Screw/Desc_SteelBolt.Desc_SteelBolt_C
+            Amount: 150
+      - path: mProduct
+        value:
+          - ItemClass: /Game/FactoryGame/Resource/Equipment/HoverPack/BP_EquipmentDescriptorHoverPack.BP_EquipmentDescriptorHoverPack_C
             Amount: 1

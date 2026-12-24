@@ -24,6 +24,9 @@ class PEPPLUS_API APEPPlusResourceNode : public AFGResourceNode
 public:
 	APEPPlusResourceNode();
 
+	virtual void BeginPlay() override;
+	virtual void GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutLifetimeProps) const override;
+
 	void ConfigureFromBuildable(
 		TSubclassOf<UFGResourceDescriptor> InResourceClass,
 		EResourcePurity InPurity,
@@ -41,7 +44,16 @@ public:
 		FUseState& OutUseState) override;
 
 private:
+	void ApplyNodeCollision();
+
+	UFUNCTION()
+	void OnRep_NodeConfig();
+
+	UPROPERTY(ReplicatedUsing = OnRep_NodeConfig)
 	bool bIsFluidNode = false;
+
+	UPROPERTY(ReplicatedUsing = OnRep_NodeConfig)
+	FVector mAimBoxHalfExtent = FVector(240.0f, 240.0f, 120.0f);
 };
 
 /**
@@ -69,6 +81,8 @@ public:
 
 protected:
 	void ConfigureNodeDefaults(
+		const FText& DisplayName,
+		const FText& Description,
 		const TCHAR* ResourceClassPath,
 		EResourcePurity Purity,
 		bool bFluid,

@@ -19,11 +19,14 @@ class AFGWorldSettings;
 class UClass;
 class UFGItemDescriptor;
 class UFGRecipe;
+class UFGSchematic;
 class UMaterial;
 class UMaterialInstanceConstant;
 class UMaterialInstanceDynamic;
 class UStaticMesh;
 class UWorld;
+
+enum class ESchematicUnlockFlags : uint8;
 
 template <typename TCallable>
 struct TCallScope;
@@ -81,6 +84,12 @@ private:
 		const AFGBuildableFactory* Factory);
 
 	static void HandleSchematicManagerAfterBeginPlay(AFGSchematicManager* SchematicManager);
+	static void HandleSchematicManagerAfterGiveAccessToSchematics(
+		AFGSchematicManager* SchematicManager,
+		const TArray<TSubclassOf<UFGSchematic>>& SchematicClasses,
+		AFGCharacterPlayer* AccessInstigator,
+		ESchematicUnlockFlags UnlockFlags);
+	static void EnsureMamDeliveryTabUnlocked(AFGSchematicManager* SchematicManager);
 
 	static void HandleRecipeManagerBeforeAddAvailableRecipe(
 		TCallScope<void(*)(AFGRecipeManager*, TSubclassOf<UFGRecipe>)>& Scope,
@@ -132,6 +141,7 @@ private:
 	FDelegateHandle ExtractorBeginPlayHandle;
 	FDelegateHandle FactoryGetProducingPowerBaseHandle;
 	FDelegateHandle SchematicManagerBeginPlayHandle;
+	FDelegateHandle SchematicManagerGiveAccessHandle;
 	FDelegateHandle RecipeManagerAddAvailableRecipeHandle;
 	FDelegateHandle RecipeManagerAddAvailableRecipesHandle;
 	FDelegateHandle WorldSettingsNotifyBeginPlayHandle;

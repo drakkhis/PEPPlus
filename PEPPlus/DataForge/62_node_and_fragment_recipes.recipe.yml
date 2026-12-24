@@ -42,7 +42,7 @@ recipes:
           - /Game/FactoryGame/Buildable/Factory/ConstructorMk1/Build_ConstructorMk1.Build_ConstructorMk1_C
       - path: mIngredients
         value:
-          - ItemClass: /FicsitFarming/Resources/RawResources/Dirt/Desc_FF_Dirt_Fertilized.Desc_FF_Dirt_Fertilized_C
+          - ItemClass: /FicsitFarming/Resources/RawResources/Dirt/Desc_FF_Dirt_Wet.Desc_FF_Dirt_Wet_C
             Amount: 20
       - path: mProduct
         value:
@@ -60,7 +60,7 @@ recipes:
           - /Game/FactoryGame/Buildable/Factory/ConstructorMk1/Build_ConstructorMk1.Build_ConstructorMk1_C
       - path: mIngredients
         value:
-          - ItemClass: /FicsitFarming/Resources/RawResources/Dirt/Desc_FF_Dirt_Wet.Desc_FF_Dirt_Wet_C
+          - ItemClass: /FicsitFarming/Resources/RawResources/Dirt/Desc_FF_Dirt_Fertilized.Desc_FF_Dirt_Fertilized_C
             Amount: 20
       - path: mProduct
         value:

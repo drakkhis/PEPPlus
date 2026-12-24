@@ -43,6 +43,12 @@ patches:
         value: /PEP_Mod/Science/Items/MaterialsScience/Cooked/SKBK_ItemDesc_MatSci_Cooked.SKBK_ItemDesc_MatSci_Cooked_C
       - path: mCosts[0].Amount
         value: 20
+      - path: mIcon
+        value: /PEP_Mod/Science/Items/MaterialsScience/Cooked/SKBK_Icon_MatSci_Cooked.SKBK_Icon_MatSci_Cooked
+      - path: mName
+        value: "Materials Science Unlock"
+      - path: mDescription
+        value: "Submit Completed Materials Science to unlock this alternate recipe."
 
   # Tier 5 (8 Delivery Research contracts) -> 5x Cooked Manufacturing Science
   - target:
@@ -59,6 +65,12 @@ patches:
         value: /PEP_Mod/Science/Items/ManufacturingScience/Cooked/SKBK_ItemDesc_MfgSci_Cooked.SKBK_ItemDesc_MfgSci_Cooked_C
       - path: mCosts[0].Amount
         value: 5
+      - path: mIcon
+        value: /PEP_Mod/Science/Items/ManufacturingScience/Cooked/SKBK_Icon_MfgSci_Cooked.SKBK_Icon_MfgSci_Cooked
+      - path: mName
+        value: "Manufacturing Science Unlock"
+      - path: mDescription
+        value: "Submit Completed Manufacturing Science to unlock this alternate recipe."
 
   # Tiers 6-7 (11 Delivery Research contracts, incl. DT_T06_Research_03 at mCosts[0] in 826) -> 10x Cooked Electrical Science
   - target:
@@ -78,6 +90,12 @@ patches:
         value: /PEP_Mod/Science/Items/ElectricalScience/Cooked/SKBK_ItemDesc_ElecSci_Cooked.SKBK_ItemDesc_ElecSci_Cooked_C
       - path: mCosts[0].Amount
         value: 10
+      - path: mIcon
+        value: /PEP_Mod/Science/Items/ElectricalScience/Cooked/SKBK_Icon_ElecSci_Cooked.SKBK_Icon_ElecSci_Cooked
+      - path: mName
+        value: "Electrical Science Unlock"
+      - path: mDescription
+        value: "Submit Completed Electrical Science to unlock this alternate recipe."
 
   # Tiers 8-10 (7 Delivery Research contracts) -> 2x Cooked Chemical Science
   - target:
@@ -93,3 +111,9 @@ patches:
         value: /PEP_Mod/Science/Items/ChemicalScience/Cooked/SKBK_ItemDesc_ChemSci_Cooked.SKBK_ItemDesc_ChemSci_Cooked_C
       - path: mCosts[0].Amount
         value: 2
+      - path: mIcon
+        value: /PEP_Mod/Science/Items/ChemicalScience/Cooked/SKBK_Icon_ChemSci_Cooked.SKBK_Icon_ChemSci_Cooked
+      - path: mName
+        value: "Chemical Science Unlock"
+      - path: mDescription
+        value: "Submit Completed Chemical Science to unlock this alternate recipe."

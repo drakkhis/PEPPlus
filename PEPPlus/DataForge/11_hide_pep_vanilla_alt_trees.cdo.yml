@@ -1,6 +1,11 @@
 # Two-layer fallback matching SF+'s hidden_vanilla_research_trees.cdo.yml so no
 # blank or stale MAM tabs remain for PEP's 8 vanilla Alternate-Recipe trees or
-# the unused Hard Drive MAM scanner tree (even on existing saves).
+# PEP's duplicate Overclocking MAM tree (even on existing saves), and neutralize
+# vanilla MAM schematic leaks on PEP's Tier 3 Intermediate Resource Nodes
+# milestone while preserving node scanner unlocks.
+# Note: Do NOT lock BPD_ResearchTree_HardDrive_C here; SF+ sets its
+# mUnlockDependencies to [] so vanilla BPW_MAM::Construct keeps Tab 1 (Delivery)
+# visible via SetTabVisibility(1, IsResesearchTreeUnlocked(BPD_ResearchTree_HardDrive_C)).
 type: cdo
 conditions:
   hasMod:
@@ -18,6 +23,7 @@ patches:
       - /PEP_Mod/CollectableReplacements/HardDriveResearch/SKBK_BPD_ResearchTree_Alt_Project_Assembly.SKBK_BPD_ResearchTree_Alt_Project_Assembly_C
       - /PEP_Mod/CollectableReplacements/HardDriveResearch/SKBK_BPD_ResearchTree_Alt_Radioactive.SKBK_BPD_ResearchTree_Alt_Radioactive_C
       - /PEP_Mod/CollectableReplacements/HardDriveResearch/SKBK_BPD_ResearchTree_Alt_Rocks.SKBK_BPD_ResearchTree_Alt_Rocks_C
+      - /PEP_Mod/CollectableReplacements/BioResearch/Overclocking/SKBK_ResearchTree_Overclocking.SKBK_ResearchTree_Overclocking_C
     properties:
       - path: mDisplayName
         value: ''
@@ -29,33 +35,43 @@ patches:
         value: ''
       - path: mPreUnlockDisplayName
         value: ''
-  - target: /Game/FactoryGame/Schematics/Research/BPD_ResearchTree_HardDrive.BPD_ResearchTree_HardDrive_C
+
+  # Retire PEP's 2 Overclocking MAM node schematics (registered directly in RootGameWorld_PEP_Mod).
+  - target:
+      - /PEP_Mod/CollectableReplacements/BioResearch/Overclocking/Nodes/SKBK_Research_Overclocking_2.SKBK_Research_Overclocking_2_C
+      - /PEP_Mod/CollectableReplacements/BioResearch/Overclocking/Nodes/SKBK_Research_Overclocking_6.SKBK_Research_Overclocking_6_C
     properties:
+      - path: mCost
+        value: []
       - path: mDisplayName
         value: ''
-      - path: mNodes
+      - path: mDescription
+        value: ''
+      - path: mType
+        value: EST_Cheat
+      - path: mUnlocks
+        op: clear
+
+  # Strip the 7 vanilla MAM schematics from SKBK_Tier3_IntermediateResourceNodes.mUnlocks[3]
+  # (BP_UnlockSchematic_C_0 leaked vanilla Recipe_IngotCaterium, Recipe_QuartzCrystal,
+  # Recipe_Silica, and Recipe_Gunpowder) and preserve only node scanner knowledge for
+  # Coal, Sulfur, Raw Kyalite (RawQuartz), and Aurovite (OreGold).
+  - target: /PEP_Mod/BuildableResourceNodes/Schematics/SKBK_Tier3_IntermediateResourceNodes.SKBK_Tier3_IntermediateResourceNodes_C
+    properties:
+      - path: mUnlocks[3].mSchematics
         value: []
-      - path: mPostUnlockDescription
-        value: ''
-      - path: mPreUnlockDescription
-        value: ''
-      - path: mPreUnlockDisplayName
-        value: ''
-      - path: mUnlockDependencies
+      - path: mUnlocks
+        op: append
         value:
-          - class: /Game/FactoryGame/AvailabilityDependencies/BP_ItemPickedUpDependency.BP_ItemPickedUpDependency_C
-            properties:
-              - path: mItems
-                value:
-                  /Game/FactoryGame/Resource/FilteringRules/Desc_None.Desc_None_C: 45245
-              - path: mRequireAllItemsToBePickedUp
-                value: false
-      - path: mVisibilityDependencies
-        value:
-          - class: /Game/FactoryGame/AvailabilityDependencies/BP_ItemPickedUpDependency.BP_ItemPickedUpDependency_C
-            properties:
-              - path: mItems
-                value:
-                  /Game/FactoryGame/Resource/FilteringRules/Desc_None.Desc_None_C: 45245
-              - path: mRequireAllItemsToBePickedUp
-                value: false
+          class: /Game/FactoryGame/Unlocks/BP_UnlockScannableResource.BP_UnlockScannableResource_C
+          properties:
+            - path: mResourcePairsToAddToScanner
+              value:
+                - ResourceDescriptor: /Game/FactoryGame/Resource/RawResources/Coal/Desc_Coal.Desc_Coal_C
+                  ResourceNodeType: Node
+                - ResourceDescriptor: /Game/FactoryGame/Resource/RawResources/Sulfur/Desc_Sulfur.Desc_Sulfur_C
+                  ResourceNodeType: Node
+                - ResourceDescriptor: /Game/FactoryGame/Resource/RawResources/RawQuartz/Desc_RawQuartz.Desc_RawQuartz_C
+                  ResourceNodeType: Node
+                - ResourceDescriptor: /Game/FactoryGame/Resource/RawResources/OreGold/Desc_OreGold.Desc_OreGold_C
+                  ResourceNodeType: Node

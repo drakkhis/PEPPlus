@@ -40,6 +40,7 @@ namespace
 		assert(PEPPlusMath::IsRemovedPepScienceUploaderRecipeName("SKBK_Recipe_CoalLiquifaction_Impure_C"));
 		assert(PEPPlusMath::IsRemovedPepScienceUploaderRecipeName("SKBK_Recipe_CoalLiquifaction_Normal_C"));
 		assert(PEPPlusMath::IsRemovedPepScienceUploaderRecipeName("SKBK_Recipe_CoalLiquifaction_Pure_C"));
+		assert(PEPPlusMath::IsRemovedPepScienceUploaderRecipeName("SKBK_Recipe_Hoverpack_C"));
 		assert(!PEPPlusMath::IsRemovedPepScienceUploaderRecipeName("SKBK_ItemRecipe_MatSci_Cooked_C"));
 	}
 

@@ -22,7 +22,7 @@ schematics:
       - path: mDisplayName
         value: "PEP Plus: Skyblock Soils Starter"
       - path: mDescription
-        value: "Unlocks compact 1x1 Impure Dirt, Loam (Fertilized Dirt), and Peat (Wet Dirt) Nodes plus fragment synthesis and a one-time 20x starter fragment pack of each for Ficsit Farming and Mycelia cultivation."
+        value: "Unlocks compact 1x1 Impure Dirt, Loam, and Peat Nodes plus fragment synthesis and a one-time 20x starter fragment pack of each for Ficsit Farming and Mycelia cultivation."
       - path: mTechTier
         value: 2
       - path: mTimeToComplete
@@ -84,7 +84,7 @@ schematics:
       - path: mDisplayName
         value: "PEP Plus: Normal Soil Nodes"
       - path: mDescription
-        value: "Unlocks Normal Dirt, Normal Loam (Fertilized Dirt), and Normal Peat (Wet Dirt) 1x1 buildable resource nodes."
+        value: "Unlocks Normal Dirt, Normal Loam, and Normal Peat 1x1 buildable resource nodes."
       - path: mTechTier
         value: 4
       - path: mTimeToComplete
@@ -160,7 +160,7 @@ schematics:
       - path: mDisplayName
         value: "PEP Plus: Kerr Crystal Starter"
       - path: mDescription
-        value: "Granted upon completing the Kerr Crystal FaxIT intro contract (DT_Tutorial_09). Unlocks Impure Kerr Crystal Nodes, fragment synthesis, Kerr Crystal knowledge, and a one-time 20x fragment starter pack."
+        value: "Granted upon completing the Iron Ingot Point Contract (DT_Tutorial_09) in FaxIT. Unlocks Impure Kerr Crystal Nodes, fragment synthesis, Kerr Crystal knowledge, and a one-time 20x fragment starter pack."
       - path: mTechTier
         value: 1
       - path: mSmallSchematicIcon

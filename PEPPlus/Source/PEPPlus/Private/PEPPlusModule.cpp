@@ -17,6 +17,8 @@
 #include "FGInventoryComponent.h"
 #include "FGRecipe.h"
 #include "FGRecipeManager.h"
+#include "FGResearchManager.h"
+#include "FGResearchTree.h"
 #include "FGSchematic.h"
 #include "FGSchematicManager.h"
 #include "FGTutorialIntroManager.h"
@@ -128,6 +130,7 @@ namespace
 		return false;
 	}
 
+#if !UE_SERVER
 	bool IsKLibPartObject(const UObject* Obj)
 	{
 		if (!Obj)
@@ -207,6 +210,7 @@ namespace
 		RootedList.Add(CleanMID);
 		return CleanMID;
 	}
+#endif // !UE_SERVER
 
 	AActor* GetExtractorExtractableResource(const AFGBuildableResourceExtractorBase* Extractor)
 	{
@@ -975,6 +979,84 @@ void FPEPPlusModule::WidenExtractorNodeTypeRestrictions()
 	}
 }
 
+void FPEPPlusModule::EnsureMamDeliveryTabUnlocked(AFGSchematicManager* SchematicManager)
+{
+	if (!IsValid(SchematicManager) || !SchematicManager->HasAuthority())
+	{
+		return;
+	}
+
+	UWorld* World = SchematicManager->GetWorld();
+	if (!World)
+	{
+		return;
+	}
+
+	AFGResearchManager* ResearchManager = AFGResearchManager::Get(World);
+	if (!IsValid(ResearchManager))
+	{
+		return;
+	}
+
+	UClass* HardDriveTreeClass = LoadClass<UFGResearchTree>(
+		nullptr,
+		TEXT("/Game/FactoryGame/Schematics/Research/BPD_ResearchTree_HardDrive.BPD_ResearchTree_HardDrive_C"));
+	if (!HardDriveTreeClass)
+	{
+		return;
+	}
+
+	const TSubclassOf<UFGResearchTree> HardDriveTree(HardDriveTreeClass);
+	if (ResearchManager->IsResesearchTreeUnlocked(HardDriveTree))
+	{
+		return;
+	}
+
+	// Vanilla BPW_MAM::Construct hides Tab 1 via SetTabVisibility(1, IsResesearchTreeUnlocked(BPD_ResearchTree_HardDrive_C)).
+	// SF+ 2026.4.826 mounts the Delivery tab at Tab 1, yet also removes BPD_ResearchTree_HardDrive_C
+	// in vanilla_removals.research.yml, so fresh saves never add it to mUnlockedResearchTrees and
+	// BPW_MAM collapses the Delivery tab. Unlock it on authority as soon as either SF+ Tier 1
+	// Delivery-unlocking milestone is purchased (leaving Tab 1 hidden in Tier 0 before Delivery unlocks).
+	static const TCHAR* DeliveryUnlockSchematics[] = {
+		TEXT("/SatisfactoryPlus/Content/SchematicManager/Schematics/Milestones/T1/Schematic_SF+_T1_2.Schematic_SF+_T1_2_C"),
+		TEXT("/SatisfactoryPlus/Content/SchematicManager/Schematics/Milestones/T1/Schematic_SF+_T1_5.Schematic_SF+_T1_5_C"),
+	};
+
+	bool bDeliveryUnlocked = false;
+	for (const TCHAR* Path : DeliveryUnlockSchematics)
+	{
+		if (UClass* SchemClass = LoadClass<UFGSchematic>(nullptr, Path))
+		{
+			if (SchematicManager->IsSchematicPurchased(SchemClass))
+			{
+				bDeliveryUnlocked = true;
+				break;
+			}
+		}
+	}
+
+	if (!bDeliveryUnlocked)
+	{
+		return;
+	}
+
+	ResearchManager->UnlockResearchTree(HardDriveTree);
+	UE_LOG(LogPEPPlus, Log,
+		TEXT("Unlocked BPD_ResearchTree_HardDrive_C in AFGResearchManager so BPW_MAM keeps Tab 1 (SF+ Delivery) visible."));
+}
+
+void FPEPPlusModule::HandleSchematicManagerAfterGiveAccessToSchematics(
+	AFGSchematicManager* SchematicManager,
+	const TArray<TSubclassOf<UFGSchematic>>& SchematicClasses,
+	AFGCharacterPlayer* AccessInstigator,
+	ESchematicUnlockFlags UnlockFlags)
+{
+	(void)SchematicClasses;
+	(void)AccessInstigator;
+	(void)UnlockFlags;
+	EnsureMamDeliveryTabUnlocked(SchematicManager);
+}
+
 void FPEPPlusModule::HandleSchematicManagerAfterBeginPlay(AFGSchematicManager* SchematicManager)
 {
 	if (!IsValid(SchematicManager))
@@ -986,6 +1068,7 @@ void FPEPPlusModule::HandleSchematicManagerAfterBeginPlay(AFGSchematicManager* S
 	PatchKerrDeliveryTutorialReward();
 	WidenExtractorNodeTypeRestrictions();
 	RepairBrokenKLibItemMaterials(nullptr);
+	EnsureMamDeliveryTabUnlocked(SchematicManager);
 
 	if (UWorld* World = SchematicManager->GetWorld())
 	{
@@ -995,6 +1078,7 @@ void FPEPPlusModule::HandleSchematicManagerAfterBeginPlay(AFGSchematicManager* S
 			FPEPPlusModule::StripRemovedRecipesFromSchematics(WeakManager.Get());
 			FPEPPlusModule::WidenExtractorNodeTypeRestrictions();
 			FPEPPlusModule::RepairBrokenKLibItemMaterials(nullptr);
+			FPEPPlusModule::EnsureMamDeliveryTabUnlocked(WeakManager.Get());
 		}));
 	}
 }
@@ -1005,7 +1089,14 @@ bool FPEPPlusModule::RepairKLibStaticMeshMaterials(
 	int32& OutSlotsRepaired,
 	int32& OutUserDataCleared)
 {
-	if (!IsValid(StaticMesh) || !IsValid(BaseFactoryBaked))
+#if UE_SERVER
+	(void)StaticMesh;
+	(void)BaseFactoryBaked;
+	(void)OutSlotsRepaired;
+	(void)OutUserDataCleared;
+	return false;
+#else
+	if (IsRunningDedicatedServer() || !IsValid(StaticMesh) || !IsValid(BaseFactoryBaked))
 	{
 		return false;
 	}
@@ -1066,11 +1157,21 @@ bool FPEPPlusModule::RepairKLibStaticMeshMaterials(
 	}
 
 	return bAnyChanged;
+#endif // UE_SERVER
 }
 
 void FPEPPlusModule::RepairBrokenKLibItemMaterials(
 	const TArray<TSubclassOf<UFGItemDescriptor>>* ExtraDescriptors)
 {
+#if UE_SERVER
+	(void)ExtraDescriptors;
+	return;
+#else
+	if (IsRunningDedicatedServer())
+	{
+		return;
+	}
+
 	UMaterial* BaseFactoryBaked = LoadObject<UMaterial>(
 		nullptr,
 		TEXT("/Game/FactoryGame/MasterMaterials/MM_FactoryBaked.MM_FactoryBaked"));
@@ -1141,6 +1242,7 @@ void FPEPPlusModule::RepairBrokenKLibItemMaterials(
 			SlotsRepaired,
 			UserDataCleared);
 	}
+#endif // UE_SERVER
 }
 
 void FPEPPlusModule::HandleWorldSettingsBeforeNotifyBeginPlay(
@@ -1343,6 +1445,10 @@ void FPEPPlusModule::StartupModule()
 			BeginPlay,
 			&FPEPPlusModule::HandleSchematicManagerAfterBeginPlay);
 
+		SchematicManagerGiveAccessHandle = SUBSCRIBE_METHOD_AFTER(
+			AFGSchematicManager::GiveAccessToSchematics,
+			&FPEPPlusModule::HandleSchematicManagerAfterGiveAccessToSchematics);
+
 		RecipeManagerAddAvailableRecipeHandle = SUBSCRIBE_METHOD(
 			AFGRecipeManager::AddAvailableRecipe,
 			&FPEPPlusModule::HandleRecipeManagerBeforeAddAvailableRecipe);
@@ -1395,6 +1501,10 @@ void FPEPPlusModule::ShutdownModule()
 	if (RecipeManagerAddAvailableRecipeHandle.IsValid())
 	{
 		UNSUBSCRIBE_METHOD(AFGRecipeManager::AddAvailableRecipe, RecipeManagerAddAvailableRecipeHandle);
+	}
+	if (SchematicManagerGiveAccessHandle.IsValid())
+	{
+		UNSUBSCRIBE_METHOD(AFGSchematicManager::GiveAccessToSchematics, SchematicManagerGiveAccessHandle);
 	}
 	if (SchematicManagerBeginPlayHandle.IsValid())
 	{

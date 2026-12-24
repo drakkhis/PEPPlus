@@ -1,9 +1,11 @@
-# SF+-aligned Tier 5, Tier 6, and Tier 7 progression unlocks:
-# 1. Tier 5 (Schematic_SF+_T5_0): unlocks the restored Oil Extractor for buildable Crude Oil nodes.
-# 2. Tier 6 (Milestone_PEPPlus_Montanion_Starter): unlocks Impure Montanion (Bauxite) nodes,
+# SF+-aligned Tier 4, Tier 5, Tier 6, and Tier 7 progression unlocks:
+# 1. Tier 4 (Schematic_SF+_T4_5): unlocks the restored SF+-cost Hover Pack recipe
+#    (PEP_Mod disables vanilla Recipe_Hoverpack_C; SKBK_Schematic_Hoverpack is retired).
+# 2. Tier 5 (Schematic_SF+_T5_0): unlocks the restored Oil Extractor for buildable Crude Oil nodes.
+# 3. Tier 6 (Milestone_PEPPlus_Montanion_Starter): unlocks Impure Montanion (Bauxite) nodes,
 #    fragment synthesis, scanner knowledge, and a one-time 20x starter fragment pack for SF+'s
 #    Tier 6 Cobalt chain (Normal/Pure stay in PEP Tier 8/9).
-# 3. Tier 7 (Schematic_SF+_T7_1): unlocks PEP's Atmosphere Collector Nitrogen recipes on-tier
+# 4. Tier 7 (Schematic_SF+_T7_1): unlocks PEP's Atmosphere Collector Nitrogen recipes on-tier
 #    for Cooling Systems, Fused Modular Frames, and Nitric Acid before Space Elevator Phase 4.
 type: schematic
 conditions:
@@ -13,6 +15,11 @@ conditions:
     - KDataForge
     - KLib
 schematics:
+  - class: /SatisfactoryPlus/Content/SchematicManager/Schematics/Milestones/T4/Schematic_SF+_T4_5.Schematic_SF+_T4_5_C
+    register: false
+    recipes:
+      - /KDataForge/Gen/PEPPlus.Gen_PEPPlus_Recipe_PEPPlus_Hoverpack
+
   - class: /SatisfactoryPlus/Content/SchematicManager/Schematics/Milestones/T5/Schematic_SF+_T5_0.Schematic_SF+_T5_0_C
     register: false
     recipes:

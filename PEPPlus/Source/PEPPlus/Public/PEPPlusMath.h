@@ -110,7 +110,7 @@ namespace PEPPlusMath
 		return true;
 	}
 
-	inline constexpr std::array<std::string_view, 12> kRemovedPepScienceUploaderRecipeNames = {
+	inline constexpr std::array<std::string_view, 13> kRemovedPepScienceUploaderRecipeNames = {
 		"SKBK_BuildRecipe_ScienceKiosk_C",
 		"SKBK_BuildRecipe_MatSciProcessor_C",
 		"SKBK_BuildRecipe_MfgSciProcessor_C",
@@ -123,6 +123,7 @@ namespace PEPPlusMath
 		"SKBK_Recipe_CoalLiquifaction_Impure_C",
 		"SKBK_Recipe_CoalLiquifaction_Normal_C",
 		"SKBK_Recipe_CoalLiquifaction_Pure_C",
+		"SKBK_Recipe_Hoverpack_C",
 	};
 
 	constexpr bool IsRemovedPepScienceUploaderRecipeName(std::string_view RecipeClassName) noexcept

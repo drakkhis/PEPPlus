@@ -53,14 +53,14 @@ buildings:
       - path: mPersistentBigIcon
         value: /FicsitFarming/Resources/RawResources/Dirt/UI/Icon_FF_Dirt_new.Icon_FF_Dirt_new
 
-  # --- Loam (Fertilized Dirt) ---
+  # --- Loam (Desc_FF_Dirt_Wet in SF+; uses FicsitFarming's Icon_FF_Dirt_Fertilized in-game) ---
   - id: Desc_PEPPlus_Loam_Impure
     parent: /PEP_Mod/BuildableResourceNodes/NodeBuildables/IronOre/Impure/SKBK_BuildDesc_IronOre_Impure.SKBK_BuildDesc_IronOre_Impure_C
     properties:
       - path: mDisplayName
         value: "Loam Node (Impure)"
       - path: mDescription
-        value: "Compact 1x1 buildable Impure Loam (Fertilized Dirt) node for Modular Miners."
+        value: "Compact 1x1 buildable Impure Loam node for Modular Miners (extracts Loam for Apple, Mycelia, and Cotton seeds)."
       - path: mBuildableClass
         value: /Script/PEPPlus.PEPPlusLoamImpureBuildable
       - path: mSmallIcon
@@ -74,7 +74,7 @@ buildings:
       - path: mDisplayName
         value: "Loam Node (Normal)"
       - path: mDescription
-        value: "Compact 1x1 buildable Normal Loam (Fertilized Dirt) node for Modular Miners."
+        value: "Compact 1x1 buildable Normal Loam node for Modular Miners (extracts Loam for Apple, Mycelia, and Cotton seeds)."
       - path: mBuildableClass
         value: /Script/PEPPlus.PEPPlusLoamNormalBuildable
       - path: mSmallIcon
@@ -88,7 +88,7 @@ buildings:
       - path: mDisplayName
         value: "Loam Node (Pure)"
       - path: mDescription
-        value: "Compact 1x1 buildable Pure Loam (Fertilized Dirt) node for Modular Miners."
+        value: "Compact 1x1 buildable Pure Loam node for Modular Miners (extracts Loam for Apple, Mycelia, and Cotton seeds)."
       - path: mBuildableClass
         value: /Script/PEPPlus.PEPPlusLoamPureBuildable
       - path: mSmallIcon
@@ -96,14 +96,14 @@ buildings:
       - path: mPersistentBigIcon
         value: /FicsitFarming/Resources/RawResources/Dirt/UI/Icon_FF_Dirt_Fertilized.Icon_FF_Dirt_Fertilized
 
-  # --- Peat (Wet Dirt) ---
+  # --- Peat (Desc_FF_Dirt_Fertilized in SF+; uses FicsitFarming's Icon_FF_Dirt_Wet in-game) ---
   - id: Desc_PEPPlus_Peat_Impure
     parent: /PEP_Mod/BuildableResourceNodes/NodeBuildables/IronOre/Impure/SKBK_BuildDesc_IronOre_Impure.SKBK_BuildDesc_IronOre_Impure_C
     properties:
       - path: mDisplayName
         value: "Peat Node (Impure)"
       - path: mDescription
-        value: "Compact 1x1 buildable Impure Peat (Wet Dirt) node for Modular Miners."
+        value: "Compact 1x1 buildable Impure Peat node for Modular Miners (extracts Peat for Yosse, Banana, and Pumpkin seeds)."
       - path: mBuildableClass
         value: /Script/PEPPlus.PEPPlusPeatImpureBuildable
       - path: mSmallIcon
@@ -117,7 +117,7 @@ buildings:
       - path: mDisplayName
         value: "Peat Node (Normal)"
       - path: mDescription
-        value: "Compact 1x1 buildable Normal Peat (Wet Dirt) node for Modular Miners."
+        value: "Compact 1x1 buildable Normal Peat node for Modular Miners (extracts Peat for Yosse, Banana, and Pumpkin seeds)."
       - path: mBuildableClass
         value: /Script/PEPPlus.PEPPlusPeatNormalBuildable
       - path: mSmallIcon
@@ -131,7 +131,7 @@ buildings:
       - path: mDisplayName
         value: "Peat Node (Pure)"
       - path: mDescription
-        value: "Compact 1x1 buildable Pure Peat (Wet Dirt) node for Modular Miners."
+        value: "Compact 1x1 buildable Pure Peat node for Modular Miners (extracts Peat for Yosse, Banana, and Pumpkin seeds)."
       - path: mBuildableClass
         value: /Script/PEPPlus.PEPPlusPeatPureBuildable
       - path: mSmallIcon

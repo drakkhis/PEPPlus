@@ -21,7 +21,6 @@ recipes:
       - path: mProducedIn
         value:
           - /FicsitFarming/Buildings/CookingHub/Build_FF_CookingHub.Build_FF_CookingHub_C
-          - /FicsitFarming/Buildings/Composter/Build_FF_Composter.Build_FF_Composter_C
       - path: mIngredients
         value:
           - ItemClass: /Game/FactoryGame/Resource/Parts/GenericBiomass/Desc_GenericBiomass.Desc_GenericBiomass_C

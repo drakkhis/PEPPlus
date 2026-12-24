@@ -1,6 +1,9 @@
-# Remove PEP's 8 vanilla Alternate-Recipe MAM research trees (so vanilla alts
-# do not clutter the MAM or conflict with Satisfactory Plus progression) and
-# remove the unused vanilla Hard Drive MAM research tree.
+# Remove PEP's 8 vanilla Alternate-Recipe MAM research trees and PEP's duplicate
+# Overclocking MAM research tree (bypasses SF+ Power Slug MAM overclocking and
+# leaks vanilla Recipe_SyntheticPowerShard_C).
+# Note: Do NOT remove BPD_ResearchTree_HardDrive_C here; vanilla BPW_MAM::Construct
+# gates Tab 1 visibility (where SF+ mounts the Delivery tab) on
+# IsResesearchTreeUnlocked(BPD_ResearchTree_HardDrive_C).
 type: research
 conditions:
   hasMod:
@@ -17,4 +20,4 @@ remove:
   - /PEP_Mod/CollectableReplacements/HardDriveResearch/SKBK_BPD_ResearchTree_Alt_Project_Assembly.SKBK_BPD_ResearchTree_Alt_Project_Assembly_C
   - /PEP_Mod/CollectableReplacements/HardDriveResearch/SKBK_BPD_ResearchTree_Alt_Radioactive.SKBK_BPD_ResearchTree_Alt_Radioactive_C
   - /PEP_Mod/CollectableReplacements/HardDriveResearch/SKBK_BPD_ResearchTree_Alt_Rocks.SKBK_BPD_ResearchTree_Alt_Rocks_C
-  - /Game/FactoryGame/Schematics/Research/BPD_ResearchTree_HardDrive.BPD_ResearchTree_HardDrive_C
+  - /PEP_Mod/CollectableReplacements/BioResearch/Overclocking/SKBK_ResearchTree_Overclocking.SKBK_ResearchTree_Overclocking_C

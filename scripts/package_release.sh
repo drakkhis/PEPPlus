@@ -81,11 +81,48 @@ WINE_MSVC_SHORT_DRIVE="s" \
   -installed \
   -merge
 
-echo "=== [5/6] Staging release archives to ${DIST_DIR} ==="
+echo "=== [5/6] Staging stripped release archives (and separate symbols zip) to ${DIST_DIR} ==="
 mkdir -p "${DIST_DIR}"
-rm -f "${DIST_DIR}/PEPPlus-1.0.0.smod" "${DIST_DIR}/PEPPlus-1.0.0-ficsit-multi-target.smod"
-cp -v "${ARCHIVE_SRC}/PEPPlus-Windows.zip" "${DIST_DIR}/PEPPlus-1.0.0.smod"
-cp -v "${ARCHIVE_SRC}/PEPPlus.zip" "${DIST_DIR}/PEPPlus-1.0.0-ficsit-multi-target.smod"
+rm -f \
+  "${DIST_DIR}/PEPPlus-1.0.0.smod" \
+  "${DIST_DIR}/PEPPlus-1.0.0-ficsit-multi-target.smod" \
+  "${DIST_DIR}/PEPPlus-1.0.0-symbols.zip"
+
+python3 - "${ARCHIVE_SRC}" "${DIST_DIR}" << 'PYEOF'
+import sys
+import zipfile
+from pathlib import Path
+
+archive_src = Path(sys.argv[1])
+dist_dir = Path(sys.argv[2])
+DEBUG_EXTS = (".pdb", ".debug", ".sym")
+
+def strip_archive(src_zip: Path, dst_smod: Path, symbols_zip: zipfile.ZipFile | None) -> tuple[int, int]:
+    kept = 0
+    stripped = 0
+    with zipfile.ZipFile(src_zip, "r") as zin, zipfile.ZipFile(
+        dst_smod, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=9
+    ) as zout:
+        for info in zin.infolist():
+            data = zin.read(info.filename)
+            if info.filename.lower().endswith(DEBUG_EXTS):
+                stripped += 1
+                if symbols_zip is not None:
+                    symbols_zip.writestr(info, data)
+            else:
+                zout.writestr(info, data)
+                kept += 1
+    return kept, stripped
+
+with zipfile.ZipFile(
+    dist_dir / "PEPPlus-1.0.0-symbols.zip", "w", compression=zipfile.ZIP_DEFLATED, compresslevel=6
+) as zsym:
+    k1, s1 = strip_archive(archive_src / "PEPPlus-Windows.zip", dist_dir / "PEPPlus-1.0.0.smod", None)
+    k2, s2 = strip_archive(archive_src / "PEPPlus.zip", dist_dir / "PEPPlus-1.0.0-ficsit-multi-target.smod", zsym)
+
+print(f"Staged PEPPlus-1.0.0.smod ({k1} files kept, {s1} debug symbol files stripped)")
+print(f"Staged PEPPlus-1.0.0-ficsit-multi-target.smod ({k2} files kept, {s2} debug symbol files stripped -> PEPPlus-1.0.0-symbols.zip)")
+PYEOF
 
 echo "=== [6/6] Verifying staged release archives in ${DIST_DIR} ==="
 python3 "${SCRIPT_DIR}/verify_pep_plus.py" --verify-dist
