@@ -18,10 +18,12 @@ ROOT = Path(__file__).resolve().parent.parent
 PLUGIN_DIR = ROOT / "PEPPlus"
 DIST_DIR = ROOT / "dist"
 REFS_DIR = ROOT / "refs"
-SFP_REF_DIR = REFS_DIR / "sfplus-2026.4.851"
+SFP_REF_DIR = REFS_DIR / "sfplus-2026.4.826"
 PEP_REF_DIR = REFS_DIR / "PEP_Mod"
+FF_REF_DIR = REFS_DIR / "FicsitFarming"
+FE_REF_DIR = REFS_DIR / "AB_FluidExtras"
 SATISSWAP_PROFILES = Path("/home/drakkhis/.local/share/SatisSwap/profiles")
-FALLBACK_SFP_DIR = SATISSWAP_PROFILES / "SF Plus"
+FALLBACK_SFP_DIR = SATISSWAP_PROFILES / "Skyblock Plus"
 FALLBACK_PEP_DIR = SATISSWAP_PROFILES / "PEP Plus" / "PEP_Mod"
 
 CLASS_REF_RE = re.compile(
@@ -192,13 +194,17 @@ def validate() -> None:
     known_assets: set[str] = set()
     sfp_dir = SFP_REF_DIR if SFP_REF_DIR.is_dir() else FALLBACK_SFP_DIR
     pep_dir = PEP_REF_DIR if PEP_REF_DIR.is_dir() else FALLBACK_PEP_DIR
-    assert sfp_dir.is_dir(), f"Missing SF+ 2026.4.851 reference directory: {sfp_dir}"
+    assert sfp_dir.is_dir(), f"Missing SF+ 2026.4.826 reference directory: {sfp_dir}"
     assert pep_dir.is_dir(), f"Missing PEP_Mod reference directory: {pep_dir}"
 
     sfp_uplugin = json.loads((sfp_dir / "GameFeatures" / "SatisfactoryPlus" / "SatisfactoryPlus.uplugin").read_text(encoding="utf-8"))
+    assert sfp_uplugin.get("SemVersion") == "2026.4.826", f"Expected SF+ 2026.4.826 ref, got {sfp_uplugin.get('SemVersion')}"
     print(f"[OK] Reference SatisfactoryPlus version: {sfp_uplugin.get('SemVersion')} ({sfp_dir})")
 
     plugin_dirs = [pep_dir]
+    for extra in (FF_REF_DIR, FE_REF_DIR):
+        if extra.is_dir():
+            plugin_dirs.append(extra)
     for child in sorted(sfp_dir.iterdir()):
         if child.is_dir() and child.name != "GameFeatures":
             plugin_dirs.append(child)
@@ -219,12 +225,13 @@ def validate() -> None:
                     EXTRA_VERIFIED_GAME_REFS.add(ref)
                     EXTRA_VERIFIED_GAME_REFS.add(ref.split(".", 1)[0])
 
-    # Guardrail: every DT_AltShop_DT_T*_Research_* / DT_AltShop_Mam_Alt_Tree_* / DT_AltShop_Other_Mam_*
-    # asset present in SF+ 2026.4.851 must be covered in 31_replace_delivery_hard_drives.cdo.yml!
-    alt_shop_assets = sorted(
+    # Guardrail: every DT_T*_Research_* asset in SF+ 2026.4.826 must be covered
+    # in 31_replace_delivery_hard_drives.cdo.yml (and no 851-only DT_AltShop_ refs).
+    delivery_research_assets = sorted(
         a for a in known_assets
-        if a.startswith("/SatisfactoryPlus/Content/Delivery/AlternateShop/DT_AltShop_")
-        and not a.endswith("DT_AltShop_Endless_01")
+        if a.startswith("/SatisfactoryPlus/Content/Delivery/T")
+        and "/DT_T" in a
+        and "_Research_" in a
     )
 
     # Load all PEPPlus DataForge YAMLs
@@ -260,11 +267,12 @@ def validate() -> None:
 
     assert docs["pack.yml"][1]["ref"] == "PEPPlus"
 
-    # Verify 100% Alternate Shop HardDrive coverage in 31_replace_delivery_hard_drives.cdo.yml
+    # Verify 100% Delivery Research HardDrive coverage in 31_replace_delivery_hard_drives.cdo.yml
     delivery_hd_raw = docs["31_replace_delivery_hard_drives.cdo.yml"][0]
-    missing_alt_shop = [a for a in alt_shop_assets if a not in delivery_hd_raw]
-    assert not missing_alt_shop, f"Unpatched DT_AltShop_* contracts in 31_replace_delivery_hard_drives.cdo.yml: {missing_alt_shop}"
-    print(f"[OK] Verified 100% coverage of all {len(alt_shop_assets)} SF+ Alternate Shop HardDrive contracts")
+    assert "DT_AltShop_" not in delivery_hd_raw, "Found 851-only DT_AltShop_ ref in 2026.4.826 build!"
+    missing_delivery_hd = [a for a in delivery_research_assets if a not in delivery_hd_raw]
+    assert not missing_delivery_hd, f"Unpatched DT_T*_Research_* contracts in 31_replace_delivery_hard_drives.cdo.yml: {missing_delivery_hd}"
+    print(f"[OK] Verified 100% coverage of all {len(delivery_research_assets)} SF+ 2026.4.826 Delivery Research HardDrive contracts")
 
     checked: set[str] = set()
     for fname, (raw, _) in docs.items():

@@ -1,4 +1,4 @@
-# Compatibility fixes discovered during full SF+ 2026.4.851 gameplay audit:
+# Compatibility fixes discovered during full SF+ gameplay audit:
 # 1. Widen mRestrictToNodeType from BP_ResourceNode_C -> /Script/FactoryGame.FGResourceNode
 #    on SF+ Modular Miners, Algal Mass Extractor, Oil Extractor, and vanilla Miners so all
 #    18 PEPPlus buildable resource nodes (APEPPlusResourceNode : AFGResourceNode) accept

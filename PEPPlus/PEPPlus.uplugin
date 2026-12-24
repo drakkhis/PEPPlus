@@ -4,7 +4,7 @@
   "VersionName": "1.0.0",
   "SemVersion": "1.0.0",
   "FriendlyName": "PEP Plus (PEP x Satisfactory Plus)",
-  "Description": "Native Satisfactory 1.2.6+ C++20 & KDataForge integration mod unifying Platform Expansion Program (PEP 1.1.5+) with Satisfactory Plus (2026.4.851+) and Ficsit Farming. Provides 100% original GC-safe 1x1-compact buildable resource nodes (Dirt, Loam, Peat, Kerr Crystal, Crude Oil, and Algal Mass / BioWater) with full Blueprint Designer support, replaces all 81 active SF+ Hard Drive unlock sites (7 MAM + 73 FaxIT Alternate Shop + DT_T06_Research_03, plus 40 legacy/phase entries) directly with tier-matched PEP Cooked Science, bridges DT_Tutorial_09 directly to Impure Kerr Crystal progression, aligns Atmosphere Collector water output (75 m3/min @ 5 MW in Tier 2 -> 180 m3/min @ 15 MW in Tier 4) while removing surface-water extractors and PEP's obsolete Science Kiosk/Uploaders & vanilla alt MAM trees, adds Tier 6 Composter Toxic Air recipes and Tier 8 Deacon Process Chlorine Gas alongside SF+ HCl Electrolysis, adds Tier 2 Aurovite starter progression, restores PEP's Vegan Inhaler on SF+'s Gas Mask Filter MAM node, renames PEP ore nodes/fragments to match SF+ 2026.4+ ores, enables PEP Raw Biomass extraction in Modular Miners, and provides creatureless Biofabrication & Power Slug Hatchery starter recipes.",
+  "Description": "Native Satisfactory 1.2.6+ C++20 & KDataForge integration mod unifying Platform Expansion Program (PEP 1.1.5+) with Satisfactory Plus (2026.4.826+) and Ficsit Farming. Provides 100% original GC-safe 1x1-compact buildable resource nodes (Dirt, Loam, Peat, Kerr Crystal, Crude Oil, and Algal Mass / BioWater) with full Blueprint Designer support, replaces all 42 SF+ Hard Drive unlock sites (7 MAM + 35 FaxIT Delivery Research contracts) directly with tier-matched PEP Cooked Science, bridges DT_Tutorial_09 directly to Impure Kerr Crystal progression, aligns Atmosphere Collector water output (75 m3/min @ 5 MW in Tier 2 -> 180 m3/min @ 15 MW in Tier 4) while removing surface-water extractors and PEP's obsolete Science Kiosk/Uploaders & vanilla alt MAM trees, adds Tier 6 Composter Toxic Air recipes and Tier 8 Deacon Process Chlorine Gas alongside SF+ HCl Electrolysis, adds Tier 2 Aurovite starter progression, restores PEP's Vegan Inhaler on SF+'s Gas Mask Filter MAM node, renames PEP ore nodes/fragments to match SF+ 2026.4+ ores, enables PEP Raw Biomass extraction in Modular Miners, and provides creatureless Biofabrication & Power Slug Hatchery starter recipes.",
   "Category": "Modding",
   "CreatedBy": "Drakkhis",
   "CreatedByURL": "",
@@ -39,17 +39,17 @@
     {
       "Name": "SatisfactoryPlus",
       "Enabled": true,
-      "SemVersion": ">=2026.4.851"
+      "SemVersion": ">=2026.4.826"
     },
     {
       "Name": "KDataForge",
       "Enabled": true,
-      "SemVersion": ">=2026.4.851"
+      "SemVersion": ">=2026.4.808"
     },
     {
       "Name": "KLib",
       "Enabled": true,
-      "SemVersion": ">=2026.4.851"
+      "SemVersion": ">=2026.4.826"
     }
   ]
 }

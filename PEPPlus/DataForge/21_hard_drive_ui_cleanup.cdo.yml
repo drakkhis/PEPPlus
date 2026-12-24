@@ -50,19 +50,19 @@ patches:
   - target: /PEP_Mod/Science/Items/MaterialsScience/Cooked/SKBK_ItemDesc_MatSci_Cooked.SKBK_ItemDesc_MatSci_Cooked_C
     properties:
       - path: mDescription
-        value: Completed Materials Science used directly in Satisfactory Plus M.A.M. research, FaxIT Alternate Shop & Delivery Research contracts, PEP HUB milestones, or the AWESOME Sink.
+        value: Completed Materials Science used directly in Satisfactory Plus M.A.M. research, Delivery Research contracts, PEP HUB milestones, or the AWESOME Sink.
 
   - target: /PEP_Mod/Science/Items/ManufacturingScience/Cooked/SKBK_ItemDesc_MfgSci_Cooked.SKBK_ItemDesc_MfgSci_Cooked_C
     properties:
       - path: mDescription
-        value: Completed Manufacturing Science used directly in Satisfactory Plus M.A.M. research, FaxIT Alternate Shop & Delivery Research contracts, PEP HUB milestones, or the AWESOME Sink.
+        value: Completed Manufacturing Science used directly in Satisfactory Plus M.A.M. research, Delivery Research contracts, PEP HUB milestones, or the AWESOME Sink.
 
   - target: /PEP_Mod/Science/Items/ElectricalScience/Cooked/SKBK_ItemDesc_ElecSci_Cooked.SKBK_ItemDesc_ElecSci_Cooked_C
     properties:
       - path: mDescription
-        value: Completed Electrical Science used directly in Satisfactory Plus M.A.M. research, FaxIT Alternate Shop & Delivery Research contracts, PEP HUB milestones, or the AWESOME Sink.
+        value: Completed Electrical Science used directly in Satisfactory Plus M.A.M. research, Delivery Research contracts, PEP HUB milestones, or the AWESOME Sink.
 
   - target: /PEP_Mod/Science/Items/ChemicalScience/Cooked/SKBK_ItemDesc_ChemSci_Cooked.SKBK_ItemDesc_ChemSci_Cooked_C
     properties:
       - path: mDescription
-        value: Completed Chemical Science used directly in Satisfactory Plus M.A.M. research, FaxIT Alternate Shop & Delivery Research contracts, PEP HUB milestones, or the AWESOME Sink.
+        value: Completed Chemical Science used directly in Satisfactory Plus M.A.M. research, Delivery Research contracts, PEP HUB milestones, or the AWESOME Sink.

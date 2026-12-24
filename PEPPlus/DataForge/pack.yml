@@ -3,16 +3,15 @@ name: PEP Plus (PEP x Satisfactory Plus)
 version: 1.0.0
 description: >-
   Native Satisfactory 1.2.6+ C++20 and KDataForge integration mod unifying Platform Expansion
-  Program (PEP 1.1.5+) with Satisfactory Plus (2026.4.851+) and Ficsit Farming. Provides 18
+  Program (PEP 1.1.5+) with Satisfactory Plus (2026.4.826+) and Ficsit Farming. Provides 18
   1x1-foundation-compact buildable resource nodes (Dirt, Loam, Peat, Kerr Crystal, Crude Oil,
-  Algal Mass), direct PEP Cooked Science across all 81 active SF+ Hard Drive unlock sites
-  (7 MAM + 73 Alternate Shop + DT_T06_Research_03, plus 40 legacy/phase entries), DT_Tutorial_09
-  Kerr Crystal bridge via mRewardObjects, tiered Atmosphere Collector water progression
-  (75 m3/min @ 5 MW -> 180 m3/min @ 15 MW), surface-water extractor and PEP Science
-  Kiosk/Uploader cleanup, Tier 6 Composter Toxic Air and Tier 8 Deacon Process Chlorine Gas,
-  Tier 2 Aurovite starter, SF+ ore/fragment renaming, PEP Raw Biomass Modular Miner support,
-  Blueprint Designer extractor support, and creatureless Biofabrication + Power Slug Hatchery
-  starter recipes.
+  Algal Mass), direct PEP Cooked Science across all 42 SF+ Hard Drive unlock sites (7 MAM +
+  35 Delivery Research contracts), DT_Tutorial_09 Kerr Crystal bridge via mRewardObjects,
+  tiered Atmosphere Collector water progression (75 m3/min @ 5 MW -> 180 m3/min @ 15 MW),
+  surface-water extractor and PEP Science Kiosk/Uploader cleanup, Tier 6 Composter Toxic Air
+  and Tier 8 Deacon Process Chlorine Gas, Tier 2 Aurovite starter, SF+ ore/fragment renaming,
+  PEP Raw Biomass Modular Miner support, Blueprint Designer extractor support, and creatureless
+  Biofabrication + Power Slug Hatchery starter recipes.
 enabled: true
 debug: false
 priority: -1000

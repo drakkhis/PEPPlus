@@ -84,7 +84,8 @@ namespace
 	{
 		// Dirt/Loam/Peat: SM_DirtNode
 		assert(PEPPlusMath::FitsInsideSingleFoundation(-1.1, -0.6, 832.8, 832.2, 0.36, 0.36));
-		// Kerr Crystal: SM_KerrNode (KModelLib 2026.4.851)
+		// Kerr Crystal: SM_KerrNode (KModelLib 2026.4.826 & 2026.4.851)
+		assert(PEPPlusMath::FitsInsideSingleFoundation(-21.1, 4.9, 488.1, 536.5, 0.40, 0.40));
 		assert(PEPPlusMath::FitsInsideSingleFoundation(15.3, 4.8, 527.1, 541.7, 0.40, 0.40));
 		// Crude Oil: vanilla 1.2 SM_ResourceNode_Oil_01
 		assert(PEPPlusMath::FitsInsideSingleFoundation(-22.2, 18.5, 368.0, 353.3, 0.85, 0.85));
