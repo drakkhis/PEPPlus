@@ -73,8 +73,9 @@ protected:
 		EResourcePurity Purity,
 		bool bFluid,
 		const TCHAR* MeshPath,
-		const TCHAR* MaterialPath,
-		const FVector& MeshScale);
+		const TCHAR* MaterialPath0,
+		const FVector& MeshScale,
+		const TCHAR* MaterialPath1 = nullptr);
 
 public:
 

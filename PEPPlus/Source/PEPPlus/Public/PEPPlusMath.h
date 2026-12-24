@@ -21,6 +21,21 @@ namespace PEPPlusMath
 
 	inline constexpr double kCompactDefaultClearanceHalfCm = 320.0;
 	inline constexpr double kCompactDefaultAimHalfCm = 240.0;
+	inline constexpr double kSingleFoundationHalfCm = 400.0;
+
+	constexpr bool FitsInsideSingleFoundation(
+		double OriginX,
+		double OriginY,
+		double HalfExtentX,
+		double HalfExtentY,
+		double ScaleX,
+		double ScaleY,
+		double MaxHalfCm = kSingleFoundationHalfCm) noexcept
+	{
+		const double MaxReachX = ((OriginX < 0.0 ? -OriginX : OriginX) + HalfExtentX) * ScaleX;
+		const double MaxReachY = ((OriginY < 0.0 ? -OriginY : OriginY) + HalfExtentY) * ScaleY;
+		return MaxReachX <= MaxHalfCm && MaxReachY <= MaxHalfCm;
+	}
 
 	constexpr double ComputeDistanceSq3d(double Dx, double Dy, double Dz) noexcept
 	{

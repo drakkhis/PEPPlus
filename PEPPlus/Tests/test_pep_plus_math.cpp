@@ -79,6 +79,20 @@ namespace
 		assert(PEPPlusMath::ComputeSciencePerHardDrive(3) == 2);
 		assert(PEPPlusMath::ComputeSciencePerHardDrive(99) == 0);
 	}
+
+	void TestSingleFoundationNodeBounds()
+	{
+		// Dirt/Loam/Peat: SM_DirtNode
+		assert(PEPPlusMath::FitsInsideSingleFoundation(-1.1, -0.6, 832.8, 832.2, 0.36, 0.36));
+		// Kerr Crystal: SM_KerrNode (KModelLib 2026.4.851)
+		assert(PEPPlusMath::FitsInsideSingleFoundation(15.3, 4.8, 527.1, 541.7, 0.40, 0.40));
+		// Crude Oil: vanilla 1.2 SM_ResourceNode_Oil_01
+		assert(PEPPlusMath::FitsInsideSingleFoundation(-22.2, 18.5, 368.0, 353.3, 0.85, 0.85));
+		// Algal Mass: SF+ SM_FrackingNode_Small_01
+		assert(PEPPlusMath::FitsInsideSingleFoundation(3.6, -2.7, 628.6, 617.9, 0.48, 0.48));
+		// Regression guard: old SM_FrackingNode_Mid_01 @ 0.34 overhung 1x1 foundation!
+		assert(!PEPPlusMath::FitsInsideSingleFoundation(62.6, 6.6, 1594.2, 1382.7, 0.34, 0.34));
+	}
 } // namespace
 
 int main()
@@ -89,6 +103,7 @@ int main()
 	TestKLibPartPathFilter();
 	TestFreshSaveHubStarterOre();
 	TestExtractorRestrictionAndScienceScaling();
+	TestSingleFoundationNodeBounds();
 	std::cout << "[PASS] All PEPPlus C++20 unit tests passed.\n";
 	return 0;
 }

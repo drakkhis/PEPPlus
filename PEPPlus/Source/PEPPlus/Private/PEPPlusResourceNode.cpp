@@ -106,17 +106,22 @@ void APEPPlusResourceNodeBuildable::ConfigureNodeDefaults(
 	EResourcePurity Purity,
 	bool bFluid,
 	const TCHAR* MeshPath,
-	const TCHAR* MaterialPath,
-	const FVector& MeshScale)
+	const TCHAR* MaterialPath0,
+	const FVector& MeshScale,
+	const TCHAR* MaterialPath1)
 {
 	mResourceDescriptorClass = TSoftClassPtr<UFGResourceDescriptor>(FSoftObjectPath(ResourceClassPath));
 	mResourcePurity = Purity;
 	bIsFluidNode = bFluid;
 	mNodeMesh = TSoftObjectPtr<UStaticMesh>(FSoftObjectPath(MeshPath));
 	mNodeMaterials.Reset();
-	if (MaterialPath && MaterialPath[0] != TEXT('\0'))
+	if (MaterialPath0 && MaterialPath0[0] != TEXT('\0'))
 	{
-		mNodeMaterials.Add(TSoftObjectPtr<UMaterialInterface>(FSoftObjectPath(MaterialPath)));
+		mNodeMaterials.Add(TSoftObjectPtr<UMaterialInterface>(FSoftObjectPath(MaterialPath0)));
+	}
+	if (MaterialPath1 && MaterialPath1[0] != TEXT('\0'))
+	{
+		mNodeMaterials.Add(TSoftObjectPtr<UMaterialInterface>(FSoftObjectPath(MaterialPath1)));
 	}
 	mNodeMeshScale = MeshScale;
 }
@@ -298,16 +303,24 @@ namespace
 	const TCHAR* kMatKerr = TEXT("/KModelLib/Assets/Ressources/Raw/Nodes/KerrNode/MI_KerrNode_Seamless.MI_KerrNode_Seamless");
 
 	const TCHAR* kMeshOil = TEXT("/Game/FactoryGame/Resource/RawResources/CrudeOil/Mesh/SM_ResourceNode_Oil_01.SM_ResourceNode_Oil_01");
-	const TCHAR* kMatOil = TEXT("/Game/FactoryGame/Resource/RawResources/CrudeOil/Material/MI_ResourceNode_CrudeOil.MI_ResourceNode_CrudeOil");
+	const TCHAR* kMatOilSlot0 = TEXT("/Game/FactoryGame/Resource/RawResources/CrudeOil/Material/MI_CrudeOil_Node.MI_CrudeOil_Node");
+	const TCHAR* kMatOilSlot1 = TEXT("/Game/FactoryGame/Resource/RawResources/CrudeOil/Material/MI_ResourceNode_CrudeOil.MI_ResourceNode_CrudeOil");
 
-	const TCHAR* kMeshAlgal = TEXT("/Game/FactoryGame/Resource/RawResources/FrackingNode/SM_FrackingNode_Mid_01.SM_FrackingNode_Mid_01");
-	const TCHAR* kMatAlgal = TEXT("/KModelLib/Assets/Ressources/Raw/Nodes/BioWater/Mesh/MI_FrackingNode_Mid_Water_01_Inst.MI_FrackingNode_Mid_Water_01_Inst");
+	const TCHAR* kMeshAlgal = TEXT("/Game/FactoryGame/Resource/RawResources/FrackingNode/SM_FrackingNode_Small_01.SM_FrackingNode_Small_01");
+	const TCHAR* kMatAlgalSlot0 = TEXT("/KModelLib/Assets/Ressources/Raw/Nodes/BioWater/Mesh/MI_FrackingNodes_Water_01_Inst.MI_FrackingNodes_Water_01_Inst");
+	const TCHAR* kMatAlgalSlot1 = TEXT("/Game/FactoryGame/Resource/RawResources/FrackingNode/Material/MM_FrackingHole_01.MM_FrackingHole_01");
 }
 
-#define DEFINE_PEPPLUS_NODE_CLASS(ClassName, ResPath, PurityEnum, bFluid, MeshPath, MatPath, ScaleX, ScaleY, ScaleZ) \
+#define DEFINE_PEPPLUS_NODE_CLASS(ClassName, ResPath, PurityEnum, bFluid, MeshPath, MatPath0, ScaleX, ScaleY, ScaleZ) \
 	ClassName::ClassName() \
 	{ \
-		ConfigureNodeDefaults(ResPath, EResourcePurity::PurityEnum, bFluid, MeshPath, MatPath, FVector(ScaleX, ScaleY, ScaleZ)); \
+		ConfigureNodeDefaults(ResPath, EResourcePurity::PurityEnum, bFluid, MeshPath, MatPath0, FVector(ScaleX, ScaleY, ScaleZ)); \
+	}
+
+#define DEFINE_PEPPLUS_NODE_CLASS_2MAT(ClassName, ResPath, PurityEnum, bFluid, MeshPath, MatPath0, MatPath1, ScaleX, ScaleY, ScaleZ) \
+	ClassName::ClassName() \
+	{ \
+		ConfigureNodeDefaults(ResPath, EResourcePurity::PurityEnum, bFluid, MeshPath, MatPath0, FVector(ScaleX, ScaleY, ScaleZ), MatPath1); \
 	}
 
 DEFINE_PEPPLUS_NODE_CLASS(APEPPlusDirtImpureBuildable, kDescDirt, RP_Inpure, false, kMeshDirt, kMatDirt, 0.36, 0.36, 0.25)
@@ -326,12 +339,15 @@ DEFINE_PEPPLUS_NODE_CLASS(APEPPlusKerrImpureBuildable, kDescKerr, RP_Inpure, fal
 DEFINE_PEPPLUS_NODE_CLASS(APEPPlusKerrNormalBuildable, kDescKerr, RP_Normal, false, kMeshKerr, kMatKerr, 0.40, 0.40, 0.35)
 DEFINE_PEPPLUS_NODE_CLASS(APEPPlusKerrPureBuildable,   kDescKerr, RP_Pure,   false, kMeshKerr, kMatKerr, 0.40, 0.40, 0.35)
 
-DEFINE_PEPPLUS_NODE_CLASS(APEPPlusOilImpureBuildable,  kDescOil,  RP_Inpure, true,  kMeshOil,  kMatOil,  0.38, 0.38, 0.30)
-DEFINE_PEPPLUS_NODE_CLASS(APEPPlusOilNormalBuildable,  kDescOil,  RP_Normal, true,  kMeshOil,  kMatOil,  0.38, 0.38, 0.30)
-DEFINE_PEPPLUS_NODE_CLASS(APEPPlusOilPureBuildable,    kDescOil,  RP_Pure,   true,  kMeshOil,  kMatOil,  0.38, 0.38, 0.30)
+// Vanilla 1.2 LiquidOilNodeData (SM_ResourceNode_Oil_01, unscaled 7.36m x 7.07m) -> 6.26m x 6.01m inside 1x1 foundation.
+DEFINE_PEPPLUS_NODE_CLASS_2MAT(APEPPlusOilImpureBuildable,  kDescOil,  RP_Inpure, true, kMeshOil, kMatOilSlot0, kMatOilSlot1, 0.85, 0.85, 0.85)
+DEFINE_PEPPLUS_NODE_CLASS_2MAT(APEPPlusOilNormalBuildable,  kDescOil,  RP_Normal, true, kMeshOil, kMatOilSlot0, kMatOilSlot1, 0.85, 0.85, 0.85)
+DEFINE_PEPPLUS_NODE_CLASS_2MAT(APEPPlusOilPureBuildable,    kDescOil,  RP_Pure,   true, kMeshOil, kMatOilSlot0, kMatOilSlot1, 0.85, 0.85, 0.85)
 
-DEFINE_PEPPLUS_NODE_CLASS(APEPPlusAlgalImpureBuildable, kDescAlgal, RP_Inpure, true, kMeshAlgal, kMatAlgal, 0.34, 0.34, 0.28)
-DEFINE_PEPPLUS_NODE_CLASS(APEPPlusAlgalNormalBuildable, kDescAlgal, RP_Normal, true, kMeshAlgal, kMatAlgal, 0.34, 0.34, 0.28)
-DEFINE_PEPPLUS_NODE_CLASS(APEPPlusAlgalPureBuildable,   kDescAlgal, RP_Pure,   true, kMeshAlgal, kMatAlgal, 0.34, 0.34, 0.28)
+// SF+ Node_BioWaterSF+ (SM_FrackingNode_Small_01, unscaled 12.57m x 12.36m) -> 6.03m x 5.93m dead-centered inside 1x1 foundation.
+DEFINE_PEPPLUS_NODE_CLASS_2MAT(APEPPlusAlgalImpureBuildable, kDescAlgal, RP_Inpure, true, kMeshAlgal, kMatAlgalSlot0, kMatAlgalSlot1, 0.48, 0.48, 0.35)
+DEFINE_PEPPLUS_NODE_CLASS_2MAT(APEPPlusAlgalNormalBuildable, kDescAlgal, RP_Normal, true, kMeshAlgal, kMatAlgalSlot0, kMatAlgalSlot1, 0.48, 0.48, 0.35)
+DEFINE_PEPPLUS_NODE_CLASS_2MAT(APEPPlusAlgalPureBuildable,   kDescAlgal, RP_Pure,   true, kMeshAlgal, kMatAlgalSlot0, kMatAlgalSlot1, 0.48, 0.48, 0.35)
 
+#undef DEFINE_PEPPLUS_NODE_CLASS_2MAT
 #undef DEFINE_PEPPLUS_NODE_CLASS

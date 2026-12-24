@@ -37,3 +37,13 @@ patches:
         value: EST_Cheat
       - path: mUnlocks
         op: clear
+
+  # Belt-and-suspenders: also clear mProducedIn on PEP's 3 Coal Liquefaction recipes so
+  # Refineries and Blenders never list them even on pre-existing saves that unlocked them.
+  - target:
+      - /PEP_Mod/BuildableResourceNodes/Fluids/SKBK_Recipe_CoalLiquifaction_Impure.SKBK_Recipe_CoalLiquifaction_Impure_C
+      - /PEP_Mod/BuildableResourceNodes/Fluids/SKBK_Recipe_CoalLiquifaction_Normal.SKBK_Recipe_CoalLiquifaction_Normal_C
+      - /PEP_Mod/BuildableResourceNodes/Fluids/SKBK_Recipe_CoalLiquifaction_Pure.SKBK_Recipe_CoalLiquifaction_Pure_C
+    properties:
+      - path: mProducedIn
+        value: []
