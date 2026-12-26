@@ -173,6 +173,188 @@ namespace PEPPlusMath
 		}
 	}
 
+	enum class ESFPlusVariant : uint8_t
+	{
+		Unknown = 0,
+		v826 = 1,
+		v851Plus = 2,
+	};
+
+	constexpr const char* SFPlusVariantToString(ESFPlusVariant Variant) noexcept
+	{
+		switch (Variant)
+		{
+		case ESFPlusVariant::v826: return "2026.4.826";
+		case ESFPlusVariant::v851Plus: return "2026.4.851+";
+		case ESFPlusVariant::Unknown:
+		default: return "Unknown";
+		}
+	}
+
+	constexpr ESFPlusVariant ClassifySFPlusSemVer(int64_t Major, int64_t Minor, int64_t Patch) noexcept
+	{
+		if (Major <= 0)
+		{
+			return ESFPlusVariant::Unknown;
+		}
+		if (Major > 2026
+			|| (Major == 2026 && Minor > 4)
+			|| (Major == 2026 && Minor == 4 && Patch >= 851))
+		{
+			return ESFPlusVariant::v851Plus;
+		}
+		if (Major == 2026 && Minor == 4 && Patch >= 826)
+		{
+			return ESFPlusVariant::v826;
+		}
+		return ESFPlusVariant::Unknown;
+	}
+
+	constexpr ESFPlusVariant ResolveSFPlusVariant(
+		int64_t Major,
+		int64_t Minor,
+		int64_t Patch,
+		bool bHasAltShopProbe,
+		bool bHasCoreDeliveryProbe) noexcept
+	{
+		const ESFPlusVariant SemVerVariant = ClassifySFPlusSemVer(Major, Minor, Patch);
+		if (SemVerVariant != ESFPlusVariant::Unknown)
+		{
+			if (SemVerVariant == ESFPlusVariant::v826 && bHasAltShopProbe)
+			{
+				return ESFPlusVariant::v851Plus;
+			}
+			return SemVerVariant;
+		}
+		if (bHasAltShopProbe)
+		{
+			return ESFPlusVariant::v851Plus;
+		}
+		if (bHasCoreDeliveryProbe)
+		{
+			return ESFPlusVariant::v826;
+		}
+		return ESFPlusVariant::Unknown;
+	}
+
+	constexpr int32_t ResolveScienceTierForTechTier(int32_t TechTier) noexcept
+	{
+		if (TechTier <= 4)
+		{
+			return 0; // Materials Science (T0-T4 / Phase 0-1)
+		}
+		if (TechTier == 5)
+		{
+			return 1; // Manufacturing Science (T5 / Phase 2)
+		}
+		if (TechTier <= 7)
+		{
+			return 2; // Electrical Science (T6-T7 / Phase 3)
+		}
+		return 3; // Chemical Science (T8-T10 / Phase 4-5)
+	}
+
+	constexpr int32_t ParseSFPlusMilestoneTierFromName(std::string_view Name) noexcept
+	{
+		auto ParseDigits = [](std::string_view Text, size_t StartPos) -> int32_t
+		{
+			if (StartPos >= Text.size() || Text[StartPos] < '0' || Text[StartPos] > '9')
+			{
+				return -1;
+			}
+			int32_t Value = 0;
+			size_t Pos = StartPos;
+			while (Pos < Text.size() && Text[Pos] >= '0' && Text[Pos] <= '9')
+			{
+				Value = (Value * 10) + static_cast<int32_t>(Text[Pos] - '0');
+				++Pos;
+			}
+			return Value;
+		};
+
+		constexpr std::string_view kMilestonePrefix = "Schematic_SF+_T";
+		const size_t MilePos = Name.find(kMilestonePrefix);
+		if (MilePos != std::string_view::npos)
+		{
+			return ParseDigits(Name, MilePos + kMilestonePrefix.size());
+		}
+
+		constexpr std::string_view kCategoryPrefix = "BP_DeliveryTier";
+		const size_t CatPos = Name.find(kCategoryPrefix);
+		if (CatPos != std::string_view::npos)
+		{
+			return ParseDigits(Name, CatPos + kCategoryPrefix.size());
+		}
+
+		return -1;
+	}
+
+	constexpr int32_t ResolveScienceTierForDeliveryTaskName(std::string_view TaskName) noexcept
+	{
+		if (TaskName.starts_with("DT_T02_Research_")
+			|| TaskName.starts_with("DT_T03_Research_")
+			|| TaskName.starts_with("DT_AltShop_DT_T02_Research_")
+			|| TaskName.starts_with("DT_AltShop_DT_T03_Research_")
+			|| TaskName == "DT_AltShop_Phase_0"
+			|| TaskName == "DT_AltShop_Phase_1"
+			|| TaskName == "DT_AltShop_Other_Mam_Schematic_Trees_Cryolit_4_2")
+		{
+			return 0;
+		}
+		if (TaskName.starts_with("DT_T05_Research_")
+			|| TaskName.starts_with("DT_AltShop_DT_T05_Research_")
+			|| TaskName == "DT_AltShop_Phase_2"
+			|| TaskName == "DT_AltShop_Other_Mam_Schematic_Trees_Sulfur_5_5")
+		{
+			return 1;
+		}
+		if (TaskName.starts_with("DT_T06_Research_")
+			|| TaskName.starts_with("DT_T07_Research_")
+			|| TaskName.starts_with("DT_AltShop_DT_T06_Research_")
+			|| TaskName.starts_with("DT_AltShop_DT_T07_Research_")
+			|| TaskName == "DT_AltShop_Phase_3")
+		{
+			return 2;
+		}
+		if (TaskName.starts_with("DT_T08_Research_")
+			|| TaskName.starts_with("DT_T09_Research_")
+			|| TaskName.starts_with("DT_T10_Research_")
+			|| TaskName.starts_with("DT_AltShop_DT_T08_Research_")
+			|| TaskName.starts_with("DT_AltShop_DT_T09_Research_")
+			|| TaskName.starts_with("DT_AltShop_DT_T10_Research_")
+			|| TaskName == "DT_AltShop_Phase_4"
+			|| TaskName == "DT_AltShop_Phase_5"
+			|| TaskName == "DT_AltShop_Other_Mam_Slugs_2_4_Syntheticpowershard")
+		{
+			return 3;
+		}
+		return -1;
+	}
+
+	constexpr int32_t ComputeScaledScienceCost(int32_t HardDriveCount, int32_t ScienceTierIndex) noexcept
+	{
+		const int32_t SafeCount = HardDriveCount > 0 ? HardDriveCount : 1;
+		return SafeCount * ComputeSciencePerHardDrive(ScienceTierIndex);
+	}
+
+	struct FSlugDnaStarterBudget
+	{
+		int32_t Blue;
+		int32_t Yellow;
+		int32_t Purple;
+	};
+
+	constexpr FSlugDnaStarterBudget GetSlugDnaStarterBudget(ESFPlusVariant Variant) noexcept
+	{
+		if (Variant == ESFPlusVariant::v851Plus)
+		{
+			// SF+ 2026.4.851+: 2 DNA MAM + 2x10 DNA (2 eggs) = 22 min (+3 margin) per color.
+			return FSlugDnaStarterBudget{ 25, 25, 25 };
+		}
+		// SF+ 2026.4.826: Blue 20+25=45 (+5), Yellow 10+100=110 (+5), Purple 5+50=55 (+5).
+		return FSlugDnaStarterBudget{ 50, 115, 60 };
+	}
+
 	constexpr int32_t ComputeMissingHubStarterOre(
 		int32_t CurrentCount,
 		int32_t RequiredCount = kHubStarterSiteriteRequired) noexcept

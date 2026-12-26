@@ -95,6 +95,81 @@ namespace
 		// Regression guard: old SM_FrackingNode_Mid_01 @ 0.34 overhung 1x1 foundation!
 		assert(!PEPPlusMath::FitsInsideSingleFoundation(62.6, 6.6, 1594.2, 1382.7, 0.34, 0.34));
 	}
+
+	void TestDualVersionDetectionAndReconciliation()
+	{
+		using PEPPlusMath::ESFPlusVariant;
+
+		assert(PEPPlusMath::ClassifySFPlusSemVer(2026, 4, 826) == ESFPlusVariant::v826);
+		assert(PEPPlusMath::ClassifySFPlusSemVer(2026, 4, 850) == ESFPlusVariant::v826);
+		assert(PEPPlusMath::ClassifySFPlusSemVer(2026, 4, 851) == ESFPlusVariant::v851Plus);
+		assert(PEPPlusMath::ClassifySFPlusSemVer(2026, 5, 0) == ESFPlusVariant::v851Plus);
+		assert(PEPPlusMath::ClassifySFPlusSemVer(2027, 1, 0) == ESFPlusVariant::v851Plus);
+		assert(PEPPlusMath::ClassifySFPlusSemVer(0, 0, 0) == ESFPlusVariant::Unknown);
+		assert(PEPPlusMath::ClassifySFPlusSemVer(2026, 4, 825) == ESFPlusVariant::Unknown);
+
+		// Primary check + fallback feature probe + dev-build AltShop promotion
+		assert(PEPPlusMath::ResolveSFPlusVariant(2026, 4, 826, false, true) == ESFPlusVariant::v826);
+		assert(PEPPlusMath::ResolveSFPlusVariant(2026, 4, 826, true, true) == ESFPlusVariant::v851Plus);
+		assert(PEPPlusMath::ResolveSFPlusVariant(2026, 4, 851, true, true) == ESFPlusVariant::v851Plus);
+		assert(PEPPlusMath::ResolveSFPlusVariant(0, 0, 0, true, true) == ESFPlusVariant::v851Plus);
+		assert(PEPPlusMath::ResolveSFPlusVariant(0, 0, 0, false, true) == ESFPlusVariant::v826);
+		assert(PEPPlusMath::ResolveSFPlusVariant(0, 0, 0, false, false) == ESFPlusVariant::Unknown);
+
+		// Tier-to-science mapping
+		assert(PEPPlusMath::ResolveScienceTierForTechTier(0) == 0);
+		assert(PEPPlusMath::ResolveScienceTierForTechTier(4) == 0);
+		assert(PEPPlusMath::ResolveScienceTierForTechTier(5) == 1);
+		assert(PEPPlusMath::ResolveScienceTierForTechTier(6) == 2);
+		assert(PEPPlusMath::ResolveScienceTierForTechTier(7) == 2);
+		assert(PEPPlusMath::ResolveScienceTierForTechTier(8) == 3);
+		assert(PEPPlusMath::ResolveScienceTierForTechTier(10) == 3);
+
+		// Explicit delivery names (826 + 851 AltShop)
+		assert(PEPPlusMath::ResolveScienceTierForDeliveryTaskName("DT_T02_Research_01") == 0);
+		assert(PEPPlusMath::ResolveScienceTierForDeliveryTaskName("DT_T03_Research_07") == 0);
+		assert(PEPPlusMath::ResolveScienceTierForDeliveryTaskName("DT_T05_Research_08") == 1);
+		assert(PEPPlusMath::ResolveScienceTierForDeliveryTaskName("DT_T06_Research_03") == 2);
+		assert(PEPPlusMath::ResolveScienceTierForDeliveryTaskName("DT_T07_Research_06") == 2);
+		assert(PEPPlusMath::ResolveScienceTierForDeliveryTaskName("DT_T08_Research_01") == 3);
+		assert(PEPPlusMath::ResolveScienceTierForDeliveryTaskName("DT_T10_Research_01") == 3);
+		assert(PEPPlusMath::ResolveScienceTierForDeliveryTaskName("DT_AltShop_DT_T02_Research_01") == 0);
+		assert(PEPPlusMath::ResolveScienceTierForDeliveryTaskName("DT_AltShop_DT_T05_Research_04") == 1);
+		assert(PEPPlusMath::ResolveScienceTierForDeliveryTaskName("DT_AltShop_DT_T07_Research_02") == 2);
+		assert(PEPPlusMath::ResolveScienceTierForDeliveryTaskName("DT_AltShop_DT_T09_Research_04") == 3);
+		assert(PEPPlusMath::ResolveScienceTierForDeliveryTaskName("DT_AltShop_Phase_0") == 0);
+		assert(PEPPlusMath::ResolveScienceTierForDeliveryTaskName("DT_AltShop_Phase_1") == 0);
+		assert(PEPPlusMath::ResolveScienceTierForDeliveryTaskName("DT_AltShop_Phase_2") == 1);
+		assert(PEPPlusMath::ResolveScienceTierForDeliveryTaskName("DT_AltShop_Phase_3") == 2);
+		assert(PEPPlusMath::ResolveScienceTierForDeliveryTaskName("DT_AltShop_Phase_4") == 3);
+		assert(PEPPlusMath::ResolveScienceTierForDeliveryTaskName("DT_AltShop_Phase_5") == 3);
+		assert(PEPPlusMath::ResolveScienceTierForDeliveryTaskName("DT_AltShop_Other_Mam_Schematic_Trees_Cryolit_4_2") == 0);
+		assert(PEPPlusMath::ResolveScienceTierForDeliveryTaskName("DT_AltShop_Other_Mam_Schematic_Trees_Sulfur_5_5") == 1);
+		assert(PEPPlusMath::ResolveScienceTierForDeliveryTaskName("DT_AltShop_Other_Mam_Slugs_2_4_Syntheticpowershard") == 3);
+		assert(PEPPlusMath::ResolveScienceTierForDeliveryTaskName("DT_AltShop_Mam_Alt_Tree_2_7") == -1);
+
+		// Milestone & category tier parsing
+		assert(PEPPlusMath::ParseSFPlusMilestoneTierFromName("Schematic_SF+_T6_0_C") == 6);
+		assert(PEPPlusMath::ParseSFPlusMilestoneTierFromName("Schematic_SF+_T10_0_C") == 10);
+		assert(PEPPlusMath::ParseSFPlusMilestoneTierFromName("BP_DeliveryTier07_C") == 7);
+		assert(PEPPlusMath::ParseSFPlusMilestoneTierFromName("BP_DeliveryAlternateShop_C") == -1);
+
+		// Multi-HD science cost scaling (DT_AltShop_Phase_0..5)
+		assert(PEPPlusMath::ComputeScaledScienceCost(1, 0) == 20);
+		assert(PEPPlusMath::ComputeScaledScienceCost(2, 0) == 40);
+		assert(PEPPlusMath::ComputeScaledScienceCost(4, 1) == 20);
+		assert(PEPPlusMath::ComputeScaledScienceCost(4, 2) == 40);
+		assert(PEPPlusMath::ComputeScaledScienceCost(6, 3) == 12);
+		assert(PEPPlusMath::ComputeScaledScienceCost(0, 1) == 5);
+
+		// Slug DNA starter budgets (826 vs 851+)
+		const auto Budget826 = PEPPlusMath::GetSlugDnaStarterBudget(ESFPlusVariant::v826);
+		assert(Budget826.Blue == 50 && Budget826.Yellow == 115 && Budget826.Purple == 60);
+		const auto Budget851 = PEPPlusMath::GetSlugDnaStarterBudget(ESFPlusVariant::v851Plus);
+		assert(Budget851.Blue == 25 && Budget851.Yellow == 25 && Budget851.Purple == 25);
+		const auto BudgetUnknown = PEPPlusMath::GetSlugDnaStarterBudget(ESFPlusVariant::Unknown);
+		assert(BudgetUnknown.Blue == 50 && BudgetUnknown.Yellow == 115 && BudgetUnknown.Purple == 60);
+	}
 } // namespace
 
 int main()
@@ -106,6 +181,7 @@ int main()
 	TestFreshSaveHubStarterOre();
 	TestExtractorRestrictionAndScienceScaling();
 	TestSingleFoundationNodeBounds();
+	TestDualVersionDetectionAndReconciliation();
 	std::cout << "[PASS] All PEPPlus C++20 unit tests passed.\n";
 	return 0;
 }

@@ -2,8 +2,11 @@
 
 #include "CoreMinimal.h"
 #include "Modules/ModuleManager.h"
+#include "PEPPlusMath.h"
 #include "UObject/ObjectKey.h"
 #include "UObject/WeakObjectPtr.h"
+
+DECLARE_LOG_CATEGORY_EXTERN(LogPEPPlus, Log, All);
 
 class AActor;
 class AFGBuildable;
@@ -47,6 +50,10 @@ class FPEPPlusModule : public IModuleInterface
 public:
 	virtual void StartupModule() override;
 	virtual void ShutdownModule() override;
+
+	static PEPPlusMath::ESFPlusVariant GetDetectedSFPlusVariant();
+	static const FString& GetDetectedSFPlusVersionString();
+	static PEPPlusMath::ESFPlusVariant EnsureSFPlusVariantDetected(UWorld* World = nullptr);
 
 private:
 	static void HandleDesignerBeforeSaveBlueprint(
@@ -131,6 +138,10 @@ private:
 	static bool IsRemovedRecipe(const UClass* RecipeClass);
 	static void StripRemovedRecipesFromSchematics(AFGSchematicManager* SchematicManager);
 	static void WidenExtractorNodeTypeRestrictions();
+	static void ReconcileHardDriveCostsAndAudit(UWorld* World);
+	static int32 AuditRemainingHardDriveCosts(bool bLogWarnings);
+	static void ReconcileSlugDnaStarterGrant(UWorld* World);
+	static void RegisterVersionParitySubsystem(UWorld* World);
 	static void PruneTrackedMaps();
 
 	FDelegateHandle DesignerBeforeSaveBlueprintHandle;
@@ -154,7 +165,13 @@ private:
 	static TMap<TObjectKey<AFGBuildableBlueprintDesigner>, TArray<TWeakObjectPtr<AFGBuildable>>> PendingClearDesignerBuildables;
 	static TMap<TObjectKey<UMaterialInstanceConstant>, TWeakObjectPtr<UMaterialInstanceDynamic>> RepairedKLibMaterials;
 	static TArray<TWeakObjectPtr<UMaterialInstanceDynamic>> RootedRepairedKLibMaterials;
+	static TArray<TWeakObjectPtr<UObject>> RootedScienceAssets;
 	static TSet<TObjectKey<UWorld>> CheckedFreshSaveWorlds;
+	static PEPPlusMath::ESFPlusVariant DetectedSFPlusVariant;
+	static FString DetectedSFPlusVersionString;
+	static bool bSFPlusVariantDetected;
+	static bool bHardDriveAuditLoggedOnce;
+	static bool bSlugDnaGrantLoggedOnce;
 	static FName Name_AtmoCollectorClass;
 	static FName Name_HarvestWaterLowRecipe;
 	static FName Name_HarvestWaterHighRecipe;

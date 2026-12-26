@@ -60,7 +60,7 @@ schematics:
       - path: mDisplayName
         value: "PEP Plus: Power Slug DNA Synthesis"
       - path: mDescription
-        value: "Grants a one-time starter pack of 50 Blue, 115 Yellow, and 60 Purple Power Slug Egg DNA (covers all 3 SF+ 2026.4.826 DNA MAM researches plus initial breeding pairs for each base color with spare margin) alongside synthesis recipes (Power Shards + Alien Protein; additional Power Shards can also be bought in PEP's AWESOME Shop) to kick-start SF+'s Slug Hatchery on Skyblock."
+        value: "Grants a one-time starter pack of Blue, Yellow, and Purple Power Slug Egg DNA sized for your installed Satisfactory Plus version (50/115/60 on SF+ 2026.4.826; 25/25/25 on SF+ 2026.4.851+), covering all 3 DNA MAM researches plus initial breeding pairs alongside synthesis recipes (Power Shards + Alien Protein) to kick-start SF+'s Slug Hatchery on Skyblock."
       - path: mTechTier
         value: 3
       - path: mTimeToComplete

@@ -1,12 +1,15 @@
-# Replace Desc_HardDrive (mCosts[0]) across all 35 Satisfactory Plus 2026.4.826
-# Delivery Research contracts with Option A tiered PEP Cooked Science per Hard Drive
-# (balanced around PEP's Mercer Sphere / SAM recipe costs):
-#   - Tiers 2-3 (9 contracts):  20x Cooked Materials Science (MatSci)
-#   - Tier 5    (8 contracts):   5x Cooked Manufacturing Science (MfgSci)
-#   - Tiers 6-7 (11 contracts): 10x Cooked Electrical Science (ElecSci)
-#   - Tiers 8-10 (7 contracts):  2x Cooked Chemical Science (ChemSci)
-# Pin all 4 Cooked Science items in KPCLDeliveryTaskSubsystem.mFixedItemCosts
-# (20 / 5 / 10 / 2) so SF+'s Delivery cost policy preserves exact science amounts.
+# Delivery Research visual polish & KPCLDeliveryTaskSubsystem cost policy for
+# PEPPlus Cooked Science across both Satisfactory Plus 2026.4.826 and 2026.4.851+:
+#   - Tiers 2-3 (9 contracts):   20x Cooked Materials Science (MatSci)
+#   - Tier 5    (8 contracts):    5x Cooked Manufacturing Science (MfgSci)
+#   - Tiers 6-7 (11 contracts):  10x Cooked Electrical Science (ElecSci)
+#   - Tiers 8-10 (7 contracts):   2x Cooked Chemical Science (ChemSci)
+#   - SF+ 2026.4.851+ DT_AltShop_* (79 contracts, incl. multi-HD DT_AltShop_Phase_0..5):
+#     all Desc_HardDrive_C entries in mCosts are replaced index-safely in C++
+#     (FPEPPlusModule::ReconcileHardDriveCostsAndAudit) so DT_T06_Research_03
+#     (index 0 in 826, index 2 in 851) and all AltShop contracts are never clobbered.
+# Use mMinimumItemCosts + mItemCostSteps (not mFixedItemCosts) so both 1x-HD
+# (20/5/10/2) and multi-HD (40/20/40/12 on DT_AltShop_Phase_0..5) preserve exact amounts.
 type: cdo
 conditions:
   hasMod:
@@ -19,7 +22,14 @@ patches:
     applyToSubclasses: true
     applyToSpawnedActors: true
     properties:
-      - path: mFixedItemCosts
+      - path: mMinimumItemCosts
+        op: append
+        value:
+          /PEP_Mod/Science/Items/MaterialsScience/Cooked/SKBK_ItemDesc_MatSci_Cooked.SKBK_ItemDesc_MatSci_Cooked_C: 20
+          /PEP_Mod/Science/Items/ManufacturingScience/Cooked/SKBK_ItemDesc_MfgSci_Cooked.SKBK_ItemDesc_MfgSci_Cooked_C: 5
+          /PEP_Mod/Science/Items/ElectricalScience/Cooked/SKBK_ItemDesc_ElecSci_Cooked.SKBK_ItemDesc_ElecSci_Cooked_C: 10
+          /PEP_Mod/Science/Items/ChemicalScience/Cooked/SKBK_ItemDesc_ChemSci_Cooked.SKBK_ItemDesc_ChemSci_Cooked_C: 2
+      - path: mItemCostSteps
         op: append
         value:
           /PEP_Mod/Science/Items/MaterialsScience/Cooked/SKBK_ItemDesc_MatSci_Cooked.SKBK_ItemDesc_MatSci_Cooked_C: 20
@@ -27,7 +37,7 @@ patches:
           /PEP_Mod/Science/Items/ElectricalScience/Cooked/SKBK_ItemDesc_ElecSci_Cooked.SKBK_ItemDesc_ElecSci_Cooked_C: 10
           /PEP_Mod/Science/Items/ChemicalScience/Cooked/SKBK_ItemDesc_ChemSci_Cooked.SKBK_ItemDesc_ChemSci_Cooked_C: 2
 
-  # Tiers 2-3 (9 Delivery Research contracts) -> 20x Cooked Materials Science
+  # Tiers 2-3 (9 Delivery Research contracts) -> Materials Science icon/title/desc
   - target:
       - /SatisfactoryPlus/Content/Delivery/T02_BronzeSolar/DT_T02_Research_01.DT_T02_Research_01
       - /SatisfactoryPlus/Content/Delivery/T02_BronzeSolar/DT_T02_Research_02.DT_T02_Research_02
@@ -39,10 +49,6 @@ patches:
       - /SatisfactoryPlus/Content/Delivery/T03_SteelFoundry/DT_T03_Research_06.DT_T03_Research_06
       - /SatisfactoryPlus/Content/Delivery/T03_SteelFoundry/DT_T03_Research_07.DT_T03_Research_07
     properties:
-      - path: mCosts[0].ItemClass
-        value: /PEP_Mod/Science/Items/MaterialsScience/Cooked/SKBK_ItemDesc_MatSci_Cooked.SKBK_ItemDesc_MatSci_Cooked_C
-      - path: mCosts[0].Amount
-        value: 20
       - path: mIcon
         value: /PEP_Mod/Science/Items/MaterialsScience/Cooked/SKBK_Icon_MatSci_Cooked.SKBK_Icon_MatSci_Cooked
       - path: mName
@@ -50,7 +56,7 @@ patches:
       - path: mDescription
         value: "Submit Completed Materials Science to unlock this alternate recipe."
 
-  # Tier 5 (8 Delivery Research contracts) -> 5x Cooked Manufacturing Science
+  # Tier 5 (8 Delivery Research contracts) -> Manufacturing Science icon/title/desc
   - target:
       - /SatisfactoryPlus/Content/Delivery/T05_OilRefinery/DT_T05_Research_01.DT_T05_Research_01
       - /SatisfactoryPlus/Content/Delivery/T05_OilRefinery/DT_T05_Research_02.DT_T05_Research_02
@@ -61,10 +67,6 @@ patches:
       - /SatisfactoryPlus/Content/Delivery/T05_OilRefinery/DT_T05_Research_07.DT_T05_Research_07
       - /SatisfactoryPlus/Content/Delivery/T05_OilRefinery/DT_T05_Research_08.DT_T05_Research_08
     properties:
-      - path: mCosts[0].ItemClass
-        value: /PEP_Mod/Science/Items/ManufacturingScience/Cooked/SKBK_ItemDesc_MfgSci_Cooked.SKBK_ItemDesc_MfgSci_Cooked_C
-      - path: mCosts[0].Amount
-        value: 5
       - path: mIcon
         value: /PEP_Mod/Science/Items/ManufacturingScience/Cooked/SKBK_Icon_MfgSci_Cooked.SKBK_Icon_MfgSci_Cooked
       - path: mName
@@ -72,7 +74,7 @@ patches:
       - path: mDescription
         value: "Submit Completed Manufacturing Science to unlock this alternate recipe."
 
-  # Tiers 6-7 (11 Delivery Research contracts, incl. DT_T06_Research_03 at mCosts[0] in 826) -> 10x Cooked Electrical Science
+  # Tiers 6-7 (11 Delivery Research contracts, incl. DT_T06_Research_03) -> Electrical Science icon/title/desc
   - target:
       - /SatisfactoryPlus/Content/Delivery/T06_MagneticEngineering/DT_T06_Research_01.DT_T06_Research_01
       - /SatisfactoryPlus/Content/Delivery/T06_MagneticEngineering/DT_T06_Research_02.DT_T06_Research_02
@@ -86,10 +88,6 @@ patches:
       - /SatisfactoryPlus/Content/Delivery/T07_AluminumCooling/DT_T07_Research_05.DT_T07_Research_05
       - /SatisfactoryPlus/Content/Delivery/T07_AluminumCooling/DT_T07_Research_06.DT_T07_Research_06
     properties:
-      - path: mCosts[0].ItemClass
-        value: /PEP_Mod/Science/Items/ElectricalScience/Cooked/SKBK_ItemDesc_ElecSci_Cooked.SKBK_ItemDesc_ElecSci_Cooked_C
-      - path: mCosts[0].Amount
-        value: 10
       - path: mIcon
         value: /PEP_Mod/Science/Items/ElectricalScience/Cooked/SKBK_Icon_ElecSci_Cooked.SKBK_Icon_ElecSci_Cooked
       - path: mName
@@ -97,7 +95,7 @@ patches:
       - path: mDescription
         value: "Submit Completed Electrical Science to unlock this alternate recipe."
 
-  # Tiers 8-10 (7 Delivery Research contracts) -> 2x Cooked Chemical Science
+  # Tiers 8-10 (7 Delivery Research contracts) -> Chemical Science icon/title/desc
   - target:
       - /SatisfactoryPlus/Content/Delivery/T08_NuclearPower/DT_T08_Research_01.DT_T08_Research_01
       - /SatisfactoryPlus/Content/Delivery/T08_NuclearPower/DT_T08_Research_02.DT_T08_Research_02
@@ -107,10 +105,6 @@ patches:
       - /SatisfactoryPlus/Content/Delivery/T09_QuantumProduction/DT_T09_Research_04.DT_T09_Research_04
       - /SatisfactoryPlus/Content/Delivery/T10_ProjectAssembly/DT_T10_Research_01.DT_T10_Research_01
     properties:
-      - path: mCosts[0].ItemClass
-        value: /PEP_Mod/Science/Items/ChemicalScience/Cooked/SKBK_ItemDesc_ChemSci_Cooked.SKBK_ItemDesc_ChemSci_Cooked_C
-      - path: mCosts[0].Amount
-        value: 2
       - path: mIcon
         value: /PEP_Mod/Science/Items/ChemicalScience/Cooked/SKBK_Icon_ChemSci_Cooked.SKBK_Icon_ChemSci_Cooked
       - path: mName

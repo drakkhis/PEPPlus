@@ -1,12 +1,17 @@
 #include "PEPPlusModule.h"
 
+#include "AssetRegistry/AssetData.h"
+#include "AssetRegistry/AssetRegistryModule.h"
+#include "AssetRegistry/IAssetRegistry.h"
 #include "Buildables/FGBuildable.h"
 #include "Buildables/FGBuildableBlueprintDesigner.h"
 #include "Buildables/FGBuildableFactory.h"
 #include "Buildables/FGBuildableManufacturer.h"
 #include "Buildables/FGBuildableResourceExtractorBase.h"
 #include "Buildables/FGBuildableWaterPump.h"
+#include "Engine/GameInstance.h"
 #include "Engine/StaticMesh.h"
+#include "Engine/Texture2D.h"
 #include "Engine/World.h"
 #include "EngineUtils.h"
 #include "FGCharacterPlayer.h"
@@ -23,29 +28,36 @@
 #include "FGSchematicManager.h"
 #include "FGTutorialIntroManager.h"
 #include "FGWorldSettings.h"
+#include "Interfaces/IPluginManager.h"
+#include "ItemAmount.h"
 #include "Materials/Material.h"
 #include "Materials/MaterialInstanceConstant.h"
 #include "Materials/MaterialInstanceDynamic.h"
 #include "Misc/CoreMiscDefines.h"
+#include "Misc/PackageName.h"
+#include "ModLoading/ModLoadingLibrary.h"
 #include "Patching/NativeHookManager.h"
 #include "PEPPlusMath.h"
 #include "PEPPlusResourceNode.h"
+#include "PEPPlusVersionSubsystem.h"
 #include "Resources/FGBuildingDescriptor.h"
 #include "Resources/FGExtractableResourceInterface.h"
 #include "Resources/FGItemDescriptor.h"
 #include "Resources/FGResourceNode.h"
 #include "Resources/FGResourceNodeBase.h"
+#include "Subsystem/SubsystemActorManager.h"
 #include "TimerManager.h"
 #include "UObject/Package.h"
 #include "UObject/UObjectIterator.h"
 #include "UObject/UnrealType.h"
 #include "Unlocks/FGUnlock.h"
 #include "Unlocks/FGUnlockRecipe.h"
+#include "Util/SemVersion.h"
 
 #include <limits>
 #include <string_view>
 
-DEFINE_LOG_CATEGORY_STATIC(LogPEPPlus, Log, All);
+DEFINE_LOG_CATEGORY(LogPEPPlus);
 
 TMap<TObjectKey<AFGBuildable>, FPEPPlusBlueprintStash> FPEPPlusModule::SerializationStashes;
 TSet<TObjectKey<AFGBuildable>> FPEPPlusModule::BlueprintPreviewActors;
@@ -55,7 +67,13 @@ TMap<TObjectKey<AFGBuildableBlueprintDesigner>, TArray<TWeakObjectPtr<AFGBuildab
 TMap<TObjectKey<UMaterialInstanceConstant>, TWeakObjectPtr<UMaterialInstanceDynamic>>
 	FPEPPlusModule::RepairedKLibMaterials;
 TArray<TWeakObjectPtr<UMaterialInstanceDynamic>> FPEPPlusModule::RootedRepairedKLibMaterials;
+TArray<TWeakObjectPtr<UObject>> FPEPPlusModule::RootedScienceAssets;
 TSet<TObjectKey<UWorld>> FPEPPlusModule::CheckedFreshSaveWorlds;
+PEPPlusMath::ESFPlusVariant FPEPPlusModule::DetectedSFPlusVariant = PEPPlusMath::ESFPlusVariant::Unknown;
+FString FPEPPlusModule::DetectedSFPlusVersionString;
+bool FPEPPlusModule::bSFPlusVariantDetected = false;
+bool FPEPPlusModule::bHardDriveAuditLoggedOnce = false;
+bool FPEPPlusModule::bSlugDnaGrantLoggedOnce = false;
 FName FPEPPlusModule::Name_AtmoCollectorClass(NAME_None);
 FName FPEPPlusModule::Name_HarvestWaterLowRecipe(NAME_None);
 FName FPEPPlusModule::Name_HarvestWaterHighRecipe(NAME_None);
@@ -336,6 +354,149 @@ namespace
 		RewardsArray->Add(NewReward);
 		UE_LOG(LogPEPPlus, Log,
 			TEXT("Patched DT_Tutorial_09.mRewardObjects with BP_DeliverySchematicReward -> Gen_PEPPlus_Milestone_PEPPlus_Kerr_Starter."));
+	}
+
+	bool SafeAssetExists(const TCHAR* ObjectPath, const TCHAR* PackagePath)
+	{
+		if (FindObject<UObject>(nullptr, ObjectPath) != nullptr)
+		{
+			return true;
+		}
+		return FPackageName::DoesPackageExist(PackagePath);
+	}
+
+	void KeepScienceAssetRooted(UObject* Asset, TArray<TWeakObjectPtr<UObject>>& RootedList)
+	{
+		if (!IsValid(Asset) || Asset->IsRooted())
+		{
+			return;
+		}
+		Asset->AddToRoot();
+		RootedList.Add(Asset);
+	}
+
+	UClass* FindDeliveryTaskBaseClass()
+	{
+		static TWeakObjectPtr<UClass> CachedClass;
+		if (UClass* Existing = CachedClass.Get())
+		{
+			return Existing;
+		}
+		UClass* Cls = LoadClass<UObject>(nullptr, TEXT("/Script/KAPI.KAPIDeliveryTask"));
+		if (!Cls)
+		{
+			Cls = FindFirstObject<UClass>(TEXT("KAPIDeliveryTask"), EFindFirstObjectOptions::NativeFirst);
+		}
+		CachedClass = Cls;
+		return Cls;
+	}
+
+	int32 ResolveDeliveryTaskScienceTier(UObject* TaskObj)
+	{
+		if (!IsValid(TaskObj))
+		{
+			return 0;
+		}
+
+		const FString TaskName = TaskObj->GetName();
+		const auto TaskNameUtf8 = StringCast<UTF8CHAR>(*TaskName);
+		const int32 ExplicitTier = PEPPlusMath::ResolveScienceTierForDeliveryTaskName(
+			std::string_view(reinterpret_cast<const char*>(TaskNameUtf8.Get()), TaskNameUtf8.Length()));
+		if (ExplicitTier >= 0)
+		{
+			return ExplicitTier;
+		}
+
+		int32 MaxMilestoneTier = -1;
+		if (FArrayProperty* DepsProp = FindFProperty<FArrayProperty>(TaskObj->GetClass(), TEXT("mTaskDependencies")))
+		{
+			if (const FObjectPropertyBase* DepInner = CastField<FObjectPropertyBase>(DepsProp->Inner))
+			{
+				FScriptArrayHelper DepsHelper(DepsProp, DepsProp->ContainerPtrToValuePtr<void>(TaskObj));
+				for (int32 DepIdx = 0; DepIdx < DepsHelper.Num(); ++DepIdx)
+				{
+					UObject* DepObj = DepInner->GetObjectPropertyValue(DepsHelper.GetRawPtr(DepIdx));
+					if (!IsValid(DepObj))
+					{
+						continue;
+					}
+					if (FArrayProperty* SchemsProp = FindFProperty<FArrayProperty>(DepObj->GetClass(), TEXT("mSchematics")))
+					{
+						if (const FObjectPropertyBase* SchemInner = CastField<FObjectPropertyBase>(SchemsProp->Inner))
+						{
+							FScriptArrayHelper SchemsHelper(SchemsProp, SchemsProp->ContainerPtrToValuePtr<void>(DepObj));
+							for (int32 SIdx = 0; SIdx < SchemsHelper.Num(); ++SIdx)
+							{
+								UObject* SchemObj = SchemInner->GetObjectPropertyValue(SchemsHelper.GetRawPtr(SIdx));
+								if (!IsValid(SchemObj))
+								{
+									continue;
+								}
+								const FString SchemName = SchemObj->GetName();
+								const auto SchemUtf8 = StringCast<UTF8CHAR>(*SchemName);
+								const int32 ParsedTier = PEPPlusMath::ParseSFPlusMilestoneTierFromName(
+									std::string_view(reinterpret_cast<const char*>(SchemUtf8.Get()), SchemUtf8.Length()));
+								if (ParsedTier > MaxMilestoneTier)
+								{
+									MaxMilestoneTier = ParsedTier;
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+
+		if (MaxMilestoneTier >= 0)
+		{
+			return PEPPlusMath::ResolveScienceTierForTechTier(MaxMilestoneTier);
+		}
+
+		UObject* CategoryObj = nullptr;
+		if (ReadObjectProperty(TaskObj, TEXT("mCategory"), CategoryObj) && IsValid(CategoryObj))
+		{
+			const FString CatName = CategoryObj->GetName();
+			const auto CatUtf8 = StringCast<UTF8CHAR>(*CatName);
+			const int32 CatTier = PEPPlusMath::ParseSFPlusMilestoneTierFromName(
+				std::string_view(reinterpret_cast<const char*>(CatUtf8.Get()), CatUtf8.Length()));
+			if (CatTier >= 0)
+			{
+				return PEPPlusMath::ResolveScienceTierForTechTier(CatTier);
+			}
+		}
+
+		UE_LOG(LogPEPPlus, Warning,
+			TEXT("Could not infer tier for Delivery task '%s' from name/dependencies/category; defaulting to Materials Science."),
+			*TaskName);
+		return 0;
+	}
+
+	int32 ResolveSchematicHardDriveScienceTier(const UClass* SchematicClass, int32 TechTier)
+	{
+		if (SchematicClass)
+		{
+			const FString Name = SchematicClass->GetName();
+			if (Name == TEXT("Schematic_AlternateRecipe_Tree_3_0_C")
+				|| Name == TEXT("Schematic_AlternateRecipe_Tree_3_3_C"))
+			{
+				return 0;
+			}
+			if (Name == TEXT("Schematic_AlternateRecipe_Tree_3_6_C")
+				|| Name == TEXT("Schematic_Trees_Sulfur_5_5_C"))
+			{
+				return 1;
+			}
+			if (Name == TEXT("Schematic_AlternateRecipe_Tree_3_9_C"))
+			{
+				return 2;
+			}
+			if (Name == TEXT("Schematic_AlternateRecipe_Tree_3_12_C")
+				|| Name == TEXT("Schematic_AlternateRecipe_Tree_3_15_C"))
+			{
+				return 3;
+			}
+		}
+		return PEPPlusMath::ResolveScienceTierForTechTier(TechTier);
 	}
 } // namespace
 
@@ -979,6 +1140,450 @@ void FPEPPlusModule::WidenExtractorNodeTypeRestrictions()
 	}
 }
 
+PEPPlusMath::ESFPlusVariant FPEPPlusModule::GetDetectedSFPlusVariant()
+{
+	return DetectedSFPlusVariant;
+}
+
+const FString& FPEPPlusModule::GetDetectedSFPlusVersionString()
+{
+	return DetectedSFPlusVersionString;
+}
+
+PEPPlusMath::ESFPlusVariant FPEPPlusModule::EnsureSFPlusVariantDetected(UWorld* World)
+{
+	if (bSFPlusVariantDetected)
+	{
+		return DetectedSFPlusVariant;
+	}
+
+	int64 Major = 0;
+	int64 Minor = 0;
+	int64 Patch = 0;
+	FString VersionStr;
+	bool bReadFromSML = false;
+
+	if (World)
+	{
+		if (UGameInstance* GameInstance = World->GetGameInstance())
+		{
+			if (UModLoadingLibrary* ModLib = GameInstance->GetSubsystem<UModLoadingLibrary>())
+			{
+				FModInfo ModInfo;
+				if (ModLib->GetLoadedModInfo(TEXT("SatisfactoryPlus"), ModInfo))
+				{
+					Major = ModInfo.Version.Major;
+					Minor = ModInfo.Version.Minor;
+					Patch = ModInfo.Version.Patch;
+					VersionStr = ModInfo.Version.ToString();
+					bReadFromSML = true;
+				}
+			}
+		}
+	}
+
+	if (!bReadFromSML)
+	{
+		if (TSharedPtr<IPlugin> Plugin = IPluginManager::Get().FindPlugin(TEXT("SatisfactoryPlus")))
+		{
+			const FString RawVer = Plugin->GetDescriptor().VersionName;
+			FVersion ParsedVer;
+			FString ParseErr;
+			if (ParsedVer.ParseVersion(RawVer, ParseErr))
+			{
+				Major = ParsedVer.Major;
+				Minor = ParsedVer.Minor;
+				Patch = ParsedVer.Patch;
+				VersionStr = ParsedVer.ToString();
+			}
+			else
+			{
+				VersionStr = RawVer;
+			}
+		}
+	}
+
+	const bool bHasAltShop = SafeAssetExists(
+		TEXT("/SatisfactoryPlus/Content/Delivery/AlternateShop/DT_AltShop_Phase_0.DT_AltShop_Phase_0"),
+		TEXT("/SatisfactoryPlus/Content/Delivery/AlternateShop/DT_AltShop_Phase_0"));
+	const bool bHasCoreDelivery = SafeAssetExists(
+		TEXT("/SatisfactoryPlus/Content/Delivery/T02_BronzeSolar/DT_T02_Research_01.DT_T02_Research_01"),
+		TEXT("/SatisfactoryPlus/Content/Delivery/T02_BronzeSolar/DT_T02_Research_01"));
+	const bool bHasHardDriveTree = SafeAssetExists(
+		TEXT("/Game/FactoryGame/Schematics/Research/BPD_ResearchTree_HardDrive.BPD_ResearchTree_HardDrive_C"),
+		TEXT("/Game/FactoryGame/Schematics/Research/BPD_ResearchTree_HardDrive"));
+
+	const PEPPlusMath::ESFPlusVariant SemVerOnly = PEPPlusMath::ClassifySFPlusSemVer(Major, Minor, Patch);
+	const PEPPlusMath::ESFPlusVariant Resolved =
+		PEPPlusMath::ResolveSFPlusVariant(Major, Minor, Patch, bHasAltShop, bHasCoreDelivery);
+
+	if (SemVerOnly == PEPPlusMath::ESFPlusVariant::v826 && bHasAltShop)
+	{
+		UE_LOG(LogPEPPlus, Warning,
+			TEXT("SatisfactoryPlus SemVersion '%s' classified as 2026.4.826, but DT_AltShop_Phase_0 asset probe succeeded; promoting variant to 2026.4.851+."),
+			*VersionStr);
+	}
+
+	DetectedSFPlusVariant = Resolved;
+	DetectedSFPlusVersionString = VersionStr.IsEmpty() ? TEXT("<unavailable>") : VersionStr;
+
+	if (bReadFromSML || World != nullptr || Resolved != PEPPlusMath::ESFPlusVariant::Unknown)
+	{
+		bSFPlusVariantDetected = true;
+		UE_LOG(LogPEPPlus, Log,
+			TEXT("Detected SatisfactoryPlus variant: %hs (SMLVersion='%s', Source=%s, AltShopProbe=%d, CoreDeliveryProbe=%d, HardDriveTreeProbe=%d)."),
+			PEPPlusMath::SFPlusVariantToString(DetectedSFPlusVariant),
+			*DetectedSFPlusVersionString,
+			bReadFromSML ? TEXT("UModLoadingLibrary") : TEXT("IPluginManager/Probe"),
+			bHasAltShop ? 1 : 0,
+			bHasCoreDelivery ? 1 : 0,
+			bHasHardDriveTree ? 1 : 0);
+	}
+
+	return DetectedSFPlusVariant;
+}
+
+void FPEPPlusModule::RegisterVersionParitySubsystem(UWorld* World)
+{
+	if (!IsValid(World))
+	{
+		return;
+	}
+	if (USubsystemActorManager* SubsystemManager = World->GetSubsystem<USubsystemActorManager>())
+	{
+		SubsystemManager->RegisterSubsystemActor(APEPPlusVersionSubsystem::StaticClass());
+	}
+}
+
+int32 FPEPPlusModule::AuditRemainingHardDriveCosts(bool bLogWarnings)
+{
+	UClass* HardDriveClass = LoadClass<UFGItemDescriptor>(
+		nullptr,
+		TEXT("/Game/FactoryGame/Resource/Environment/CrashSites/Desc_HardDrive.Desc_HardDrive_C"));
+	if (!HardDriveClass)
+	{
+		return 0;
+	}
+
+	int32 RemainingCount = 0;
+
+	if (UClass* DeliveryTaskClass = FindDeliveryTaskBaseClass())
+	{
+		for (TObjectIterator<UObject> It; It; ++It)
+		{
+			UObject* TaskObj = *It;
+			if (!IsValid(TaskObj) || TaskObj->HasAnyFlags(RF_ClassDefaultObject) || !TaskObj->IsA(DeliveryTaskClass))
+			{
+				continue;
+			}
+			FArrayProperty* CostsProp = FindFProperty<FArrayProperty>(TaskObj->GetClass(), TEXT("mCosts"));
+			const FStructProperty* InnerStruct = CostsProp ? CastField<FStructProperty>(CostsProp->Inner) : nullptr;
+			if (!CostsProp || !InnerStruct || InnerStruct->Struct != FItemAmount::StaticStruct())
+			{
+				continue;
+			}
+			const TArray<FItemAmount>* Costs = CostsProp->ContainerPtrToValuePtr<TArray<FItemAmount>>(TaskObj);
+			if (!Costs)
+			{
+				continue;
+			}
+			for (int32 Idx = 0; Idx < Costs->Num(); ++Idx)
+			{
+				const FItemAmount& Entry = (*Costs)[Idx];
+				if (Entry.ItemClass == HardDriveClass)
+				{
+					++RemainingCount;
+					if (bLogWarnings)
+					{
+						UE_LOG(LogPEPPlus, Warning,
+							TEXT("Post-patch audit: unpatched Desc_HardDrive_C remaining in Delivery task %s (mCosts[%d], amount=%d)!"),
+							*TaskObj->GetPathName(),
+							Idx,
+							Entry.Amount);
+					}
+				}
+			}
+		}
+	}
+
+	for (TObjectIterator<UClass> It; It; ++It)
+	{
+		UClass* Cls = *It;
+		if (!Cls || Cls->HasAnyClassFlags(CLASS_Abstract) || !Cls->IsChildOf(UFGSchematic::StaticClass()))
+		{
+			continue;
+		}
+		const UFGSchematic* CDO = Cast<UFGSchematic>(Cls->GetDefaultObject(false));
+		if (!IsValid(CDO) || CDO->mType == ESchematicType::EST_Cheat)
+		{
+			continue;
+		}
+		for (int32 Idx = 0; Idx < CDO->mCost.Num(); ++Idx)
+		{
+			const FItemAmount& Entry = CDO->mCost[Idx];
+			if (Entry.ItemClass == HardDriveClass)
+			{
+				++RemainingCount;
+				if (bLogWarnings)
+				{
+					UE_LOG(LogPEPPlus, Warning,
+						TEXT("Post-patch audit: unpatched Desc_HardDrive_C remaining in Schematic %s (mCost[%d], amount=%d)!"),
+						*Cls->GetPathName(),
+						Idx,
+						Entry.Amount);
+				}
+			}
+		}
+	}
+
+	return RemainingCount;
+}
+
+void FPEPPlusModule::ReconcileHardDriveCostsAndAudit(UWorld* World)
+{
+	const PEPPlusMath::ESFPlusVariant Variant = EnsureSFPlusVariantDetected(World);
+
+	UClass* HardDriveClass = LoadClass<UFGItemDescriptor>(
+		nullptr,
+		TEXT("/Game/FactoryGame/Resource/Environment/CrashSites/Desc_HardDrive.Desc_HardDrive_C"));
+	if (!HardDriveClass)
+	{
+		return;
+	}
+	KeepScienceAssetRooted(HardDriveClass, RootedScienceAssets);
+
+	static const TCHAR* ScienceClassPaths[4] = {
+		TEXT("/PEP_Mod/Science/Items/MaterialsScience/Cooked/SKBK_ItemDesc_MatSci_Cooked.SKBK_ItemDesc_MatSci_Cooked_C"),
+		TEXT("/PEP_Mod/Science/Items/ManufacturingScience/Cooked/SKBK_ItemDesc_MfgSci_Cooked.SKBK_ItemDesc_MfgSci_Cooked_C"),
+		TEXT("/PEP_Mod/Science/Items/ElectricalScience/Cooked/SKBK_ItemDesc_ElecSci_Cooked.SKBK_ItemDesc_ElecSci_Cooked_C"),
+		TEXT("/PEP_Mod/Science/Items/ChemicalScience/Cooked/SKBK_ItemDesc_ChemSci_Cooked.SKBK_ItemDesc_ChemSci_Cooked_C"),
+	};
+	UClass* ScienceClasses[4] = { nullptr, nullptr, nullptr, nullptr };
+	for (int32 Tier = 0; Tier < 4; ++Tier)
+	{
+		ScienceClasses[Tier] = LoadClass<UFGItemDescriptor>(nullptr, ScienceClassPaths[Tier]);
+		if (!ScienceClasses[Tier])
+		{
+			UE_LOG(LogPEPPlus, Error,
+				TEXT("ReconcileHardDriveCostsAndAudit: failed to load Science descriptor %s; aborting pass."),
+				ScienceClassPaths[Tier]);
+			return;
+		}
+		KeepScienceAssetRooted(ScienceClasses[Tier], RootedScienceAssets);
+	}
+
+#if !UE_SERVER
+	static const TCHAR* ScienceIconPaths[4] = {
+		TEXT("/PEP_Mod/Science/Items/MaterialsScience/Cooked/SKBK_Icon_MatSci_Cooked.SKBK_Icon_MatSci_Cooked"),
+		TEXT("/PEP_Mod/Science/Items/ManufacturingScience/Cooked/SKBK_Icon_MfgSci_Cooked.SKBK_Icon_MfgSci_Cooked"),
+		TEXT("/PEP_Mod/Science/Items/ElectricalScience/Cooked/SKBK_Icon_ElecSci_Cooked.SKBK_Icon_ElecSci_Cooked"),
+		TEXT("/PEP_Mod/Science/Items/ChemicalScience/Cooked/SKBK_Icon_ChemSci_Cooked.SKBK_Icon_ChemSci_Cooked"),
+	};
+	UTexture2D* ScienceIcons[4] = { nullptr, nullptr, nullptr, nullptr };
+	if (!IsRunningDedicatedServer())
+	{
+		for (int32 Tier = 0; Tier < 4; ++Tier)
+		{
+			ScienceIcons[Tier] = LoadObject<UTexture2D>(nullptr, ScienceIconPaths[Tier]);
+			KeepScienceAssetRooted(ScienceIcons[Tier], RootedScienceAssets);
+		}
+	}
+#endif // !UE_SERVER
+
+	// Ensure all SF+ Delivery Research & AltShop DataAssets are loaded before scanning.
+	if (FAssetRegistryModule* AssetRegistryModule =
+		FModuleManager::Get().LoadModulePtr<FAssetRegistryModule>(TEXT("AssetRegistry")))
+	{
+		IAssetRegistry& AssetRegistry = AssetRegistryModule->Get();
+		TArray<FAssetData> DeliveryAssets;
+		AssetRegistry.GetAssetsByPath(FName(TEXT("/SatisfactoryPlus/Content/Delivery")), DeliveryAssets, /*bRecursive=*/true);
+		for (const FAssetData& AssetData : DeliveryAssets)
+		{
+			const FString AssetName = AssetData.AssetName.ToString();
+			if (AssetName.StartsWith(TEXT("DT_AltShop_")) || AssetName.Contains(TEXT("_Research_")))
+			{
+				AssetData.GetAsset();
+			}
+		}
+	}
+
+	int32 PatchedDeliveryTasks = 0;
+	int32 PatchedDeliveryEntries = 0;
+	int32 PatchedSchematicEntries = 0;
+
+	if (UClass* DeliveryTaskClass = FindDeliveryTaskBaseClass())
+	{
+		for (TObjectIterator<UObject> It; It; ++It)
+		{
+			UObject* TaskObj = *It;
+			if (!IsValid(TaskObj) || TaskObj->HasAnyFlags(RF_ClassDefaultObject) || !TaskObj->IsA(DeliveryTaskClass))
+			{
+				continue;
+			}
+			FArrayProperty* CostsProp = FindFProperty<FArrayProperty>(TaskObj->GetClass(), TEXT("mCosts"));
+			const FStructProperty* InnerStruct = CostsProp ? CastField<FStructProperty>(CostsProp->Inner) : nullptr;
+			if (!CostsProp || !InnerStruct || InnerStruct->Struct != FItemAmount::StaticStruct())
+			{
+				continue;
+			}
+			TArray<FItemAmount>* Costs = CostsProp->ContainerPtrToValuePtr<TArray<FItemAmount>>(TaskObj);
+			if (!Costs)
+			{
+				continue;
+			}
+
+			bool bTaskModified = false;
+			int32 LastTierIdx = 0;
+			for (FItemAmount& Entry : *Costs)
+			{
+				if (Entry.ItemClass != HardDriveClass)
+				{
+					continue;
+				}
+				const int32 TierIdx = FMath::Clamp(ResolveDeliveryTaskScienceTier(TaskObj), 0, 3);
+				Entry.ItemClass = ScienceClasses[TierIdx];
+				Entry.Amount = PEPPlusMath::ComputeScaledScienceCost(Entry.Amount, TierIdx);
+				LastTierIdx = TierIdx;
+				bTaskModified = true;
+				++PatchedDeliveryEntries;
+			}
+
+			if (bTaskModified)
+			{
+				++PatchedDeliveryTasks;
+#if !UE_SERVER
+				if (!IsRunningDedicatedServer() && IsValid(ScienceIcons[LastTierIdx]))
+				{
+					UObject* IconObj = nullptr;
+					if (ReadObjectProperty(TaskObj, TEXT("mIcon"), IconObj)
+						&& IsValid(IconObj)
+						&& IconObj->GetName().Contains(TEXT("HardDrive")))
+					{
+						WriteObjectProperty(TaskObj, TEXT("mIcon"), ScienceIcons[LastTierIdx]);
+					}
+				}
+#endif // !UE_SERVER
+			}
+		}
+	}
+
+	for (TObjectIterator<UClass> It; It; ++It)
+	{
+		UClass* Cls = *It;
+		if (!Cls || Cls->HasAnyClassFlags(CLASS_Abstract) || !Cls->IsChildOf(UFGSchematic::StaticClass()))
+		{
+			continue;
+		}
+		UFGSchematic* CDO = Cast<UFGSchematic>(Cls->GetDefaultObject(false));
+		if (!IsValid(CDO) || CDO->mType == ESchematicType::EST_Cheat)
+		{
+			continue;
+		}
+		for (FItemAmount& Entry : CDO->mCost)
+		{
+			if (Entry.ItemClass != HardDriveClass)
+			{
+				continue;
+			}
+			const int32 TierIdx = FMath::Clamp(ResolveSchematicHardDriveScienceTier(Cls, CDO->mTechTier), 0, 3);
+			Entry.ItemClass = ScienceClasses[TierIdx];
+			Entry.Amount = PEPPlusMath::ComputeScaledScienceCost(Entry.Amount, TierIdx);
+			++PatchedSchematicEntries;
+		}
+	}
+
+	const int32 RemainingHardDrives = AuditRemainingHardDriveCosts(/*bLogWarnings=*/true);
+	if (!bHardDriveAuditLoggedOnce || PatchedDeliveryEntries > 0 || PatchedSchematicEntries > 0 || RemainingHardDrives > 0)
+	{
+		bHardDriveAuditLoggedOnce = true;
+		UE_LOG(LogPEPPlus, Log,
+			TEXT("HardDrive->Science reconciliation (%hs): patched %d delivery cost entry(ies) across %d contract(s) and %d schematic entry(ies); post-patch audit remaining Desc_HardDrive_C = %d."),
+			PEPPlusMath::SFPlusVariantToString(Variant),
+			PatchedDeliveryEntries,
+			PatchedDeliveryTasks,
+			PatchedSchematicEntries,
+			RemainingHardDrives);
+	}
+}
+
+void FPEPPlusModule::ReconcileSlugDnaStarterGrant(UWorld* World)
+{
+	const PEPPlusMath::ESFPlusVariant Variant = EnsureSFPlusVariantDetected(World);
+	const PEPPlusMath::FSlugDnaStarterBudget Budget = PEPPlusMath::GetSlugDnaStarterBudget(Variant);
+
+	UClass* SlugMilestoneClass = LoadClass<UFGSchematic>(
+		nullptr,
+		TEXT("/KDataForge/Gen/PEPPlus.Gen_PEPPlus_Milestone_PEPPlus_SlugDNA_Starter"));
+	if (!SlugMilestoneClass)
+	{
+		return;
+	}
+
+	int32 UpdatedEntries = 0;
+	for (UFGUnlock* Unlock : UFGSchematic::GetUnlocks(SlugMilestoneClass))
+	{
+		if (!IsValid(Unlock))
+		{
+			continue;
+		}
+		FArrayProperty* AmountsProp = FindFProperty<FArrayProperty>(Unlock->GetClass(), TEXT("mAmounts"));
+		const FStructProperty* InnerStruct = AmountsProp ? CastField<FStructProperty>(AmountsProp->Inner) : nullptr;
+		if (!AmountsProp || !InnerStruct || InnerStruct->Struct != FItemAmount::StaticStruct())
+		{
+			continue;
+		}
+		TArray<FItemAmount>* Amounts = AmountsProp->ContainerPtrToValuePtr<TArray<FItemAmount>>(Unlock);
+		if (!Amounts)
+		{
+			continue;
+		}
+		for (FItemAmount& Entry : *Amounts)
+		{
+			if (!Entry.ItemClass)
+			{
+				continue;
+			}
+			const FString ItemName = Entry.ItemClass->GetName();
+			if (ItemName == TEXT("Desc_EggDNA_Blue_C"))
+			{
+				if (Entry.Amount != Budget.Blue)
+				{
+					Entry.Amount = Budget.Blue;
+					++UpdatedEntries;
+				}
+			}
+			else if (ItemName == TEXT("Desc_EggDNA_Yellow_C"))
+			{
+				if (Entry.Amount != Budget.Yellow)
+				{
+					Entry.Amount = Budget.Yellow;
+					++UpdatedEntries;
+				}
+			}
+			else if (ItemName == TEXT("Desc_EggDNA_Purple_C"))
+			{
+				if (Entry.Amount != Budget.Purple)
+				{
+					Entry.Amount = Budget.Purple;
+					++UpdatedEntries;
+				}
+			}
+		}
+	}
+
+	if (!bSlugDnaGrantLoggedOnce || UpdatedEntries > 0)
+	{
+		bSlugDnaGrantLoggedOnce = true;
+		UE_LOG(LogPEPPlus, Log,
+			TEXT("Configured Milestone_PEPPlus_SlugDNA_Starter for SF+ %hs -> %d Blue / %d Yellow / %d Purple Egg DNA (%d entry(ies) adjusted)."),
+			PEPPlusMath::SFPlusVariantToString(Variant),
+			Budget.Blue,
+			Budget.Yellow,
+			Budget.Purple,
+			UpdatedEntries);
+	}
+}
+
 void FPEPPlusModule::EnsureMamDeliveryTabUnlocked(AFGSchematicManager* SchematicManager)
 {
 	if (!IsValid(SchematicManager) || !SchematicManager->HasAuthority())
@@ -991,6 +1596,8 @@ void FPEPPlusModule::EnsureMamDeliveryTabUnlocked(AFGSchematicManager* Schematic
 	{
 		return;
 	}
+
+	const PEPPlusMath::ESFPlusVariant Variant = EnsureSFPlusVariantDetected(World);
 
 	AFGResearchManager* ResearchManager = AFGResearchManager::Get(World);
 	if (!IsValid(ResearchManager))
@@ -1007,16 +1614,41 @@ void FPEPPlusModule::EnsureMamDeliveryTabUnlocked(AFGSchematicManager* Schematic
 	}
 
 	const TSubclassOf<UFGResearchTree> HardDriveTree(HardDriveTreeClass);
+
+	// On SF+ 2026.4.851+, SF+ stopped removing BPD_ResearchTree_HardDrive_C in vanilla_removals.research.yml.
+	// Strip it from mAvailableResearchTrees and empty its CDO mNodes so no dead Hard Drive research tree
+	// appears in the M.A.M. sidebar, while keeping mUnlockDependencies clear and unlocking it in
+	// mUnlockedResearchTrees below so BPW_MAM Tab 1 (SF+ Delivery + Alternate Shop) stays visible.
+	if (Variant == PEPPlusMath::ESFPlusVariant::v851Plus)
+	{
+		if (UObject* HardDriveTreeCDO = HardDriveTreeClass->GetDefaultObject(false))
+		{
+			if (FArrayProperty* NodesProp = FindFProperty<FArrayProperty>(UFGResearchTree::StaticClass(), TEXT("mNodes")))
+			{
+				FScriptArrayHelper NodesHelper(NodesProp, NodesProp->ContainerPtrToValuePtr<void>(HardDriveTreeCDO));
+				if (NodesHelper.Num() > 0)
+				{
+					NodesHelper.EmptyValues();
+				}
+			}
+		}
+
+		const int32 RemovedCount = ResearchManager->mAvailableResearchTrees.Remove(HardDriveTree);
+		if (RemovedCount > 0)
+		{
+			UE_LOG(LogPEPPlus, Log,
+				TEXT("Removed BPD_ResearchTree_HardDrive_C from AFGResearchManager::mAvailableResearchTrees on SF+ 2026.4.851+ (preventing dead Hard Drive tree while preserving Tab 1 Delivery)."));
+		}
+	}
+
 	if (ResearchManager->IsResesearchTreeUnlocked(HardDriveTree))
 	{
 		return;
 	}
 
 	// Vanilla BPW_MAM::Construct hides Tab 1 via SetTabVisibility(1, IsResesearchTreeUnlocked(BPD_ResearchTree_HardDrive_C)).
-	// SF+ 2026.4.826 mounts the Delivery tab at Tab 1, yet also removes BPD_ResearchTree_HardDrive_C
-	// in vanilla_removals.research.yml, so fresh saves never add it to mUnlockedResearchTrees and
-	// BPW_MAM collapses the Delivery tab. Unlock it on authority as soon as either SF+ Tier 1
-	// Delivery-unlocking milestone is purchased (leaving Tab 1 hidden in Tier 0 before Delivery unlocks).
+	// SF+ mounts the Delivery tab at Tab 1. Unlock BPD_ResearchTree_HardDrive_C on authority as soon as
+	// either SF+ Tier 1 Delivery-unlocking milestone is purchased (leaving Tab 1 hidden in Tier 0 before Delivery unlocks).
 	static const TCHAR* DeliveryUnlockSchematics[] = {
 		TEXT("/SatisfactoryPlus/Content/SchematicManager/Schematics/Milestones/T1/Schematic_SF+_T1_2.Schematic_SF+_T1_2_C"),
 		TEXT("/SatisfactoryPlus/Content/SchematicManager/Schematics/Milestones/T1/Schematic_SF+_T1_5.Schematic_SF+_T1_5_C"),
@@ -1064,21 +1696,30 @@ void FPEPPlusModule::HandleSchematicManagerAfterBeginPlay(AFGSchematicManager* S
 		return;
 	}
 
+	UWorld* World = SchematicManager->GetWorld();
+	EnsureSFPlusVariantDetected(World);
+	RegisterVersionParitySubsystem(World);
 	StripRemovedRecipesFromSchematics(SchematicManager);
 	PatchKerrDeliveryTutorialReward();
+	ReconcileHardDriveCostsAndAudit(World);
+	ReconcileSlugDnaStarterGrant(World);
 	WidenExtractorNodeTypeRestrictions();
 	RepairBrokenKLibItemMaterials(nullptr);
 	EnsureMamDeliveryTabUnlocked(SchematicManager);
 
-	if (UWorld* World = SchematicManager->GetWorld())
+	if (World)
 	{
 		const TWeakObjectPtr<AFGSchematicManager> WeakManager(SchematicManager);
 		World->GetTimerManager().SetTimerForNextTick(FTimerDelegate::CreateLambda([WeakManager]()
 		{
-			FPEPPlusModule::StripRemovedRecipesFromSchematics(WeakManager.Get());
+			AFGSchematicManager* Mgr = WeakManager.Get();
+			UWorld* MgrWorld = IsValid(Mgr) ? Mgr->GetWorld() : nullptr;
+			FPEPPlusModule::StripRemovedRecipesFromSchematics(Mgr);
+			FPEPPlusModule::ReconcileHardDriveCostsAndAudit(MgrWorld);
+			FPEPPlusModule::ReconcileSlugDnaStarterGrant(MgrWorld);
 			FPEPPlusModule::WidenExtractorNodeTypeRestrictions();
 			FPEPPlusModule::RepairBrokenKLibItemMaterials(nullptr);
-			FPEPPlusModule::EnsureMamDeliveryTabUnlocked(WeakManager.Get());
+			FPEPPlusModule::EnsureMamDeliveryTabUnlocked(Mgr);
 		}));
 	}
 }
@@ -1250,8 +1891,11 @@ void FPEPPlusModule::HandleWorldSettingsBeforeNotifyBeginPlay(
 	AFGWorldSettings* WorldSettings)
 {
 	(void)Scope;
-	(void)WorldSettings;
+	UWorld* World = IsValid(WorldSettings) ? WorldSettings->GetWorld() : nullptr;
+	EnsureSFPlusVariantDetected(World);
 	PatchKerrDeliveryTutorialReward();
+	ReconcileHardDriveCostsAndAudit(World);
+	ReconcileSlugDnaStarterGrant(World);
 	WidenExtractorNodeTypeRestrictions();
 	RepairBrokenKLibItemMaterials(nullptr);
 }
@@ -1472,7 +2116,7 @@ void FPEPPlusModule::StartupModule()
 			&FPEPPlusModule::HandlePlayerAfterBeginPlay);
 
 		UE_LOG(LogPEPPlus, Log,
-			TEXT("PEPPlus v1.0.0 runtime hooks installed (native 1x1 buildable nodes + fresh-save HUB Siterite + Blueprint Designer rebinding + tiered Atmosphere Collector power + KLib/KModelLib item material repair + surface-water/Science Kiosk recipe cleanup)."));
+			TEXT("PEPPlus v1.1.0 runtime hooks installed (dual-version SF+ 2026.4.826/2026.4.851+ reconciliation + native 1x1 buildable nodes + fresh-save HUB Siterite + Blueprint Designer rebinding + tiered Atmosphere Collector power + KLib/KModelLib item material repair + surface-water/Science Kiosk recipe cleanup)."));
 	}
 #endif
 }
@@ -1546,6 +2190,14 @@ void FPEPPlusModule::ShutdownModule()
 			MID->RemoveFromRoot();
 		}
 	}
+	for (const TWeakObjectPtr<UObject>& WeakAsset : RootedScienceAssets)
+	{
+		if (UObject* Asset = WeakAsset.Get())
+		{
+			Asset->RemoveFromRoot();
+		}
+	}
+	RootedScienceAssets.Empty();
 	RootedRepairedKLibMaterials.Empty();
 	RepairedKLibMaterials.Empty();
 	CheckedFreshSaveWorlds.Empty();
@@ -1553,6 +2205,11 @@ void FPEPPlusModule::ShutdownModule()
 	BlueprintPreviewActors.Empty();
 	PendingBlueprintExtractors.Empty();
 	PendingClearDesignerBuildables.Empty();
+	DetectedSFPlusVariant = PEPPlusMath::ESFPlusVariant::Unknown;
+	DetectedSFPlusVersionString.Empty();
+	bSFPlusVariantDetected = false;
+	bHardDriveAuditLoggedOnce = false;
+	bSlugDnaGrantLoggedOnce = false;
 #endif
 }
 

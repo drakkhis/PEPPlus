@@ -15,5 +15,10 @@ public class PEPPlus : ModuleRules
 			"FactoryGame",
 			"SML"
 		});
+
+		PrivateDependencyModuleNames.AddRange(new string[] {
+			"AssetRegistry",
+			"Projects"
+		});
 	}
 }

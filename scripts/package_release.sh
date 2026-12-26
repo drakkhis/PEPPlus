@@ -82,19 +82,21 @@ WINE_MSVC_SHORT_DRIVE="s" \
   -merge
 
 echo "=== [5/6] Staging stripped release archives (and separate symbols zip) to ${DIST_DIR} ==="
+MOD_VERSION="$(python3 -c 'import json, sys; print(json.load(open(sys.argv[1], encoding="utf-8"))["SemVersion"])' "${REPO_ROOT}/PEPPlus/PEPPlus.uplugin")"
 mkdir -p "${DIST_DIR}"
 rm -f \
-  "${DIST_DIR}/PEPPlus-1.0.0.smod" \
-  "${DIST_DIR}/PEPPlus-1.0.0-ficsit-multi-target.smod" \
-  "${DIST_DIR}/PEPPlus-1.0.0-symbols.zip"
+  "${DIST_DIR}/PEPPlus-${MOD_VERSION}.smod" \
+  "${DIST_DIR}/PEPPlus-${MOD_VERSION}-ficsit-multi-target.smod" \
+  "${DIST_DIR}/PEPPlus-${MOD_VERSION}-symbols.zip"
 
-python3 - "${ARCHIVE_SRC}" "${DIST_DIR}" << 'PYEOF'
+python3 - "${ARCHIVE_SRC}" "${DIST_DIR}" "${MOD_VERSION}" << 'PYEOF'
 import sys
 import zipfile
 from pathlib import Path
 
 archive_src = Path(sys.argv[1])
 dist_dir = Path(sys.argv[2])
+mod_version = sys.argv[3]
 DEBUG_EXTS = (".pdb", ".debug", ".sym")
 
 def strip_archive(src_zip: Path, dst_smod: Path, symbols_zip: zipfile.ZipFile | None) -> tuple[int, int]:
@@ -114,14 +116,18 @@ def strip_archive(src_zip: Path, dst_smod: Path, symbols_zip: zipfile.ZipFile | 
                 kept += 1
     return kept, stripped
 
-with zipfile.ZipFile(
-    dist_dir / "PEPPlus-1.0.0-symbols.zip", "w", compression=zipfile.ZIP_DEFLATED, compresslevel=6
-) as zsym:
-    k1, s1 = strip_archive(archive_src / "PEPPlus-Windows.zip", dist_dir / "PEPPlus-1.0.0.smod", None)
-    k2, s2 = strip_archive(archive_src / "PEPPlus.zip", dist_dir / "PEPPlus-1.0.0-ficsit-multi-target.smod", zsym)
+win_name = f"PEPPlus-{mod_version}.smod"
+mt_name = f"PEPPlus-{mod_version}-ficsit-multi-target.smod"
+sym_name = f"PEPPlus-{mod_version}-symbols.zip"
 
-print(f"Staged PEPPlus-1.0.0.smod ({k1} files kept, {s1} debug symbol files stripped)")
-print(f"Staged PEPPlus-1.0.0-ficsit-multi-target.smod ({k2} files kept, {s2} debug symbol files stripped -> PEPPlus-1.0.0-symbols.zip)")
+with zipfile.ZipFile(
+    dist_dir / sym_name, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=6
+) as zsym:
+    k1, s1 = strip_archive(archive_src / "PEPPlus-Windows.zip", dist_dir / win_name, None)
+    k2, s2 = strip_archive(archive_src / "PEPPlus.zip", dist_dir / mt_name, zsym)
+
+print(f"Staged {win_name} ({k1} files kept, {s1} debug symbol files stripped)")
+print(f"Staged {mt_name} ({k2} files kept, {s2} debug symbol files stripped -> {sym_name})")
 PYEOF
 
 echo "=== [6/6] Verifying staged release archives in ${DIST_DIR} ==="
