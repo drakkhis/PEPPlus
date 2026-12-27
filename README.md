@@ -2,7 +2,7 @@
 
 Native Satisfactory **1.2.6+** C++20 & KDataForge integration mod unifying **Platform Expansion Program (PEP)** with **Satisfactory Plus (SF+)** and **Ficsit Farming**.
 
-> **Compatibility Note (`v1.1.0`):** Targets **Satisfactory 1.2.6+ (`>=520140`)**, **SML `^3.12.1`**, **PEP `>=1.1.5`**, and **Satisfactory Plus `>=2026.4.826`** (full dual-version support for both **`2026.4.826`** and **`2026.4.851+`**, including SF+ `851+`'s Alternate Shop contracts and balanced Slug DNA costs; `KDataForge >=2026.4.808`, `KLib >=2026.4.826`).
+> **Compatibility Note (`v1.1.1`):** Targets **Satisfactory 1.2.6+ (`>=520140`)**, **SML `^3.12.1`**, **PEP `>=1.1.5`**, and **Satisfactory Plus `>=2026.4.826`** (verified across **`2026.4.826`**, **`2026.4.851`**, and **`2026.4.858+`**, including SF+ `851+`/`858+`'s Alternate Shop contracts, data-driven Delivery Research visual polish, and balanced Slug DNA costs; `KDataForge >=2026.4.808`, `KLib >=2026.4.826`).
 
 ## Key Features
 
@@ -15,12 +15,12 @@ Native Satisfactory **1.2.6+** C++20 & KDataForge integration mod unifying **Pla
 - **PEP Ore Alignment:** Renames PEP's buildable ore nodes, descriptors, build menu tiles, and fragments to match SF+ ores (*Siterite, Callanite, Larrussite, Aurovite, Montanion, Kyalite*), adds Tier 2 Aurovite & Tier 6 Montanion progression, and enables PEP Raw Biomass extraction in SF+ Modular Miners.
 
 ### Science-Driven Progression (Zero Wild Hard Drives Required)
-- Replaces every SF+ Hard Drive unlock site (**42** sites on `2026.4.826`: **7 MAM** + **35 FaxIT Delivery Research**; **121** sites on `2026.4.851+`: **7 MAM** + **35 Delivery Research** + **79 Alternate Shop** contracts) with tier-matched **PEP Cooked Science**:
+- Replaces every SF+ Hard Drive unlock site (**42** sites on `2026.4.826`: **7 MAM** + **35 FaxIT Delivery Research**; **121** sites on `2026.4.851`: **7 MAM** + **35 Delivery Research** + **79 Alternate Shop**; **121** sites on `2026.4.858+`: **7 MAM** + **34 Delivery Research** + **80 Alternate Shop**) with tier-matched **PEP Cooked Science**:
   - **Tiers 2–3:** Completed Materials Science (`20×` per Hard Drive)
   - **Tier 5:** Completed Manufacturing Science (`5×` per Hard Drive)
   - **Tiers 6–7:** Completed Electrical Science (`10×` per Hard Drive)
   - **Tiers 8–10:** Completed Chemical Science (`2×` per Hard Drive)
-- Replaces Hard Drive icons, titles, and descriptions on all 35 Delivery Research contracts with the matching Cooked Science tier.
+- Automatically replaces Hard Drive icons, titles, and descriptions on Delivery Research contracts that required a Hard Drive (leaving non-HardDrive contracts like `858+`'s Cobalt Ingot Point Contract and Alternate Shop recipe icons untouched).
 - Retires PEP's redundant vanilla alternate recipe MAM trees, Science Kiosk/Uploaders, Overclocking/Hoverpack bypasses, and AWESOME Shop Hard Drive while preserving SF+'s M.A.M. Delivery tab (`BPD_ResearchTree_HardDrive_C`).
 
 ### Atmosphere, Fluids, Biofabrication & Slugs on Skyblock
@@ -37,7 +37,7 @@ Native Satisfactory **1.2.6+** C++20 & KDataForge integration mod unifying **Pla
 2. Install required dependencies:
    - `PEP_Mod` (`>=1.1.5`)
    - `SatisfactoryPlus` (`>=2026.4.826`, supports both `2026.4.826` and `2026.4.851+`) — plus its bundled dependencies (`KDataForge`, `KLib`, `KPrivateCodeLib`, `FicsitFarming`, etc.)
-3. Download `PEPPlus-1.1.0.smod` (Windows client) or `PEPPlus-1.1.0-ficsit-multi-target.smod` (Windows + WindowsServer + LinuxServer) from the [Releases](https://github.com/drakkhis/PEPPlus/releases) page and install it in your mod manager or `FactoryGame/Mods/PEPPlus/`.
+3. Download `PEPPlus-1.1.1.smod` (Windows client) or `PEPPlus-1.1.1-ficsit-multi-target.smod` (Windows + WindowsServer + LinuxServer) from the [Releases](https://github.com/drakkhis/PEPPlus/releases) page and install it in your mod manager or `FactoryGame/Mods/PEPPlus/`.
 
 ## Building & Validation
 

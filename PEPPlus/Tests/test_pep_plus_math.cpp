@@ -135,8 +135,26 @@ namespace
 		assert(PEPPlusMath::ResolveScienceTierForDeliveryTaskName("DT_T10_Research_01") == 3);
 		assert(PEPPlusMath::ResolveScienceTierForDeliveryTaskName("DT_AltShop_DT_T02_Research_01") == 0);
 		assert(PEPPlusMath::ResolveScienceTierForDeliveryTaskName("DT_AltShop_DT_T05_Research_04") == 1);
+		assert(PEPPlusMath::ResolveScienceTierForDeliveryTaskName("DT_AltShop_DT_T06_Research_03") == 2);
 		assert(PEPPlusMath::ResolveScienceTierForDeliveryTaskName("DT_AltShop_DT_T07_Research_02") == 2);
 		assert(PEPPlusMath::ResolveScienceTierForDeliveryTaskName("DT_AltShop_DT_T09_Research_04") == 3);
+		assert(PEPPlusMath::ComputeScaledScienceCost(1, 2) == 10);
+
+		// Data-driven Delivery visual polish gating (826/851 vs 858 DT_T06_Research_03 & DT_AltShop_*)
+		assert(PEPPlusMath::ShouldApplyScienceVisualPolishToDeliveryTask("DT_T06_Research_03", true));
+		assert(!PEPPlusMath::ShouldApplyScienceVisualPolishToDeliveryTask("DT_T06_Research_03", false));
+		assert(!PEPPlusMath::ShouldApplyScienceVisualPolishToDeliveryTask("DT_AltShop_DT_T06_Research_03", true));
+		assert(!PEPPlusMath::ShouldApplyScienceVisualPolishToDeliveryTask("DT_AltShop_Phase_0", true));
+		assert(std::string_view(PEPPlusMath::GetDeliveryScienceUnlockTitle(0)) == "Materials Science Unlock");
+		assert(std::string_view(PEPPlusMath::GetDeliveryScienceUnlockTitle(1)) == "Manufacturing Science Unlock");
+		assert(std::string_view(PEPPlusMath::GetDeliveryScienceUnlockTitle(2)) == "Electrical Science Unlock");
+		assert(std::string_view(PEPPlusMath::GetDeliveryScienceUnlockTitle(3)) == "Chemical Science Unlock");
+		assert(std::string_view(PEPPlusMath::GetDeliveryScienceUnlockDescription(0)).find("Materials Science") != std::string_view::npos);
+		assert(std::string_view(PEPPlusMath::GetDeliveryScienceUnlockDescription(1)).find("Manufacturing Science") != std::string_view::npos);
+		assert(std::string_view(PEPPlusMath::GetDeliveryScienceUnlockDescription(2)).find("Electrical Science") != std::string_view::npos);
+		assert(std::string_view(PEPPlusMath::GetDeliveryScienceUnlockDescription(3)).find("Chemical Science") != std::string_view::npos);
+		assert(std::string_view(PEPPlusMath::GetDeliveryScienceUnlockTitle(99)).empty());
+		assert(std::string_view(PEPPlusMath::GetDeliveryScienceUnlockDescription(99)).empty());
 		assert(PEPPlusMath::ResolveScienceTierForDeliveryTaskName("DT_AltShop_Phase_0") == 0);
 		assert(PEPPlusMath::ResolveScienceTierForDeliveryTaskName("DT_AltShop_Phase_1") == 0);
 		assert(PEPPlusMath::ResolveScienceTierForDeliveryTaskName("DT_AltShop_Phase_2") == 1);

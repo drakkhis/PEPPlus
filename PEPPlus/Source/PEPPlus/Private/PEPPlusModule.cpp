@@ -148,6 +148,20 @@ namespace
 		return false;
 	}
 
+	bool WriteTextProperty(UObject* Obj, const TCHAR* PropName, const FText& Value)
+	{
+		if (!Obj)
+		{
+			return false;
+		}
+		if (const FTextProperty* TextProp = FindFProperty<FTextProperty>(Obj->GetClass(), PropName))
+		{
+			TextProp->SetPropertyValue_InContainer(Obj, Value);
+			return true;
+		}
+		return false;
+	}
+
 #if !UE_SERVER
 	bool IsKLibPartObject(const UObject* Obj)
 	{
@@ -1451,6 +1465,24 @@ void FPEPPlusModule::ReconcileHardDriveCostsAndAudit(UWorld* World)
 			if (bTaskModified)
 			{
 				++PatchedDeliveryTasks;
+				const FString TaskName = TaskObj->GetName();
+				const auto TaskNameUtf8 = StringCast<UTF8CHAR>(*TaskName);
+				const std::string_view TaskNameView(
+					reinterpret_cast<const char*>(TaskNameUtf8.Get()),
+					TaskNameUtf8.Length());
+				if (PEPPlusMath::ShouldApplyScienceVisualPolishToDeliveryTask(TaskNameView, bTaskModified))
+				{
+					const char* TitleStr = PEPPlusMath::GetDeliveryScienceUnlockTitle(LastTierIdx);
+					const char* DescStr = PEPPlusMath::GetDeliveryScienceUnlockDescription(LastTierIdx);
+					if (TitleStr && TitleStr[0] != '\0')
+					{
+						WriteTextProperty(TaskObj, TEXT("mName"), FText::FromString(ANSI_TO_TCHAR(TitleStr)));
+					}
+					if (DescStr && DescStr[0] != '\0')
+					{
+						WriteTextProperty(TaskObj, TEXT("mDescription"), FText::FromString(ANSI_TO_TCHAR(DescStr)));
+					}
+				}
 #if !UE_SERVER
 				if (!IsRunningDedicatedServer() && IsValid(ScienceIcons[LastTierIdx]))
 				{
@@ -2116,7 +2148,7 @@ void FPEPPlusModule::StartupModule()
 			&FPEPPlusModule::HandlePlayerAfterBeginPlay);
 
 		UE_LOG(LogPEPPlus, Log,
-			TEXT("PEPPlus v1.1.0 runtime hooks installed (dual-version SF+ 2026.4.826/2026.4.851+ reconciliation + native 1x1 buildable nodes + fresh-save HUB Siterite + Blueprint Designer rebinding + tiered Atmosphere Collector power + KLib/KModelLib item material repair + surface-water/Science Kiosk recipe cleanup)."));
+			TEXT("PEPPlus v1.1.1 runtime hooks installed (multi-version SF+ 2026.4.826/851/858+ reconciliation + native 1x1 buildable nodes + fresh-save HUB Siterite + Blueprint Designer rebinding + tiered Atmosphere Collector power + KLib/KModelLib item material repair + surface-water/Science Kiosk recipe cleanup)."));
 	}
 #endif
 }

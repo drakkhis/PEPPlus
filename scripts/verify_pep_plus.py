@@ -23,6 +23,8 @@ DIST_DIR = ROOT / "dist"
 REFS_DIR = ROOT / "refs"
 SFP_826_REF_DIR = REFS_DIR / "sfplus-2026.4.826"
 SFP_851_REF_DIR = REFS_DIR / "sfplus-2026.4.851"
+SFP_858_REF_DIR = REFS_DIR / "sfplus-2026.4.858"
+SFP_858_REF_ZIP = REFS_DIR / "SatisfactoryPlus-Windows.2026.4.858.zip"
 PEP_REF_DIR = REFS_DIR / "PEP_Mod"
 FF_REF_DIR = REFS_DIR / "FicsitFarming"
 FE_REF_DIR = REFS_DIR / "AB_FluidExtras"
@@ -355,7 +357,15 @@ def mirror_science_tier_for_delivery_task(task_name: str, names: list[str]) -> i
 SCIENCE_PER_HD = (20, 5, 10, 2)
 
 
-def audit_sfplus_hard_drives_binary(ref_dir: Path, label: str, expected_total: int, expected_dt06_idx: int, expected_altshop: int) -> None:
+def audit_sfplus_hard_drives_binary(
+    ref_source: Path,
+    label: str,
+    expected_total: int,
+    expected_research: int,
+    expected_altshop: int,
+    expected_dt06_idx: int | None,
+    expect_altshop_dt06: bool = False,
+) -> None:
     assert RETOC_BIN.is_file(), f"Missing retoc binary for binary HardDrive audit: {RETOC_BIN}"
     assert GAME_PAKS_DIR.is_dir(), f"Missing Satisfactory Content/Paks for retoc audit: {GAME_PAKS_DIR}"
 
@@ -363,6 +373,7 @@ def audit_sfplus_hard_drives_binary(ref_dir: Path, label: str, expected_total: i
     deliv_res_hd: list[tuple[str, list[tuple[int, int]], list[tuple[str | None, int]]]] = []
     altshop_hd: list[tuple[str, list[tuple[int, int]], int, int]] = []
     other_hd: list[str] = []
+    dt06_non_hd_names: list[str] | None = None
 
     with tempfile.TemporaryDirectory(prefix=f"pep_verify_{label}_") as td:
         td_path = Path(td)
@@ -371,11 +382,20 @@ def audit_sfplus_hard_drives_binary(ref_dir: Path, label: str, expected_total: i
         in_dir.mkdir()
         for p in GAME_PAKS_DIR.glob("*"):
             os.symlink(p.resolve(), in_dir / p.name)
-        for sub in ("SatisfactoryPlus", "KLib"):
-            pdir = ref_dir / "GameFeatures" / sub / "Content" / "Paks" / "Windows"
-            if pdir.is_dir():
-                for p in pdir.glob("*"):
-                    os.symlink(p.resolve(), in_dir / p.name)
+        if ref_source.is_dir():
+            for sub in ("SatisfactoryPlus", "KLib"):
+                pdir = ref_source / "GameFeatures" / sub / "Content" / "Paks" / "Windows"
+                if pdir.is_dir():
+                    for p in pdir.glob("*"):
+                        os.symlink(p.resolve(), in_dir / p.name)
+        else:
+            with zipfile.ZipFile(ref_source) as z:
+                for n in z.namelist():
+                    if n.startswith((
+                        "Windows/GameFeatures/SatisfactoryPlus/Content/Paks/Windows/",
+                        "Windows/GameFeatures/KLib/Content/Paks/Windows/",
+                    )) and not n.endswith("/"):
+                        (in_dir / Path(n).name).write_bytes(z.read(n))
         for filt in ("Delivery/", "SchematicManager/MAM/"):
             subprocess.run(
                 [str(RETOC_BIN), "to-legacy", "--no-shaders", "--no-script-objects", "-f", filt, str(in_dir), str(out_dir)],
@@ -388,15 +408,19 @@ def audit_sfplus_hard_drives_binary(ref_dir: Path, label: str, expected_total: i
             if not ue.exists():
                 continue
             uasset = ua.read_bytes()
-            if b"Desc_HardDrive" not in uasset:
-                continue
-            uexp = ue.read_bytes()
             stem = ua.stem
             is_delivery = "/Delivery/" in ua.as_posix()
+            if b"Desc_HardDrive" not in uasset:
+                if stem == "DT_T06_Research_03":
+                    dt06_non_hd_names, _ = parse_legacy_uasset_tables(uasset)
+                continue
+            uexp = ue.read_bytes()
             prop = "mCosts" if is_delivery else "mCost"
             entries, names = parse_item_amounts(uasset, uexp, prop)
             hd_hits = [(idx, amt) for idx, (cls, amt) in enumerate(entries) if cls == "Desc_HardDrive_C"]
             if not hd_hits:
+                if stem == "DT_T06_Research_03":
+                    dt06_non_hd_names = names
                 continue
             if not is_delivery:
                 mam_hd.append((stem, hd_hits))
@@ -415,15 +439,23 @@ def audit_sfplus_hard_drives_binary(ref_dir: Path, label: str, expected_total: i
     total = len(mam_hd) + len(deliv_res_hd) + len(altshop_hd) + len(other_hd)
     assert len(other_hd) == 0, f"{label}: unexpected HardDrive contracts outside MAM/Research/AltShop: {other_hd}"
     assert len(mam_hd) == 7, f"{label}: expected 7 MAM HardDrive schematics, found {len(mam_hd)}"
-    assert len(deliv_res_hd) == 35, f"{label}: expected 35 Delivery Research HardDrive contracts, found {len(deliv_res_hd)}"
+    assert len(deliv_res_hd) == expected_research, f"{label}: expected {expected_research} Delivery Research HardDrive contracts, found {len(deliv_res_hd)}"
     assert len(altshop_hd) == expected_altshop, f"{label}: expected {expected_altshop} AltShop HardDrive contracts, found {len(altshop_hd)}"
     assert total == expected_total, f"{label}: expected {expected_total} total HardDrive sites, found {total}"
 
     dt06 = next((r for r in deliv_res_hd if r[0] == "DT_T06_Research_03"), None)
-    assert dt06 is not None, f"{label}: missing DT_T06_Research_03"
-    assert dt06[1] == [(expected_dt06_idx, 1)], (
-        f"{label}: expected DT_T06_Research_03 Desc_HardDrive_C at index {expected_dt06_idx}, got {dt06[1]} (all={dt06[2]})"
-    )
+    if expected_dt06_idx is not None:
+        assert dt06 is not None, f"{label}: missing DT_T06_Research_03"
+        assert dt06[1] == [(expected_dt06_idx, 1)], (
+            f"{label}: expected DT_T06_Research_03 Desc_HardDrive_C at index {expected_dt06_idx}, got {dt06[1]} (all={dt06[2]})"
+        )
+        dt06_note = f"DT_T06_Research_03@mCosts[{expected_dt06_idx}]"
+    else:
+        assert dt06 is None, f"{label}: expected DT_T06_Research_03 to have 0 HardDrive costs, got {dt06}"
+        assert dt06_non_hd_names is not None and "Icon_CobaltIngot" in dt06_non_hd_names, (
+            f"{label}: expected DT_T06_Research_03 to be Cobalt Ingot Point Contract (Icon_CobaltIngot)!"
+        )
+        dt06_note = "DT_T06_Research_03=CobaltPointContract(0 HD)"
 
     if expected_altshop > 0:
         expected_phase = {
@@ -440,27 +472,49 @@ def audit_sfplus_hard_drives_binary(ref_dir: Path, label: str, expected_total: i
         assert mam27 is not None and mam27[2] == 2 and mam27[3] == 10, (
             f"{label}: expected DT_AltShop_Mam_Alt_Tree_2_7 -> ElecSci (tier 2, 10), got {mam27}"
         )
+        if expect_altshop_dt06:
+            alt06 = next((r for r in altshop_hd if r[0] == "DT_AltShop_DT_T06_Research_03"), None)
+            assert alt06 is not None and alt06[1] == [(0, 1)] and alt06[2] == 2 and alt06[3] == 10, (
+                f"{label}: expected DT_AltShop_DT_T06_Research_03@mCosts[0] -> ElecSci (tier 2, 10), got {alt06}"
+            )
 
     print(
         f"[OK] Binary HardDrive audit ({label}): {total}/{expected_total} sites reconciled "
-        f"(7 MAM + 35 Delivery Research [DT_T06_Research_03@mCosts[{expected_dt06_idx}]] + {len(altshop_hd)} AltShop; 0 unpatched)"
+        f"(7 MAM + {len(deliv_res_hd)} Delivery Research [{dt06_note}] + {len(altshop_hd)} AltShop; 0 unpatched)"
     )
 
 
-def collect_known_assets(sfp_dir: Path, pep_dir: Path) -> set[str]:
+def collect_known_assets(sfp_source: Path, pep_dir: Path) -> set[str]:
     known_assets: set[str] = set()
     plugin_dirs = [pep_dir]
     for extra in (FF_REF_DIR, FE_REF_DIR):
         if extra.is_dir():
             plugin_dirs.append(extra)
-    for child in sorted(sfp_dir.iterdir()):
-        if child.is_dir() and child.name != "GameFeatures":
-            plugin_dirs.append(child)
-    gf_dir = sfp_dir / "GameFeatures"
-    if gf_dir.is_dir():
-        for child in sorted(gf_dir.iterdir()):
-            if child.is_dir():
+    if sfp_source.is_dir():
+        for child in sorted(sfp_source.iterdir()):
+            if child.is_dir() and child.name != "GameFeatures":
                 plugin_dirs.append(child)
+        gf_dir = sfp_source / "GameFeatures"
+        if gf_dir.is_dir():
+            for child in sorted(gf_dir.iterdir()):
+                if child.is_dir():
+                    plugin_dirs.append(child)
+    else:
+        with zipfile.ZipFile(sfp_source) as z:
+            for n in z.namelist():
+                if not n.startswith("Windows/"):
+                    continue
+                rel = n[len("Windows/"):]
+                parts = rel.split("/")
+                pname = parts[1] if parts[0] == "GameFeatures" and len(parts) > 1 else parts[0]
+                if n.endswith(".utoc"):
+                    known_assets.update(read_utoc_paths(z.read(n), f"/{pname}/"))
+                elif n.endswith(".yml"):
+                    txt = z.read(n).decode("utf-8", "replace")
+                    for ref in CLASS_REF_RE.findall(txt):
+                        if ref.startswith("/Game/"):
+                            EXTRA_VERIFIED_GAME_REFS.add(ref)
+                            EXTRA_VERIFIED_GAME_REFS.add(ref.split(".", 1)[0])
 
     for pdir in plugin_dirs:
         pname = pdir.name
@@ -475,48 +529,44 @@ def collect_known_assets(sfp_dir: Path, pep_dir: Path) -> set[str]:
     return known_assets
 
 
+def read_sfplus_ref_text(ref_source: Path, rel_path: str) -> str:
+    if ref_source.is_dir():
+        return (ref_source / rel_path).read_text(encoding="utf-8")
+    with zipfile.ZipFile(ref_source) as z:
+        return z.read(f"Windows/{rel_path}").decode("utf-8")
+
+
 def validate() -> None:
     uplugin = json.loads((PLUGIN_DIR / "PEPPlus.uplugin").read_text(encoding="utf-8"))
-    assert uplugin["SemVersion"] == "1.1.0"
+    assert uplugin["SemVersion"] == "1.1.1"
     assert uplugin["GameVersion"] == ">=520140"
     assert len(uplugin["Modules"]) == 1 and uplugin["Modules"][0]["Name"] == "PEPPlus"
     sfp_dep = next((p for p in uplugin["Plugins"] if p["Name"] == "SatisfactoryPlus"), None)
     assert sfp_dep is not None and sfp_dep.get("SemVersion") == ">=2026.4.826", (
         f"Expected SatisfactoryPlus constraint '>=2026.4.826', got {sfp_dep}"
     )
-    print(f"[OK] Validated PEPPlus.uplugin ({len(uplugin['Plugins'])} dependencies, GameVersion={uplugin['GameVersion']}, SF+={sfp_dep['SemVersion']})")
+    print(f"[OK] Validated PEPPlus.uplugin (v{uplugin['SemVersion']}, {len(uplugin['Plugins'])} dependencies, GameVersion={uplugin['GameVersion']}, SF+={sfp_dep['SemVersion']})")
 
     sfp_826_dir = SFP_826_REF_DIR if SFP_826_REF_DIR.is_dir() else FALLBACK_SFP_DIR
     sfp_851_dir = SFP_851_REF_DIR
+    sfp_858_src = SFP_858_REF_DIR if SFP_858_REF_DIR.is_dir() else SFP_858_REF_ZIP
     pep_dir = PEP_REF_DIR if PEP_REF_DIR.is_dir() else FALLBACK_PEP_DIR
     assert sfp_826_dir.is_dir(), f"Missing SF+ 2026.4.826 reference directory: {sfp_826_dir}"
     assert sfp_851_dir.is_dir(), f"Missing SF+ 2026.4.851 reference directory: {sfp_851_dir}"
+    assert sfp_858_src.exists(), f"Missing SF+ 2026.4.858 reference directory or zip: {sfp_858_src}"
     assert pep_dir.is_dir(), f"Missing PEP_Mod reference directory: {pep_dir}"
 
-    sfp_826_uplugin = json.loads((sfp_826_dir / "GameFeatures" / "SatisfactoryPlus" / "SatisfactoryPlus.uplugin").read_text(encoding="utf-8"))
-    sfp_851_uplugin = json.loads((sfp_851_dir / "GameFeatures" / "SatisfactoryPlus" / "SatisfactoryPlus.uplugin").read_text(encoding="utf-8"))
+    sfp_826_uplugin = json.loads(read_sfplus_ref_text(sfp_826_dir, "GameFeatures/SatisfactoryPlus/SatisfactoryPlus.uplugin"))
+    sfp_851_uplugin = json.loads(read_sfplus_ref_text(sfp_851_dir, "GameFeatures/SatisfactoryPlus/SatisfactoryPlus.uplugin"))
+    sfp_858_uplugin = json.loads(read_sfplus_ref_text(sfp_858_src, "GameFeatures/SatisfactoryPlus/SatisfactoryPlus.uplugin"))
     assert sfp_826_uplugin.get("SemVersion") == "2026.4.826", f"Expected SF+ 2026.4.826 ref, got {sfp_826_uplugin.get('SemVersion')}"
     assert sfp_851_uplugin.get("SemVersion") == "2026.4.851", f"Expected SF+ 2026.4.851 ref, got {sfp_851_uplugin.get('SemVersion')}"
-    print(f"[OK] Reference SatisfactoryPlus builds: 2026.4.826 ({sfp_826_dir.name}) & 2026.4.851 ({sfp_851_dir.name})")
+    assert sfp_858_uplugin.get("SemVersion") == "2026.4.858", f"Expected SF+ 2026.4.858 ref, got {sfp_858_uplugin.get('SemVersion')}"
+    print(f"[OK] Reference SatisfactoryPlus builds: 2026.4.826 ({sfp_826_dir.name}), 2026.4.851 ({sfp_851_dir.name}), & 2026.4.858 ({sfp_858_src.name})")
 
     known_assets_826 = collect_known_assets(sfp_826_dir, pep_dir)
     known_assets_851 = collect_known_assets(sfp_851_dir, pep_dir)
-
-    delivery_research_826 = sorted(
-        a for a in known_assets_826
-        if a.startswith("/SatisfactoryPlus/Content/Delivery/T")
-        and "/DT_T" in a
-        and "_Research_" in a
-    )
-    delivery_research_851 = sorted(
-        a for a in known_assets_851
-        if a.startswith("/SatisfactoryPlus/Content/Delivery/T")
-        and "/DT_T" in a
-        and "_Research_" in a
-    )
-    assert delivery_research_826 == delivery_research_851 and len(delivery_research_826) == 35, (
-        f"Expected 35 matching Delivery Research contracts across 826 and 851, got {len(delivery_research_826)} vs {len(delivery_research_851)}"
-    )
+    known_assets_858 = collect_known_assets(sfp_858_src, pep_dir)
 
     # Load all PEPPlus DataForge YAMLs
     df_dir = PLUGIN_DIR / "DataForge"
@@ -550,16 +600,22 @@ def validate() -> None:
                     generated_asset_ids.add(f"/KDataForge/GenAssets/PEPPlus.Gen_PEPPlus_{e['id']}")
 
     assert docs["pack.yml"][1]["ref"] == "PEPPlus"
+    assert str(docs["pack.yml"][1]["version"]) == uplugin["SemVersion"], (
+        f"pack.yml version {docs['pack.yml'][1]['version']} != uplugin SemVersion {uplugin['SemVersion']}"
+    )
 
-    # Verify 31_replace_delivery_hard_drives.cdo.yml uses index-safe cost policy (zero positional mCosts[)
-    # and covers all 35 DT_T*_Research_* Science icons/titles/descriptions.
-    delivery_hd_raw, delivery_hd_doc = docs["31_replace_delivery_hard_drives.cdo.yml"]
+    # Verify 31_replace_delivery_hard_drives.cdo.yml only sets KPCLDeliveryTaskSubsystem
+    # cost policy (zero positional mCosts[ and zero static DT_T*_Research_* / DT_AltShop_ overrides).
+    _delivery_hd_raw, delivery_hd_doc = docs["31_replace_delivery_hard_drives.cdo.yml"]
     delivery_hd_patches_json = json.dumps(delivery_hd_doc.get("patches", []))
     assert "DT_AltShop_" not in delivery_hd_patches_json, (
-        "31_replace_delivery_hard_drives.cdo.yml must not target 851-only DT_AltShop_* in YAML (handled in C++)."
+        "31_replace_delivery_hard_drives.cdo.yml must not target DT_AltShop_* in YAML (handled in C++)."
+    )
+    assert "_Research_" not in delivery_hd_patches_json, (
+        "31_replace_delivery_hard_drives.cdo.yml must not hardcode DT_T*_Research_* targets (breaks DT_T06_Research_03 on 858+; handled data-driven in C++)."
     )
     assert "mCosts[" not in delivery_hd_patches_json, (
-        "31_replace_delivery_hard_drives.cdo.yml must NOT contain positional mCosts[...] overrides (breaks DT_T06_Research_03 on 851)!"
+        "31_replace_delivery_hard_drives.cdo.yml must NOT contain positional mCosts[...] overrides!"
     )
     assert "mFixedItemCosts" not in delivery_hd_patches_json, (
         "31_replace_delivery_hard_drives.cdo.yml must use mMinimumItemCosts + mItemCostSteps instead of mFixedItemCosts!"
@@ -567,39 +623,27 @@ def validate() -> None:
     assert "mMinimumItemCosts" in delivery_hd_patches_json and "mItemCostSteps" in delivery_hd_patches_json, (
         "31_replace_delivery_hard_drives.cdo.yml must configure both mMinimumItemCosts and mItemCostSteps!"
     )
-    missing_delivery_hd = [a for a in delivery_research_826 if a not in delivery_hd_raw]
-    assert not missing_delivery_hd, f"Unpatched DT_T*_Research_* visual polish in 31_replace_delivery_hard_drives.cdo.yml: {missing_delivery_hd}"
-    for sci_icon in (
-        "SKBK_Icon_MatSci_Cooked.SKBK_Icon_MatSci_Cooked",
-        "SKBK_Icon_MfgSci_Cooked.SKBK_Icon_MfgSci_Cooked",
-        "SKBK_Icon_ElecSci_Cooked.SKBK_Icon_ElecSci_Cooked",
-        "SKBK_Icon_ChemSci_Cooked.SKBK_Icon_ChemSci_Cooked",
-    ):
-        assert sci_icon in delivery_hd_raw, f"Missing Delivery science icon replacement {sci_icon}!"
-    print(f"[OK] Verified 31_replace_delivery_hard_drives.cdo.yml: 0 positional mCosts[ writes, mMinimumItemCosts/mItemCostSteps active, 35/35 Science icons")
+    print("[OK] Verified 31_replace_delivery_hard_drives.cdo.yml: 0 positional mCosts[, 0 hardcoded Delivery contract overrides, mMinimumItemCosts/mItemCostSteps active")
 
-    # Verify Slug DNA starter budgets against SF+ 2026.4.826 and 2026.4.851 YAML math
-    mam_851 = yaml.safe_load(
-        (sfp_851_dir / "GameFeatures/SatisfactoryPlus/DataForge/progression/schematics/research/slug_dna_mam.cdo.yml").read_text(encoding="utf-8")
-    )
-    eggs_851 = yaml.safe_load(
-        (sfp_851_dir / "GameFeatures/SatisfactoryPlus/DataForge/recipes/workbench_constructor/slug_dna_eggs.cdo.yml").read_text(encoding="utf-8")
-    )
-    mam_851_dna = {
-        p["properties"]["mCost"][0]["ItemClass"].split(".")[-1]: p["properties"]["mCost"][0]["Amount"]
-        for p in mam_851["patches"]
-    }
-    egg_851_dna = {
-        p["properties"]["mIngredients"][0]["ItemClass"].split(".")[-1]: p["properties"]["mIngredients"][0]["Amount"]
-        for p in eggs_851["patches"]
-    }
-    assert mam_851_dna == {"Desc_EggDNA_Blue_C": 2, "Desc_EggDNA_Yellow_C": 2, "Desc_EggDNA_Purple_C": 2}, mam_851_dna
-    assert egg_851_dna == {"Desc_EggDNA_Blue_C": 10, "Desc_EggDNA_Yellow_C": 10, "Desc_EggDNA_Purple_C": 10}, egg_851_dna
+    # Verify Slug DNA starter budgets against SF+ 2026.4.826, 2026.4.851, and 2026.4.858 YAML math
+    for ver_label, ref_src in (("2026.4.851", sfp_851_dir), ("2026.4.858", sfp_858_src)):
+        mam_doc = yaml.safe_load(read_sfplus_ref_text(ref_src, "GameFeatures/SatisfactoryPlus/DataForge/progression/schematics/research/slug_dna_mam.cdo.yml"))
+        eggs_doc = yaml.safe_load(read_sfplus_ref_text(ref_src, "GameFeatures/SatisfactoryPlus/DataForge/recipes/workbench_constructor/slug_dna_eggs.cdo.yml"))
+        mam_dna = {
+            p["properties"]["mCost"][0]["ItemClass"].split(".")[-1]: p["properties"]["mCost"][0]["Amount"]
+            for p in mam_doc["patches"]
+        }
+        egg_dna = {
+            p["properties"]["mIngredients"][0]["ItemClass"].split(".")[-1]: p["properties"]["mIngredients"][0]["Amount"]
+            for p in eggs_doc["patches"]
+        }
+        assert mam_dna == {"Desc_EggDNA_Blue_C": 2, "Desc_EggDNA_Yellow_C": 2, "Desc_EggDNA_Purple_C": 2}, (ver_label, mam_dna)
+        assert egg_dna == {"Desc_EggDNA_Blue_C": 10, "Desc_EggDNA_Yellow_C": 10, "Desc_EggDNA_Purple_C": 10}, (ver_label, egg_dna)
     math_h = (PLUGIN_DIR / "Source" / "PEPPlus" / "Public" / "PEPPlusMath.h").read_text(encoding="utf-8")
     assert "FSlugDnaStarterBudget{ 25, 25, 25 }" in math_h and "FSlugDnaStarterBudget{ 50, 115, 60 }" in math_h, (
-        "PEPPlusMath.h Slug DNA budgets must match 826 (50/115/60) and 851+ (25/25/25)!"
+        "PEPPlusMath.h Slug DNA budgets must match 826 (50/115/60) and 851+/858+ (25/25/25)!"
     )
-    print("[OK] Verified Slug DNA starter budgets: 826 -> 50/115/60 (>=45/110/55), 851+ -> 25/25/25 (>=22/22/22)")
+    print("[OK] Verified Slug DNA starter budgets: 826 -> 50/115/60 (>=45/110/55), 851 & 858 -> 25/25/25 (>=22/22/22)")
 
     # Verify all 18 renamed PEP ore buildable CDOs (AFGBuildable::mDisplayName) are patched
     pep_sfp_targets = {
@@ -680,8 +724,18 @@ def validate() -> None:
         "AuditRemainingHardDriveCosts",
         "ReconcileSlugDnaStarterGrant",
         "RegisterVersionParitySubsystem",
+        "ShouldApplyScienceVisualPolishToDeliveryTask",
+        "WriteTextProperty",
     ):
-        assert sym in mod_cpp, f"PEPPlusModule.cpp missing dual-version symbol: {sym}"
+        assert sym in mod_cpp, f"PEPPlusModule.cpp missing multi-version symbol: {sym}"
+    for sci_icon_pkg in (
+        "/PEP_Mod/Science/Items/MaterialsScience/Cooked/SKBK_Icon_MatSci_Cooked",
+        "/PEP_Mod/Science/Items/ManufacturingScience/Cooked/SKBK_Icon_MfgSci_Cooked",
+        "/PEP_Mod/Science/Items/ElectricalScience/Cooked/SKBK_Icon_ElecSci_Cooked",
+        "/PEP_Mod/Science/Items/ChemicalScience/Cooked/SKBK_Icon_ChemSci_Cooked",
+    ):
+        assert sci_icon_pkg in mod_cpp, f"PEPPlusModule.cpp missing Cooked Science icon path {sci_icon_pkg}!"
+        assert sci_icon_pkg in known_assets_826, f"Unverified PEP_Mod Science icon asset {sci_icon_pkg}!"
     ver_sub_cpp = (PLUGIN_DIR / "Source" / "PEPPlus" / "Private" / "PEPPlusVersionSubsystem.cpp").read_text(encoding="utf-8")
     assert "mServerSFPlusVariant" in ver_sub_cpp and "OnRep_ServerSFPlusVariant" in ver_sub_cpp, (
         "PEPPlusVersionSubsystem.cpp missing replicated variant parity check!"
@@ -696,7 +750,7 @@ def validate() -> None:
     assert "mDisplayName = DisplayName;" in node_cpp and "mDescription = Description;" in node_cpp, (
         "APEPPlusResourceNodeBuildable must populate AFGBuildable::mDisplayName and mDescription!"
     )
-    print("[OK] Verified all 18 SKBK_Build_* AFGBuildable rename patches, dual-version C++ symbols, and native PEPPlus node setup")
+    print("[OK] Verified all 18 SKBK_Build_* AFGBuildable rename patches, multi-version C++ symbols, 4 Science icon paths, and native PEPPlus node setup")
 
     checked: set[str] = set()
     for fname, (raw, _) in docs.items():
@@ -706,6 +760,7 @@ def validate() -> None:
             if ref.startswith(("/PEP_Mod/", "/SatisfactoryPlus/", "/KLib/", "/KModelLib/", "/KPrivateCodeLib/", "/KAPI/", "/FicsitFarming/", "/AB_FluidExtras/")):
                 assert pkg in known_assets_826, f"{fname}: unverified asset in SF+ 2026.4.826: {ref}"
                 assert pkg in known_assets_851, f"{fname}: unverified asset in SF+ 2026.4.851: {ref}"
+                assert pkg in known_assets_858, f"{fname}: unverified asset in SF+ 2026.4.858: {ref}"
             elif ref.startswith("/KDataForge/Gen/"):
                 assert ref in generated_ids, f"{fname}: unknown generated class {ref}"
             elif ref.startswith("/KDataForge/GenAssets/"):
@@ -719,11 +774,18 @@ def validate() -> None:
 
     print(
         f"[OK] Verified 100% of {len(checked)} asset/class references across {len(yml_files)} YAML files "
-        f"against BOTH 2026.4.826 and 2026.4.851 ({len(generated_ids)} generated classes, {len(generated_asset_ids)} generated dataassets)"
+        f"against ALL 3 builds (2026.4.826, 2026.4.851, 2026.4.858; {len(generated_ids)} generated classes, {len(generated_asset_ids)} generated dataassets)"
     )
 
-    audit_sfplus_hard_drives_binary(sfp_826_dir, "2026.4.826", expected_total=42, expected_dt06_idx=0, expected_altshop=0)
-    audit_sfplus_hard_drives_binary(sfp_851_dir, "2026.4.851", expected_total=121, expected_dt06_idx=2, expected_altshop=79)
+    audit_sfplus_hard_drives_binary(
+        sfp_826_dir, "2026.4.826", expected_total=42, expected_research=35, expected_altshop=0, expected_dt06_idx=0
+    )
+    audit_sfplus_hard_drives_binary(
+        sfp_851_dir, "2026.4.851", expected_total=121, expected_research=35, expected_altshop=79, expected_dt06_idx=2
+    )
+    audit_sfplus_hard_drives_binary(
+        sfp_858_src, "2026.4.858", expected_total=121, expected_research=34, expected_altshop=80, expected_dt06_idx=None, expect_altshop_dt06=True
+    )
 
 
 def verify_dist() -> None:

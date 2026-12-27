@@ -1,15 +1,21 @@
-# Delivery Research visual polish & KPCLDeliveryTaskSubsystem cost policy for
-# PEPPlus Cooked Science across both Satisfactory Plus 2026.4.826 and 2026.4.851+:
-#   - Tiers 2-3 (9 contracts):   20x Cooked Materials Science (MatSci)
-#   - Tier 5    (8 contracts):    5x Cooked Manufacturing Science (MfgSci)
-#   - Tiers 6-7 (11 contracts):  10x Cooked Electrical Science (ElecSci)
-#   - Tiers 8-10 (7 contracts):   2x Cooked Chemical Science (ChemSci)
-#   - SF+ 2026.4.851+ DT_AltShop_* (79 contracts, incl. multi-HD DT_AltShop_Phase_0..5):
-#     all Desc_HardDrive_C entries in mCosts are replaced index-safely in C++
-#     (FPEPPlusModule::ReconcileHardDriveCostsAndAudit) so DT_T06_Research_03
-#     (index 0 in 826, index 2 in 851) and all AltShop contracts are never clobbered.
+# KPCLDeliveryTaskSubsystem Cooked Science cost policy across Satisfactory Plus
+# 2026.4.826, 2026.4.851, and 2026.4.858+:
+#   - Tiers 2-3 (MatSci):  20x Completed Materials Science per Hard Drive
+#   - Tier 5    (MfgSci):   5x Completed Manufacturing Science per Hard Drive
+#   - Tiers 6-7 (ElecSci): 10x Completed Electrical Science per Hard Drive
+#   - Tiers 8-10 (ChemSci): 2x Completed Chemical Science per Hard Drive
+#
+# All Delivery Research and Alternate Shop Hard Drive cost replacements AND
+# Delivery Research Science icon/name/description updates are applied data-driven
+# in C++ (FPEPPlusModule::ReconcileHardDriveCostsAndAudit) only on contracts that
+# actually contain Desc_HardDrive_C, so version shifts such as DT_T06_Research_03
+# (index 0 in 826, index 2 in 851, converted to Cobalt Ingot Point Contract in 858
+# with Fuel Generator moved to DT_AltShop_DT_T06_Research_03) never clobber
+# non-HardDrive contracts or recipe icons.
+#
 # Use mMinimumItemCosts + mItemCostSteps (not mFixedItemCosts) so both 1x-HD
-# (20/5/10/2) and multi-HD (40/20/40/12 on DT_AltShop_Phase_0..5) preserve exact amounts.
+# (20/5/10/2) and multi-HD (40/40/20/40/12/12 on DT_AltShop_Phase_0..5) preserve
+# exact amounts.
 type: cdo
 conditions:
   hasMod:
@@ -36,78 +42,3 @@ patches:
           /PEP_Mod/Science/Items/ManufacturingScience/Cooked/SKBK_ItemDesc_MfgSci_Cooked.SKBK_ItemDesc_MfgSci_Cooked_C: 5
           /PEP_Mod/Science/Items/ElectricalScience/Cooked/SKBK_ItemDesc_ElecSci_Cooked.SKBK_ItemDesc_ElecSci_Cooked_C: 10
           /PEP_Mod/Science/Items/ChemicalScience/Cooked/SKBK_ItemDesc_ChemSci_Cooked.SKBK_ItemDesc_ChemSci_Cooked_C: 2
-
-  # Tiers 2-3 (9 Delivery Research contracts) -> Materials Science icon/title/desc
-  - target:
-      - /SatisfactoryPlus/Content/Delivery/T02_BronzeSolar/DT_T02_Research_01.DT_T02_Research_01
-      - /SatisfactoryPlus/Content/Delivery/T02_BronzeSolar/DT_T02_Research_02.DT_T02_Research_02
-      - /SatisfactoryPlus/Content/Delivery/T03_SteelFoundry/DT_T03_Research_01.DT_T03_Research_01
-      - /SatisfactoryPlus/Content/Delivery/T03_SteelFoundry/DT_T03_Research_02.DT_T03_Research_02
-      - /SatisfactoryPlus/Content/Delivery/T03_SteelFoundry/DT_T03_Research_03.DT_T03_Research_03
-      - /SatisfactoryPlus/Content/Delivery/T03_SteelFoundry/DT_T03_Research_04.DT_T03_Research_04
-      - /SatisfactoryPlus/Content/Delivery/T03_SteelFoundry/DT_T03_Research_05.DT_T03_Research_05
-      - /SatisfactoryPlus/Content/Delivery/T03_SteelFoundry/DT_T03_Research_06.DT_T03_Research_06
-      - /SatisfactoryPlus/Content/Delivery/T03_SteelFoundry/DT_T03_Research_07.DT_T03_Research_07
-    properties:
-      - path: mIcon
-        value: /PEP_Mod/Science/Items/MaterialsScience/Cooked/SKBK_Icon_MatSci_Cooked.SKBK_Icon_MatSci_Cooked
-      - path: mName
-        value: "Materials Science Unlock"
-      - path: mDescription
-        value: "Submit Completed Materials Science to unlock this alternate recipe."
-
-  # Tier 5 (8 Delivery Research contracts) -> Manufacturing Science icon/title/desc
-  - target:
-      - /SatisfactoryPlus/Content/Delivery/T05_OilRefinery/DT_T05_Research_01.DT_T05_Research_01
-      - /SatisfactoryPlus/Content/Delivery/T05_OilRefinery/DT_T05_Research_02.DT_T05_Research_02
-      - /SatisfactoryPlus/Content/Delivery/T05_OilRefinery/DT_T05_Research_03.DT_T05_Research_03
-      - /SatisfactoryPlus/Content/Delivery/T05_OilRefinery/DT_T05_Research_04.DT_T05_Research_04
-      - /SatisfactoryPlus/Content/Delivery/T05_OilRefinery/DT_T05_Research_05.DT_T05_Research_05
-      - /SatisfactoryPlus/Content/Delivery/T05_OilRefinery/DT_T05_Research_06.DT_T05_Research_06
-      - /SatisfactoryPlus/Content/Delivery/T05_OilRefinery/DT_T05_Research_07.DT_T05_Research_07
-      - /SatisfactoryPlus/Content/Delivery/T05_OilRefinery/DT_T05_Research_08.DT_T05_Research_08
-    properties:
-      - path: mIcon
-        value: /PEP_Mod/Science/Items/ManufacturingScience/Cooked/SKBK_Icon_MfgSci_Cooked.SKBK_Icon_MfgSci_Cooked
-      - path: mName
-        value: "Manufacturing Science Unlock"
-      - path: mDescription
-        value: "Submit Completed Manufacturing Science to unlock this alternate recipe."
-
-  # Tiers 6-7 (11 Delivery Research contracts, incl. DT_T06_Research_03) -> Electrical Science icon/title/desc
-  - target:
-      - /SatisfactoryPlus/Content/Delivery/T06_MagneticEngineering/DT_T06_Research_01.DT_T06_Research_01
-      - /SatisfactoryPlus/Content/Delivery/T06_MagneticEngineering/DT_T06_Research_02.DT_T06_Research_02
-      - /SatisfactoryPlus/Content/Delivery/T06_MagneticEngineering/DT_T06_Research_03.DT_T06_Research_03
-      - /SatisfactoryPlus/Content/Delivery/T06_MagneticEngineering/DT_T06_Research_04.DT_T06_Research_04
-      - /SatisfactoryPlus/Content/Delivery/T06_MagneticEngineering/DT_T06_Research_05.DT_T06_Research_05
-      - /SatisfactoryPlus/Content/Delivery/T07_AluminumCooling/DT_T07_Research_01.DT_T07_Research_01
-      - /SatisfactoryPlus/Content/Delivery/T07_AluminumCooling/DT_T07_Research_02.DT_T07_Research_02
-      - /SatisfactoryPlus/Content/Delivery/T07_AluminumCooling/DT_T07_Research_03.DT_T07_Research_03
-      - /SatisfactoryPlus/Content/Delivery/T07_AluminumCooling/DT_T07_Research_04.DT_T07_Research_04
-      - /SatisfactoryPlus/Content/Delivery/T07_AluminumCooling/DT_T07_Research_05.DT_T07_Research_05
-      - /SatisfactoryPlus/Content/Delivery/T07_AluminumCooling/DT_T07_Research_06.DT_T07_Research_06
-    properties:
-      - path: mIcon
-        value: /PEP_Mod/Science/Items/ElectricalScience/Cooked/SKBK_Icon_ElecSci_Cooked.SKBK_Icon_ElecSci_Cooked
-      - path: mName
-        value: "Electrical Science Unlock"
-      - path: mDescription
-        value: "Submit Completed Electrical Science to unlock this alternate recipe."
-
-  # Tiers 8-10 (7 Delivery Research contracts) -> Chemical Science icon/title/desc
-  - target:
-      - /SatisfactoryPlus/Content/Delivery/T08_NuclearPower/DT_T08_Research_01.DT_T08_Research_01
-      - /SatisfactoryPlus/Content/Delivery/T08_NuclearPower/DT_T08_Research_02.DT_T08_Research_02
-      - /SatisfactoryPlus/Content/Delivery/T09_QuantumProduction/DT_T09_Research_01.DT_T09_Research_01
-      - /SatisfactoryPlus/Content/Delivery/T09_QuantumProduction/DT_T09_Research_02.DT_T09_Research_02
-      - /SatisfactoryPlus/Content/Delivery/T09_QuantumProduction/DT_T09_Research_03.DT_T09_Research_03
-      - /SatisfactoryPlus/Content/Delivery/T09_QuantumProduction/DT_T09_Research_04.DT_T09_Research_04
-      - /SatisfactoryPlus/Content/Delivery/T10_ProjectAssembly/DT_T10_Research_01.DT_T10_Research_01
-    properties:
-      - path: mIcon
-        value: /PEP_Mod/Science/Items/ChemicalScience/Cooked/SKBK_Icon_ChemSci_Cooked.SKBK_Icon_ChemSci_Cooked
-      - path: mName
-        value: "Chemical Science Unlock"
-      - path: mDescription
-        value: "Submit Completed Chemical Science to unlock this alternate recipe."

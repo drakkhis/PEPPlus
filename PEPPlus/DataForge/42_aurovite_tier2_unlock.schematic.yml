@@ -21,7 +21,7 @@ schematics:
       - path: mDescription
         value: >-
           Unlocks Impure Aurovite (Caterium) Ore nodes, the Constructor fragment recipe,
-          and Aurovite node scanning for Tier 2 Quickwire progression. One-time reward:
+          and Aurovite node scanning for Tier 2 Aurovite & Quickwire progression. One-time reward:
           20 Aurovite Ore Node Fragments delivered to your HUB Personal Storage Box (or
           a crate beside the HUB if full), enough to build one Impure node. Expand using
           fragments crafted from mined Aurovite Ore (50 ore per fragment); Normal and

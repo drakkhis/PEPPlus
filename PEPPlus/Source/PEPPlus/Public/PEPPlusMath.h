@@ -337,6 +337,43 @@ namespace PEPPlusMath
 		return SafeCount * ComputeSciencePerHardDrive(ScienceTierIndex);
 	}
 
+	/**
+	 * Delivery Research contracts that actually replaced Desc_HardDrive_C get Science
+	 * title/description/icon polish. Contracts without a Hard Drive (such as DT_T06_Research_03
+	 * in SF+ 2026.4.858+, converted into Cobalt Ingot Point Contract) and DT_AltShop_* entries
+	 * (which carry their own recipe icon/title) keep their native visuals untouched.
+	 */
+	constexpr bool ShouldApplyScienceVisualPolishToDeliveryTask(
+		std::string_view TaskName,
+		bool bHadHardDriveCost) noexcept
+	{
+		return bHadHardDriveCost && !TaskName.starts_with("DT_AltShop_");
+	}
+
+	constexpr const char* GetDeliveryScienceUnlockTitle(int32_t ScienceTierIndex) noexcept
+	{
+		switch (ScienceTierIndex)
+		{
+		case 0: return "Materials Science Unlock";
+		case 1: return "Manufacturing Science Unlock";
+		case 2: return "Electrical Science Unlock";
+		case 3: return "Chemical Science Unlock";
+		default: return "";
+		}
+	}
+
+	constexpr const char* GetDeliveryScienceUnlockDescription(int32_t ScienceTierIndex) noexcept
+	{
+		switch (ScienceTierIndex)
+		{
+		case 0: return "Submit Completed Materials Science to unlock this alternate recipe.";
+		case 1: return "Submit Completed Manufacturing Science to unlock this alternate recipe.";
+		case 2: return "Submit Completed Electrical Science to unlock this alternate recipe.";
+		case 3: return "Submit Completed Chemical Science to unlock this alternate recipe.";
+		default: return "";
+		}
+	}
+
 	struct FSlugDnaStarterBudget
 	{
 		int32_t Blue;
